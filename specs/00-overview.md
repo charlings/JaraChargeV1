@@ -75,11 +75,21 @@ Error messages raised by the database (map these to friendly text in the UI):
 `TRANSITION_NOT_ALLOWED`, `DELIVERY_FEE_REQUIRED`, `PAYMENT_REFERENCE_REQUIRED`,
 `INSPECTION_INCOMPLETE`, `CANCEL_REASON_REQUIRED`, `FIELD_NOT_EDITABLE`, `ORDER_LOCKED`.
 
-## Brand
+## Brand and design
 
-Navy `#14243A`, blue `#3978F6`, off-white `#F5F7FA`, slate `#687789`. Headings Manrope,
-body Inter, prices Inter SemiBold. Tagline: "Everything your workspace needs."
-Dark navy hero, white sections, blue calls to action.
+Navy `#14243A`, blue `#3978F6`, off-white `#F5F7FA`, slate `#687789`, ok `#1F9D61`, warn `#E08A12`.
+Headings Manrope ExtraBold with tight tracking, body Inter. Tagline: "Everything your workspace needs."
+
+- **Photo-led, like the good store templates**: dark navy hero with a framed desk photo and a
+  floating product card; everything below is white/off-white with big product photos.
+- **Charge meter** (`AvailabilityMeter`): the brand's signature detail. Four bars show how ready an
+  item is to ship (4 = in stock, 2 = only a few left, empty + "Ships in N days" = on order).
+- Reuse `ProductCard`, `AddToCartButton`, `AvailabilityMeter` everywhere; don't invent new card styles.
+- Placeholder photos come from Unsplash (`src/features/catalog/photos.ts`, free licence) and load
+  through the custom loader in `src/lib/image-loader.ts`. Real product photos replace them via the admin.
+- Without Supabase env vars, catalogue queries return `sample-catalog.ts` so the store can be reviewed.
+- Copy: plain, sentence case, Nigerian context where it helps ("when the light goes"). No
+  all-caps labels, no invented reviews or ratings.
 
 ## Definition of done (every milestone)
 

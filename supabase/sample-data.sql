@@ -70,9 +70,9 @@ values
 on conflict (sku) do nothing;
 
 insert into public.bundles (name, slug, description, price_ngn, status) values
-  ('JaraCharge Starter', 'jaracharge-starter', 'Everything a new remote worker needs for a comfortable desk.', 47000, 'published'),
-  ('JaraCharge Professional', 'jaracharge-professional', 'For virtual assistants, support agents and anyone on calls all day.', 86000, 'published'),
-  ('JaraCharge Productivity', 'jaracharge-productivity', 'For developers and designers who connect a lot of gear.', 62000, 'published')
+  ('Starter Desk', 'jaracharge-starter', 'A comfortable first setup for a new remote job.', 38500, 'published'),
+  ('Call Ready', 'jaracharge-professional', 'For support agents and VAs who are on calls all day.', 86000, 'published'),
+  ('Developer Desk', 'jaracharge-productivity', 'For developers and designers who plug in a lot of gear.', 62000, 'published')
 on conflict (slug) do nothing;
 
 insert into public.bundle_items (bundle_id, product_id, quantity)
@@ -93,3 +93,38 @@ from (values
 join public.bundles b on b.slug = v.bundle_slug
 join public.products p on p.sku = v.sku
 on conflict do nothing;
+
+-- Placeholder photos (Unsplash, free licence). image paths may be absolute URLs; real uploads use
+-- Storage paths. Replace with supplier photos through the admin.
+insert into public.product_images (product_id, storage_path, alt, sort_order, is_primary)
+select p.id, 'https://images.unsplash.com/' || v.photo, p.name, 0, true
+from (values
+  ('JC-WS-STAND-01', 'photo-1629317480872-45e07211ffd4'),
+  ('JC-WS-COMBO-01', 'photo-1677245359931-0bd5993ad965'),
+  ('JC-WS-MOUSE-01', 'photo-1602726428221-9af5b227ed5d'),
+  ('JC-WS-MAT-01', 'photo-1584727151652-d09b17ebf23f'),
+  ('JC-AV-HEADSET-01', 'photo-1553775282-20af80779df7'),
+  ('JC-AV-WEBCAM-01', 'photo-1623949556303-b0d17d198863'),
+  ('JC-CN-HUB-01', 'photo-1616578273461-3a99ce422de6'),
+  ('JC-CN-HDMI-01', 'photo-1760462788271-2909bf082437'),
+  ('JC-PW-UPS-01', 'photo-1736516434209-51ece1006788'),
+  ('JC-PW-BANK-01', 'photo-1585995603413-eb35b5f4a50b'),
+  ('JC-ST-SSD-01', 'photo-1577538926210-fc6cc624fde2'),
+  ('JC-LS-LAMP-01', 'photo-1570974802254-4b0ad1a755f5')
+) as v (sku, photo)
+join public.products p on p.sku = v.sku
+where not exists (select 1 from public.product_images pi where pi.product_id = p.id);
+
+update public.products set is_featured = true
+where sku in ('JC-WS-STAND-01','JC-WS-COMBO-01','JC-AV-HEADSET-01','JC-AV-WEBCAM-01','JC-CN-HUB-01','JC-PW-UPS-01','JC-PW-BANK-01','JC-ST-SSD-01');
+
+update public.categories c set image_path = 'https://images.unsplash.com/' || v.photo
+from (values
+  ('workspace-essentials', 'photo-1623251606108-512c7c4a3507'),
+  ('audio-video', 'photo-1583394838336-acd977736f90'),
+  ('connectivity', 'photo-1616578273577-5d54546f4dec'),
+  ('power-charging', 'photo-1596207891316-23851be3cc20'),
+  ('storage-memory', 'photo-1725085815038-279c8139c8a4'),
+  ('workspace-lifestyle', 'photo-1526040652367-ac003a0475fe')
+) as v (slug, photo)
+where c.slug = v.slug and c.image_path is null;

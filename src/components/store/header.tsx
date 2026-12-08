@@ -14,7 +14,7 @@ const nav = [
 
 export function AnnouncementBar({ text }: { text: string }) {
   return (
-    <div className="bg-navy-950 px-4 py-2 text-center text-xs font-medium text-white/85 sm:text-sm">
+    <div className="bg-navy-950 truncate px-4 py-2 text-center text-xs font-medium text-white/85 sm:text-sm">
       {text}
     </div>
   );
@@ -48,7 +48,7 @@ export function Header() {
               <input
                 name="q"
                 type="search"
-                placeholder="Search stands, headsets, hubs…"
+                placeholder="Search products"
                 className="rounded-control border-line bg-offwhite placeholder:text-slate focus:border-blue h-10 w-64 border pr-3 pl-9 text-sm focus:bg-white focus:outline-none"
               />
             </label>

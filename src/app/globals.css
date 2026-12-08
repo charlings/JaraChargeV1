@@ -16,6 +16,8 @@
   --color-slate: #687789;
   --color-line: #e3e8ef;
   --color-ink: #0f1b2b;
+  --color-ok: #1f9d61;
+  --color-warn: #e08a12;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;

@@ -1,0 +1,49 @@
+export type Availability = "in_stock" | "limited_stock" | "on_order" | "out_of_stock";
+
+export type ProductSummary = {
+  id: string;
+  sku: string;
+  slug: string;
+  name: string;
+  shortDescription: string | null;
+  categorySlug: string;
+  price: number;
+  compareAtPrice: number | null;
+  availability: Availability;
+  stockQty: number | null;
+  leadTimeDays: number | null;
+  imageUrl: string | null;
+  imageAlt: string;
+};
+
+export type CategorySummary = {
+  slug: string;
+  name: string;
+  blurb: string;
+  imageUrl: string | null;
+};
+
+export type BundleSummary = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  price: number;
+  itemsTotal: number;
+  items: { name: string; quantity: number; imageUrl: string | null }[];
+};
+
+/**
+ * Image references in the database are either a Supabase Storage path
+ * ("products/<id>/<file>.webp", uploaded in the admin) or an absolute URL
+ * (placeholder photos in sample data).
+ */
+export function resolveImageUrl(
+  pathOrUrl: string | null | undefined,
+  bucket = "product-images",
+): string | null {
+  if (!pathOrUrl) return null;
+  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  return base ? `${base}/storage/v1/object/public/${bucket}/${pathOrUrl}` : null;
+}
