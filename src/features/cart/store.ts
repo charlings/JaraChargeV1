@@ -1,0 +1,94 @@
+"use client";
+
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+
+/**
+ * Cart lives in the browser (localStorage). Prices here are only what was shown when the
+ * item was added; the server re-prices everything at checkout (create_order).
+ */
+
+export const MAX_LINE_QUANTITY = 10;
+
+export type CartItemType = "product" | "bundle";
+
+export type CartLine = {
+  key: string; // `${type}:${id}`
+  type: CartItemType;
+  id: string;
+  slug: string;
+  name: string;
+  imageUrl: string | null;
+  unitPrice: number; // whole naira, as displayed when added
+  quantity: number;
+  maxQuantity: number; // stock count for tracked items, otherwise MAX_LINE_QUANTITY
+};
+
+type AddInput = Omit<CartLine, "key" | "quantity" | "maxQuantity"> & {
+  quantity?: number;
+  maxQuantity?: number;
+};
+
+type CartState = {
+  lines: CartLine[];
+  add: (item: AddInput) => void;
+  setQuantity: (key: string, quantity: number) => void;
+  remove: (key: string) => void;
+  clear: () => void;
+};
+
+const clamp = (n: number, max: number) => Math.max(1, Math.min(Math.floor(n), max));
+
+export const cartKey = (type: CartItemType, id: string) => `${type}:${id}`;
+
+export const useCart = create<CartState>()(
+  persist(
+    (set) => ({
+      lines: [],
+      add: (item) =>
+        set((state) => {
+          const key = cartKey(item.type, item.id);
+          const max = Math.min(item.maxQuantity ?? MAX_LINE_QUANTITY, MAX_LINE_QUANTITY);
+          const existing = state.lines.find((l) => l.key === key);
+          if (existing) {
+            return {
+              lines: state.lines.map((l) =>
+                l.key === key
+                  ? {
+                      ...l,
+                      ...item,
+                      key,
+                      maxQuantity: max,
+                      quantity: clamp(l.quantity + (item.quantity ?? 1), max),
+                    }
+                  : l,
+              ),
+            };
+          }
+          return {
+            lines: [
+              ...state.lines,
+              { ...item, key, maxQuantity: max, quantity: clamp(item.quantity ?? 1, max) },
+            ],
+          };
+        }),
+      setQuantity: (key, quantity) =>
+        set((state) => ({
+          lines: state.lines.map((l) =>
+            l.key === key ? { ...l, quantity: clamp(quantity, l.maxQuantity) } : l,
+          ),
+        })),
+      remove: (key) => set((state) => ({ lines: state.lines.filter((l) => l.key !== key) })),
+      clear: () => set({ lines: [] }),
+    }),
+    {
+      name: "jaracharge-cart",
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({ lines: state.lines }),
+    },
+  ),
+);
+
+export const selectCount = (s: CartState) => s.lines.reduce((n, l) => n + l.quantity, 0);
+export const selectSubtotal = (s: CartState) => s.lines.reduce((n, l) => n + l.unitPrice * l.quantity, 0);

@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JaraCharge
 
-## Getting Started
+Online store for remote-work equipment in Nigeria: storefront + admin dashboard in one
+Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
-First, run the development server:
+- Status: M0 done, M1 database done (admin login next). See `specs/m*.md`.
+
+## Setup (once)
+
+### 1. Supabase
+1. Create a project at supabase.com (region closest to Nigeria, e.g. EU West / Frankfurt).
+2. Open **SQL Editor** and run these files in order, pasting each one:
+   1. `supabase/migrations/20261208000100_schema.sql`
+   2. `supabase/migrations/20261208000200_functions.sql`
+   3. `supabase/migrations/20261208000300_rls.sql`
+   4. `supabase/seed.sql`
+   5. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
+3. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up".
+4. **Authentication → Users → Add user**: your email and a strong password.
+5. Edit the email in `supabase/make-owner.sql`, then run it in the SQL Editor.
+6. **Project Settings → API Keys**: copy the URL, the publishable key and the secret key.
+
+### 2. Vercel
+1. Import this GitHub repo.
+2. Add environment variables from `.env.example`
+   (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
+3. Deploy. The Hobby plan is fine while building; it doesn't allow commercial use, so move to
+   Pro (or another host) before taking real orders.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in Supabase values
+npm run dev                  # http://localhost:3000
+npm run check                # lint + typecheck + unit tests
+npm run test:db              # migrations + security rules on a throwaway Postgres (needs Postgres 15+)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Layout
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+specs/                 build specs per milestone
+supabase/migrations/   schema, functions, RLS (source of truth for the data model)
+supabase/seed.sql      categories, settings, draft policy pages
+supabase/sample-data.sql  sample catalogue for preview only
+src/app/(store)/       storefront routes
+src/app/admin/         admin dashboard (from M1)
+src/components/        ui/ (buttons etc.), store/ (header, footer)
+src/features/          cart/, catalog/, checkout/, orders/, csv/
+src/lib/               money, phone, whatsapp, supabase clients
+tests/db/              database tests
+```

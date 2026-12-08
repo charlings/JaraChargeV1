@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * JaraCharge brand tokens.
+ * Colours and type come from specs/00-overview.md ("Brand tokens").
+ * Use the Tailwind names (bg-navy, text-blue, font-display …) rather than raw hex values.
+ */
+@theme {
+  --color-navy: #14243a;
+  --color-navy-950: #0b1524;
+  --color-navy-800: #1d3250;
+  --color-blue: #3978f6;
+  --color-blue-600: #2a63d9;
+  --color-blue-50: #edf3fe;
+  --color-offwhite: #f5f7fa;
+  --color-slate: #687789;
+  --color-line: #e3e8ef;
+  --color-ink: #0f1b2b;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-control: 8px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply text-ink bg-white font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-blue outline-2 outline-offset-2;
+  }
 }
