@@ -1,4 +1,4 @@
-# M1 — Database and admin auth (database ✅, auth to do)
+# M1 — Database and admin auth ✅
 
 ## Done
 - Migrations: schema, functions, RLS, storage bucket (`supabase/migrations`).
@@ -7,7 +7,26 @@
 - `tests/db/run.sh`: 9 test groups covering anon/staff/owner access, order creation,
   re-pricing, stock limits, tracking, every status rule, rate limit.
 
-## To build
+## Built (admin auth)
+- `/admin/login`: email + password via a Server Action, "Forgot password?" sends a reset link
+  (same answer whether or not the email exists). `/admin/auth/confirm` handles email links
+  (`?code=` and `?token_hash=`), `/admin/update-password` sets the new password.
+- `src/proxy.ts`: refreshes the session and redirects signed-out visitors to
+  `/admin/login?next=…`; signed-in visitors skip the login page. `next` only ever points inside `/admin`.
+- `src/lib/auth.ts`: `getSession()` (once per request), `requireUser()`, `requireAdmin()`,
+  `requireOwner()`. No profile → `/admin/no-access`; staff on an owner page →
+  `/admin/no-access?reason=owner`.
+- Admin shell in `src/app/admin/(dashboard)`: grouped sidebar (Sell, Catalogue, Owner), drawer menu
+  on phones, user card with sign-out. Owner links hidden for staff (`navForRole`). Placeholder
+  pages for every section say which milestone fills them. Admin pages are `noindex`.
+- Each admin page wraps its session check in `<Suspense>` so navigation stays instant
+  (`loading.tsx` covers the rest).
+
+## Still to do
+- **Generated types** once the Supabase project exists:
+  `npx supabase gen types typescript --project-id <id> > src/types/database.ts`, then type the clients.
+
+## Original brief
 1. **Admin login** at `/admin/login`: email + password with Supabase Auth (browser client),
    then redirect to `/admin`. "Forgot password" sends a reset email. No sign-up page.
 2. **`src/proxy.ts`**: for `/admin/:path*` (except `/admin/login`), refresh the Supabase
@@ -23,7 +42,7 @@
    and type the Supabase clients with it.
 
 ## Done when
-- [ ] Signed out, `/admin` redirects to `/admin/login`.
-- [ ] A signed-in user without a `profiles` row sees "No access" and can sign out.
-- [ ] Staff do not see Suppliers, Reports or Settings in the sidebar, and the pages refuse them.
-- [ ] `npm run test:db` still passes.
+- [x] Signed out, `/admin` redirects to `/admin/login`.
+- [x] A signed-in user without a `profiles` row sees "No access" and can sign out.
+- [x] Staff do not see Suppliers, Reports or Settings in the sidebar, and the pages refuse them.
+- [x] `npm run test:db` still passes.

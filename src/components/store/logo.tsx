@@ -2,11 +2,21 @@ import Link from "next/link";
 import { Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
+export function Logo({
+  tone = "dark",
+  className,
+  href = "/",
+  label = "JaraCharge home",
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+  href?: string;
+  label?: string;
+}) {
   return (
     <Link
-      href="/"
-      aria-label="JaraCharge home"
+      href={href}
+      aria-label={label}
       className={cn(
         "font-display inline-flex items-center gap-1.5 text-xl font-extrabold tracking-tight",
         className,

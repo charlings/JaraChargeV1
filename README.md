@@ -4,7 +4,7 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0 done, M1 database done (admin login next), home and product pages built. See `specs/m*.md`.
+- Status: M0 and M1 done, home and product pages built. See `specs/m*.md`.
 
 ## Setup (once)
 
@@ -14,12 +14,18 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
    1. `supabase/migrations/20261208000100_schema.sql`
    2. `supabase/migrations/20261208000200_functions.sql`
    3. `supabase/migrations/20261208000300_rls.sql`
-   4. `supabase/seed.sql`
-   5. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
+   4. `supabase/migrations/20261209000100_newsletter.sql`
+   5. `supabase/seed.sql`
+   6. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
 3. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up".
 4. **Authentication → Users → Add user**: your email and a strong password.
 5. Edit the email in `supabase/make-owner.sql`, then run it in the SQL Editor.
-6. **Project Settings → API Keys**: copy the URL, the publishable key and the secret key.
+6. **Authentication → URL Configuration**: set Site URL to the store's address and add
+   `<site>/admin/auth/confirm` and `http://localhost:3000/admin/auth/confirm` as redirect URLs
+   (password reset links land there).
+7. **Project Settings → API Keys**: copy the URL, the publishable key and the secret key.
+
+Then sign in at `/admin/login`.
 
 ### 2. Vercel
 1. Import this GitHub repo.

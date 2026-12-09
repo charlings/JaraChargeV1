@@ -116,7 +116,7 @@ export function Footer() {
       </div>
 
       <div className="border-line mx-auto max-w-7xl border-t px-4 sm:px-6">
-        <div className="text-ink/80 flex flex-col gap-4 py-7 pr-16 text-[15px] sm:flex-row sm:pr-20 sm:items-center sm:justify-between">
+        <div className="text-ink/80 flex flex-col gap-4 py-7 pr-16 text-[15px] sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <p>
             © <Year />, {siteConfig.name}. All rights reserved.
           </p>
