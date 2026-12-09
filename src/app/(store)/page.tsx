@@ -2,12 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, ChevronRight, Landmark, MessageCircle, Truck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { AddToCartButton } from "@/components/store/add-to-cart-button";
+import { ComboCarousel } from "@/components/store/combo-carousel";
 import { ProductCard } from "@/components/store/product-card";
 import { cutouts, photos } from "@/features/catalog/photos";
 import { getBundles, getCategories, getFeaturedProducts } from "@/features/catalog/queries";
-import type { BundleSummary, CategorySummary } from "@/features/catalog/types";
-import { formatNaira } from "@/lib/money";
+import type { CategorySummary } from "@/features/catalog/types";
 
 export default async function HomePage() {
   const [categories, featured, bundles] = await Promise.all([
@@ -22,7 +21,10 @@ export default async function HomePage() {
       <FeatureBar />
       <Categories categories={categories} />
 
-      <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
+      <section
+        aria-labelledby="featured-heading"
+        className="reveal mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20"
+      >
         <SectionHeading
           id="featured-heading"
           title="Picked for remote work"
@@ -36,29 +38,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <ComboCarousel combos={bundles} />
       <PromoPair />
-
-      {bundles.length > 0 && (
-        <section aria-labelledby="bundles-heading" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
-          <SectionHeading
-            id="bundles-heading"
-            title="Ready-made setups"
-            href="/bundles"
-            linkLabel="All setups"
-          />
-          <p className="text-slate mt-2 max-w-2xl text-sm">
-            Everything for one kind of workday, priced together. Swap items on WhatsApp if you need to.
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {bundles.map((b) => (
-              <BundleCard key={b.id} bundle={b} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <HowOrderingWorks />
       <HelpBand />
+      <HowOrderingWorks />
     </>
   );
 }
@@ -121,6 +104,7 @@ function Hero() {
               fill
               priority
               sizes="(min-width: 1024px) 480px, 80vw"
+              quality={92}
               className="object-contain drop-shadow-[0_34px_38px_rgb(0_0_0/0.75)]"
             />
           </Link>
@@ -175,7 +159,10 @@ function FeatureBar() {
 
 function Categories({ categories }: { categories: CategorySummary[] }) {
   return (
-    <section aria-labelledby="categories-heading" className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16">
+    <section
+      aria-labelledby="categories-heading"
+      className="reveal mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16"
+    >
       <SectionHeading id="categories-heading" title="Shop by category" href="/shop" linkLabel="View all" />
 
       {/* Phones: round chips that scroll sideways */}
@@ -261,7 +248,7 @@ function SectionHeading({
 
 function PromoPair() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-4 px-4 pt-14 sm:px-6 md:grid-cols-2 md:pt-20">
+    <section className="reveal mx-auto grid max-w-7xl gap-4 px-4 pt-14 sm:px-6 md:grid-cols-2 md:pt-20">
       <Link
         href="/category/power-charging"
         className="group bg-night relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px] p-7 text-white sm:p-9"
@@ -271,6 +258,7 @@ function PromoPair() {
           alt=""
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
+          quality={85}
           className="-z-20 object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="from-night via-night/60 absolute inset-0 -z-10 bg-gradient-to-t from-20% via-55% to-transparent" />
@@ -294,6 +282,7 @@ function PromoPair() {
           alt=""
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
+          quality={85}
           className="-z-20 object-cover object-[60%_30%] transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-25% via-white/70 via-55% to-transparent" />
@@ -308,69 +297,6 @@ function PromoPair() {
         </span>
       </Link>
     </section>
-  );
-}
-
-function BundleCard({ bundle }: { bundle: BundleSummary }) {
-  const saving = bundle.itemsTotal - bundle.price;
-  const images = bundle.items.filter((i) => i.imageUrl).slice(0, 4);
-  return (
-    <article className="border-line flex flex-col rounded-[18px] border bg-white p-3">
-      <Link
-        href={`/bundles/${bundle.slug}`}
-        className="grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-2"
-        aria-label={bundle.name}
-      >
-        {images.map((img, i) => (
-          <span
-            key={img.name}
-            className={`bg-stage relative rounded-[12px] ${images.length === 3 && i === 0 ? "row-span-2" : ""}`}
-          >
-            <Image
-              src={img.imageUrl!}
-              alt=""
-              fill
-              sizes="200px"
-              className="object-contain p-4 mix-blend-multiply"
-            />
-          </span>
-        ))}
-      </Link>
-      <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
-        <h3 className="text-navy text-lg font-extrabold uppercase">
-          <Link href={`/bundles/${bundle.slug}`} className="hover:text-blue">
-            {bundle.name}
-          </Link>
-        </h3>
-        <p className="text-slate mt-1 text-sm">{bundle.description}</p>
-        <ul className="text-ink/80 mt-3 space-y-1 text-sm">
-          {bundle.items.map((i) => (
-            <li key={i.name} className="flex gap-2">
-              <span className="bg-blue mt-2 size-1 shrink-0 rounded-full" aria-hidden />
-              {i.quantity > 1 ? `${i.quantity} × ` : ""}
-              {i.name}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-auto pt-5">
-          <p className="flex items-baseline gap-2">
-            <span className="text-navy text-2xl font-bold">{formatNaira(bundle.price)}</span>
-            {saving > 0 && <span className="text-ok text-sm font-semibold">Save {formatNaira(saving)}</span>}
-          </p>
-          <AddToCartButton
-            variant="full"
-            className="mt-3"
-            type="bundle"
-            id={bundle.id}
-            slug={bundle.slug}
-            name={bundle.name}
-            imageUrl={images[0]?.imageUrl ?? null}
-            price={bundle.price}
-            label="Add setup to cart"
-          />
-        </div>
-      </div>
-    </article>
   );
 }
 
@@ -412,7 +338,7 @@ function HowOrderingWorks() {
 
 function HelpBand() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+    <section className="reveal mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
       <div className="bg-night grid overflow-hidden rounded-[18px] text-white md:grid-cols-2">
         <div className="relative min-h-[240px]">
           <Image
@@ -420,6 +346,7 @@ function HelpBand() {
             alt="A man with headphones working on his laptop by a window"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
+            quality={85}
             className="object-cover"
           />
         </div>

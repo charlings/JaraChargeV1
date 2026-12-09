@@ -41,7 +41,7 @@ do $$ begin
   assert (select count(*) from public.products) = 15, 'anon should see 15 published products';
   assert (select count(*) from public.products where sku = 'JC-DRAFT-01') = 0, 'draft hidden';
   assert (select count(*) from public.categories) = 6, '6 categories';
-  assert (select count(*) from public.bundles) = 3, '3 bundles';
+  assert (select count(*) from public.bundles) = 4, '4 bundles';
   assert (select count(*) from public.suppliers) = 0, 'suppliers hidden';
   assert (select count(*) from public.product_suppliers) = 0, 'costs hidden';
   assert (select count(*) from public.orders) = 0, 'orders hidden';
@@ -197,6 +197,26 @@ select pg_temp.expect_error($q$ select public.set_order_status((select id from p
 select public.set_order_status((select id from public.orders where reference like '%-0002'), 'cancelled', 'Customer changed their mind');
 insert into public.order_costs (order_id, packaging_cost_ngn, delivery_cost_ngn)
 select id, 800, 3000 from public.orders where status = 'delivered';
+reset role;
+
+\echo '10. newsletter: only the server can add, only the owner can read'
+set role anon;
+select pg_temp.expect_error($q$ select public.subscribe_newsletter('a@b.co') $q$, 'permission denied');
+select pg_temp.expect_error($q$ insert into public.newsletter_subscribers (email) values ('a@b.co') $q$, 'row-level security');
+reset role;
+set role service_role;
+do $$ begin
+  assert public.subscribe_newsletter('  Ada@Example.com ', 'popup') = true, 'new sign-up';
+  assert public.subscribe_newsletter('ada@example.com') = false, 'duplicate ignored';
+  assert (select email from public.newsletter_subscribers) = 'ada@example.com', 'stored lower-case';
+end $$;
+select pg_temp.expect_error($q$ select public.subscribe_newsletter('not-an-email') $q$, 'INVALID_EMAIL');
+reset role;
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false);
+do $$ begin assert (select count(*) from public.newsletter_subscribers) = 0, 'staff cannot read list'; end $$;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false);
+do $$ begin assert (select count(*) from public.newsletter_subscribers) = 1, 'owner reads list'; end $$;
 reset role;
 
 \echo 'ALL DATABASE TESTS PASSED'

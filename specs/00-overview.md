@@ -57,7 +57,7 @@ No payment gateway, no WhatsApp API in v1. Both are deliberate (cost).
 Tables: `profiles` (admin users: owner/staff), `categories`, `products`, `product_images`,
 `suppliers`, `product_suppliers` (costs), `bundles`, `bundle_items`, `customers`, `orders`,
 `order_items`, `order_events`, `order_costs`, `order_item_costs`, `order_counters`, `settings`
-(single row), `pages` (policies, about, FAQ).
+(single row), `pages` (policies, about, FAQ), `newsletter_subscribers` (via `subscribe_newsletter()`).
 
 Functions: `create_order(jsonb)`, `set_order_status(order_id, to, note, payment_reference)`,
 `track_order(reference, phone)`, `mark_whatsapp_opened(reference)`, `public_settings()`,
@@ -89,7 +89,15 @@ Tagline: "Everything your workspace needs." Hero line: "Fully charged."
   only for banners.
 - **Charge meter** (`AvailabilityMeter`) replaces star ratings: four bars show how ready an item is to
   ship. We have no reviews yet, so we never show stars or review counts.
-- Reuse `ProductCard`, `AddToCartButton`, `AvailabilityMeter`, `ProductGallery`, `ProductPurchase`.
+- Reuse `ProductCard`, `AddToCartButton`, `AvailabilityMeter`, `ProductGallery`, `ProductPurchase`,
+  `QuickView`, `CartDrawer`, `ComboCarousel`, `NewsletterForm`.
+- **Image quality**: product images use `quality={92}`, big photos `quality={85}` (allowed values in
+  `next.config.ts` → `images.qualities`). Always pass an accurate `sizes`. Upload product photos at least
+  1200 px on the long side so they stay sharp on retina screens.
+- **Motion**: product images "breathe" on hover (`.breathe`), sections ease in on scroll (`.reveal`),
+  combos autoplay; everything stops under `prefers-reduced-motion`.
+- **Popups**: quick view, cart drawer, newsletter popup (once, after 25 s, never on checkout) are native
+  `<dialog>`s. No fake "someone just bought…" notifications and no fake countdown timers.
 - Sample imagery: `/public/sample/*.webp` (Unsplash photos with backgrounds removed, free licence) and
   a few Unsplash CDN banners (`src/features/catalog/photos.ts`). Without Supabase env vars, catalogue
   queries return `sample-catalog.ts`.

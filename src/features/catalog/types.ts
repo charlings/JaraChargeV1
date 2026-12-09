@@ -14,6 +14,8 @@ export type ProductSummary = {
   leadTimeDays: number | null;
   imageUrl: string | null;
   imageAlt: string;
+  /** Shown on hover when the product has a second photo. */
+  secondImageUrl?: string | null;
 };
 
 export type ProductDetail = ProductSummary & {
@@ -36,6 +38,8 @@ export type BundleSummary = {
   slug: string;
   name: string;
   description: string;
+  /** Wide lifestyle photo used behind the combo in the home-page carousel. */
+  imageUrl: string | null;
   price: number;
   itemsTotal: number;
   items: { name: string; quantity: number; imageUrl: string | null }[];

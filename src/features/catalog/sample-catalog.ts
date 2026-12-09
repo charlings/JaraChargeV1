@@ -1,4 +1,4 @@
-import { cutouts } from "./photos";
+import { cutouts, photos } from "./photos";
 import type { BundleSummary, CategorySummary, ProductDetail, ProductSummary } from "./types";
 
 /**
@@ -271,6 +271,7 @@ function bundle(
   description: string,
   price: number,
   skus: string[],
+  imageUrl: string,
 ): BundleSummary {
   const items = skus.map(bySku);
   return {
@@ -278,6 +279,7 @@ function bundle(
     slug,
     name,
     description,
+    imageUrl,
     price,
     itemsTotal: items.reduce((n, i) => n + i.price, 0),
     items: items.map((i) => ({ name: i.name, quantity: 1, imageUrl: i.imageUrl })),
@@ -289,24 +291,36 @@ export const sampleBundles: BundleSummary[] = [
     "starter",
     "jaracharge-starter",
     "Starter Desk",
-    "A comfortable first setup for a new remote job.",
+    "Starting a remote job? Lift your screen to eye level and type in comfort from day one.",
     49500,
     ["JC-WS-STAND-01", "JC-WS-COMBO-01", "JC-WS-KEYB-01"],
+    photos.deskLaptopStand,
   ),
   bundle(
     "professional",
     "jaracharge-professional",
     "Call Ready",
-    "For support agents and VAs who are on calls all day.",
+    "For support agents and VAs on calls all day: clear audio, a sharp webcam and a desk that saves your neck.",
     77000,
     ["JC-AV-HEADSET-01", "JC-AV-WEBCAM-01", "JC-WS-STAND-01", "JC-WS-MOUSE-01"],
+    photos.workerVideoCall,
   ),
   bundle(
     "productivity",
     "jaracharge-productivity",
     "Developer Desk",
-    "For developers and designers who plug in a lot of gear.",
+    "One cable to your laptop, everything else plugged into the hub. Built for long build-and-ship days.",
     62000,
     ["JC-WS-STAND-01", "JC-CN-HUB-01", "JC-WS-COMBO-01", "JC-WS-MOUSE-01"],
+    photos.developerDesk,
+  ),
+  bundle(
+    "power",
+    "power-backup-kit",
+    "Power Backup Kit",
+    "Keep your router online and your laptop charged when the light goes. Work through the outage.",
+    71000,
+    ["JC-PW-UPS-01", "JC-PW-BANK-01"],
+    photos.nightDesk,
   ),
 ];

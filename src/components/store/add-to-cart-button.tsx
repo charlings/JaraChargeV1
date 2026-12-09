@@ -1,8 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { toast } from "sonner";
-import { useCart, type CartItemType } from "@/features/cart/store";
+import { useCart, useCartUI, type CartItemType } from "@/features/cart/store";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -18,6 +17,8 @@ type Props = {
   variant?: "icon" | "full";
   label?: string;
   className?: string;
+  /** Called after adding, e.g. to close a quick-view popup. */
+  onAdded?: () => void;
 };
 
 export function AddToCartButton({
@@ -26,9 +27,11 @@ export function AddToCartButton({
   className,
   label,
   quantity = 1,
+  onAdded,
   ...item
 }: Props) {
   const add = useCart((s) => s.add);
+  const openDrawer = useCartUI((s) => s.openDrawer);
 
   function onClick() {
     add({
@@ -41,7 +44,8 @@ export function AddToCartButton({
       maxQuantity: item.maxQuantity,
       quantity,
     });
-    toast.success(quantity > 1 ? `${quantity} added to cart` : "Added to cart", { description: item.name });
+    onAdded?.();
+    openDrawer();
   }
 
   if (variant === "full") {

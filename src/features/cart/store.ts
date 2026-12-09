@@ -92,3 +92,28 @@ export const useCart = create<CartState>()(
 
 export const selectCount = (s: CartState) => s.lines.reduce((n, l) => n + l.quantity, 0);
 export const selectSubtotal = (s: CartState) => s.lines.reduce((n, l) => n + l.unitPrice * l.quantity, 0);
+
+/* ─── Drawer + order note (UI state) ──────────────────────────────────────── */
+
+type CartUIState = {
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+};
+
+/** Whether the slide-in cart is open. Not persisted. */
+export const useCartUI = create<CartUIState>()((set) => ({
+  drawerOpen: false,
+  openDrawer: () => set({ drawerOpen: true }),
+  closeDrawer: () => set({ drawerOpen: false }),
+}));
+
+type NoteState = { note: string; setNote: (note: string) => void };
+
+/** Order note typed in the cart; sent with the order at checkout. */
+export const useOrderNote = create<NoteState>()(
+  persist((set) => ({ note: "", setNote: (note) => set({ note: note.slice(0, 500) }) }), {
+    name: "jaracharge-order-note",
+    storage: createJSONStorage(() => localStorage),
+  }),
+);

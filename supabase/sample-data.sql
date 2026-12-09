@@ -72,8 +72,18 @@ on conflict (sku) do nothing;
 insert into public.bundles (name, slug, description, price_ngn, status) values
   ('Starter Desk', 'jaracharge-starter', 'A comfortable first setup for a new remote job.', 49500, 'published'),
   ('Call Ready', 'jaracharge-professional', 'For support agents and VAs who are on calls all day.', 77000, 'published'),
-  ('Developer Desk', 'jaracharge-productivity', 'For developers and designers who plug in a lot of gear.', 62000, 'published')
+  ('Developer Desk', 'jaracharge-productivity', 'For developers and designers who plug in a lot of gear.', 62000, 'published'),
+  ('Power Backup Kit', 'power-backup-kit', 'Keep your router online and your laptop charged when the light goes.', 71000, 'published')
 on conflict (slug) do nothing;
+
+update public.bundles b set image_path = 'https://images.unsplash.com/' || v.photo
+from (values
+  ('jaracharge-starter', 'photo-1623251606108-512c7c4a3507'),
+  ('jaracharge-professional', 'photo-1758521541657-fd70465a5c54'),
+  ('jaracharge-productivity', 'photo-1542315192-1f61a1792f33'),
+  ('power-backup-kit', 'photo-1510519138101-570d1dca3d66')
+) as v (slug, photo)
+where b.slug = v.slug and b.image_path is null;
 
 insert into public.bundle_items (bundle_id, product_id, quantity)
 select b.id, p.id, 1
@@ -88,7 +98,9 @@ from (values
   ('jaracharge-productivity', 'JC-WS-STAND-01'),
   ('jaracharge-productivity', 'JC-CN-HUB-01'),
   ('jaracharge-productivity', 'JC-WS-COMBO-01'),
-  ('jaracharge-productivity', 'JC-WS-MOUSE-01')
+  ('jaracharge-productivity', 'JC-WS-MOUSE-01'),
+  ('power-backup-kit', 'JC-PW-UPS-01'),
+  ('power-backup-kit', 'JC-PW-BANK-01')
 ) as v (bundle_slug, sku)
 join public.bundles b on b.slug = v.bundle_slug
 join public.products p on p.sku = v.sku

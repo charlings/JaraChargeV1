@@ -1,68 +1,133 @@
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { cacheLife } from "next/cache";
+import { Landmark, Mail, MapPin, MessageCircle } from "lucide-react";
 import { launchCategories } from "@/features/catalog/categories";
 import { siteConfig } from "@/lib/site";
+import { BrandIcon, type Brand } from "./brand-icon";
 import { Logo } from "./logo";
+import { NewsletterForm } from "./newsletter-form";
 
-const help = [
+const information = [
+  { href: "/about", label: "About us" },
+  { href: "/contact", label: "Contact us" },
+  { href: "/faq", label: "FAQs" },
   { href: "/track", label: "Track your order" },
+  { href: "/bundles", label: "Combo deals" },
+];
+
+const service = [
   { href: "/policies/delivery", label: "Delivery" },
   { href: "/policies/returns", label: "Returns and refunds" },
   { href: "/policies/warranty", label: "Warranty" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/policies/terms", label: "Terms of sale" },
+  { href: "/policies/privacy", label: "Privacy policy" },
 ];
 
-const company = [
-  { href: "/about", label: "About JaraCharge" },
-  { href: "/contact", label: "Contact" },
-  { href: "/policies/privacy", label: "Privacy policy" },
-  { href: "/policies/terms", label: "Terms of sale" },
-];
+async function Year() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
+}
 
 function Column({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
-    <div>
-      <h2 className="font-display text-sm font-bold text-white">{title}</h2>
-      <ul className="mt-4 space-y-2.5 text-sm">
+    <nav aria-label={title}>
+      <h2 className="text-ink text-[17px] font-bold">{title}</h2>
+      <ul className="mt-5 space-y-3.5">
         {links.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="text-white/65 hover:text-white">
+            <Link href={l.href} className="text-ink/75 hover:text-blue text-[15px] transition-colors">
               {l.label}
             </Link>
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
 export function Footer() {
+  const socials = (Object.entries(siteConfig.social) as [Brand, string][]).filter(([, url]) => url);
+
   return (
-    <footer className="bg-navy mt-auto text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-line text-ink mt-auto border-t bg-white">
+      <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-12 px-4 pt-16 pb-12 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_0.8fr_0.9fr_1.4fr]">
         <div>
-          <Logo tone="light" />
-          <p className="mt-4 max-w-xs text-sm text-white/65">{siteConfig.description}</p>
-          <p className="rounded-card mt-6 flex max-w-xs gap-2 bg-white/5 p-3 text-xs text-white/75">
-            <ShieldCheck className="text-blue mt-0.5 size-4 shrink-0" aria-hidden />
-            We only send bank details from our official WhatsApp number, and the account name always matches
-            our business name.
-          </p>
+          <Logo />
+          <ul className="text-ink/80 mt-6 space-y-4 text-[15px]">
+            <li className="flex gap-3">
+              <MapPin className="text-ink/60 mt-0.5 size-5 shrink-0" strokeWidth={1.6} aria-hidden />
+              Online store, delivering across Nigeria
+            </li>
+            <li className="flex gap-3">
+              <MessageCircle className="text-ink/60 mt-0.5 size-5 shrink-0" strokeWidth={1.6} aria-hidden />
+              <span>
+                <span className="text-ink font-semibold">WhatsApp: </span>
+                <Link href="/contact" className="hover:text-blue">
+                  chat with us
+                </Link>
+              </span>
+            </li>
+            {siteConfig.contact.email && (
+              <li className="flex gap-3">
+                <Mail className="text-ink/60 mt-0.5 size-5 shrink-0" strokeWidth={1.6} aria-hidden />
+                <span>
+                  <span className="text-ink font-semibold">Email: </span>
+                  <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-blue">
+                    {siteConfig.contact.email}
+                  </a>
+                </span>
+              </li>
+            )}
+          </ul>
         </div>
+
+        <Column title="Information" links={information} />
         <Column
           title="Shop"
-          links={[
-            ...launchCategories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })),
-            { href: "/bundles", label: "Bundles" },
-          ]}
+          links={launchCategories.map((c) => ({ href: `/category/${c.slug}`, label: c.name }))}
         />
-        <Column title="Help" links={help} />
-        <Column title="Company" links={company} />
+        <Column title="Customer service" links={service} />
+
+        <div>
+          <h2 className="text-ink text-[17px] font-bold">Newsletter</h2>
+          <p className="text-ink/75 mt-5 text-[15px] leading-relaxed">
+            New arrivals, restocks and workspace tips. One email a fortnight at most.
+          </p>
+          <NewsletterForm className="mt-5" />
+          {socials.length > 0 && (
+            <ul className="mt-3 flex gap-5" aria-label="JaraCharge on social media">
+              {socials.map(([brand, url]) => (
+                <li key={brand}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-ink hover:text-blue"
+                    aria-label={brand}
+                  >
+                    <BrandIcon brand={brand} className="size-[18px]" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-white/50 sm:flex-row sm:justify-between sm:px-6">
-          <p>© {siteConfig.name}. All prices in naira.</p>
-          <p>Order online, confirm on WhatsApp, pay by bank transfer.</p>
+
+      <div className="border-line mx-auto max-w-7xl border-t px-4 sm:px-6">
+        <div className="text-ink/80 flex flex-col gap-4 py-7 text-[15px] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <Year />, {siteConfig.name}. All rights reserved.
+          </p>
+          <ul className="flex flex-wrap gap-2" aria-label="How you pay">
+            <li className="border-line inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2.5 text-xs font-semibold">
+              <Landmark className="text-blue size-4" aria-hidden /> Bank transfer
+            </li>
+            <li className="border-line inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2.5 text-xs font-semibold">
+              <BrandIcon brand="whatsapp" className="size-4 text-[#25D366]" /> Order on WhatsApp
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

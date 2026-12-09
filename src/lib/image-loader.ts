@@ -17,7 +17,8 @@ export default function imageLoader({
 }) {
   const q = quality ?? 75;
   if (src.startsWith("https://images.unsplash.com/")) {
-    return `${src}?w=${width}&q=${q}&auto=format&fit=max`;
+    // Unsplash's imgix CDN resizes on the fly; srcset asks for 2x widths on retina screens.
+    return `${src}?w=${width}&q=${q}&auto=format&fit=max&dpr=1`;
   }
   const sep = src.includes("?") ? "&" : "?";
   return `${src}${sep}w=${width}`;

@@ -1,7 +1,12 @@
 # M5 — Cart and WhatsApp checkout
 
+## Already built (ahead of M5)
+- Cart drawer (`CartDrawer`): opens from the header and after every add to cart; quantity, remove,
+  suggestions, order note (`useOrderNote`, send it as `notes` with the order), subtotal, Checkout link.
+- Quick view popup on product cards.
+
 ## Build
-- Cart drawer (from header cart button) and `/cart` page using `useCart`: image, name, unit price,
+- `/cart` page using `useCart` (same contents as the drawer): image, name, unit price,
   quantity stepper (1 to `maxQuantity`), remove, subtotal, "Delivery fee confirmed on WhatsApp".
 - On opening the cart and on `/checkout`, re-check lines with a Server Action
   `refreshCart(lines)` → current price, availability, max quantity. Show changes

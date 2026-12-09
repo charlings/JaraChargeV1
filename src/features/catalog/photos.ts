@@ -27,6 +27,9 @@ export const cutouts = {
 
 export const photos = {
   ups: u("photo-1736516434209-51ece1006788"),
+  deskLaptopStand: u("photo-1623251606108-512c7c4a3507"),
+  developerDesk: u("photo-1542315192-1f61a1792f33"),
+  nightDesk: u("photo-1510519138101-570d1dca3d66"),
   workerHeadphones: u("photo-1618424581570-fa7eb30f3766"),
   workerVideoCall: u("photo-1758521541657-fd70465a5c54"),
 } as const;

@@ -29,7 +29,10 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      setShowBar(el.getBoundingClientRect().bottom < 0);
+      const visible = el.getBoundingClientRect().bottom < 0;
+      setShowBar(visible);
+      // Lets the back-to-top button sit above the bar.
+      document.documentElement.style.setProperty("--buy-bar-height", visible ? "72px" : "0px");
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -41,6 +44,7 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
+      document.documentElement.style.removeProperty("--buy-bar-height");
     };
   }, []);
 

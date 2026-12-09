@@ -55,6 +55,7 @@ function toSummary(row: ProductRow): ProductSummary {
     leadTimeDays: row.lead_time_days,
     imageUrl: resolveImageUrl(primary?.storage_path),
     imageAlt: primary?.alt || row.name,
+    secondImageUrl: resolveImageUrl(images[1]?.storage_path),
   };
 }
 
@@ -106,7 +107,7 @@ export async function getBundles(): Promise<BundleSummary[]> {
   const { data, error } = await createPublicClient()
     .from("bundles")
     .select(
-      "id, slug, name, description, price_ngn, bundle_items(quantity, products(name, price_ngn, product_images(storage_path, is_primary, sort_order)))",
+      "id, slug, name, description, image_path, price_ngn, bundle_items(quantity, products(name, price_ngn, product_images(storage_path, is_primary, sort_order)))",
     )
     .order("price_ngn")
     .overrideTypes<
@@ -115,6 +116,7 @@ export async function getBundles(): Promise<BundleSummary[]> {
         slug: string;
         name: string;
         description: string | null;
+        image_path: string | null;
         price_ngn: number;
         bundle_items: {
           quantity: number;
@@ -136,6 +138,7 @@ export async function getBundles(): Promise<BundleSummary[]> {
       slug: b.slug,
       name: b.name,
       description: b.description ?? "",
+      imageUrl: resolveImageUrl(b.image_path),
       price: b.price_ngn,
       itemsTotal: items.reduce((n, i) => n + i.products!.price_ngn * i.quantity, 0),
       items: items.map((i) => {

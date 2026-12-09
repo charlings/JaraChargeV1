@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { ShoppingBag } from "lucide-react";
-import { selectCount, useCart } from "@/features/cart/store";
+import { selectCount, useCart, useCartUI } from "@/features/cart/store";
 
 const subscribe = () => () => {};
 
@@ -19,20 +18,23 @@ export function useHydrated() {
 export function CartButton() {
   const hydrated = useHydrated();
   const count = useCart(selectCount);
+  const openDrawer = useCartUI((s) => s.openDrawer);
   const shown = hydrated ? count : 0;
 
   return (
-    <Link
-      href="/cart"
-      className="rounded-control text-ink hover:bg-offwhite relative grid size-10 place-items-center"
-      aria-label={shown ? `Cart, ${shown} item${shown === 1 ? "" : "s"}` : "Cart, empty"}
+    <button
+      type="button"
+      onClick={openDrawer}
+      className="text-ink hover:bg-stage relative grid size-10 place-items-center rounded-full"
+      aria-label={shown ? `Open cart, ${shown} item${shown === 1 ? "" : "s"}` : "Open cart, empty"}
+      aria-haspopup="dialog"
     >
       <ShoppingBag className="size-5" aria-hidden />
       {shown > 0 && (
-        <span className="bg-blue absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full px-1 text-[11px] leading-5 font-bold text-white">
+        <span className="bg-blue absolute top-0.5 right-0.5 grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] leading-[18px] font-bold text-white ring-2 ring-white">
           {shown > 99 ? "99+" : shown}
         </span>
       )}
-    </Link>
+    </button>
   );
 }

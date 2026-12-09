@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./src/lib/image-loader.ts",
+    // 92 for product cut-outs, 85 for large photos, 75 default.
+    qualities: [75, 85, 92],
   },
   turbopack: {
     rules: {
