@@ -15,3 +15,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## JaraCharge
+
+Read `specs/00-overview.md` before any work, then the milestone file being built
+(`specs/m1-…` to `specs/m8-…`). One milestone per branch and pull request; stop when its
+"Done when" checks pass.
+
+- Next.js 16: check `node_modules/next/dist/docs/` before using an API.
+- Data model source of truth: `supabase/migrations/`. Add new migrations; never edit applied ones.
+- Run `npm run check`, `npm run build`, and `npm run test:db` when SQL changes.
+- Commit messages, pull request titles and descriptions: short and plain. No trailers.
