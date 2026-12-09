@@ -1,5 +1,10 @@
 # M4 — Storefront browse
 
+## Already built (ahead of M4)
+- Home page in the studio style, reading categories/featured/bundles through cached queries.
+- `/product/[slug]`: gallery, price, charge meter, quantity + add to cart, sticky buy bar, specs,
+  description, related products, Product JSON-LD, `generateStaticParams`.
+
 ## Build
 - Data layer `src/features/catalog/queries.ts`: `"use cache"` + `cacheLife('hours')` + `cacheTag`,
   using `createPublicClient()`. Image URLs from Storage public URLs.

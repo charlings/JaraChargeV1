@@ -16,6 +16,14 @@ export type ProductSummary = {
   imageAlt: string;
 };
 
+export type ProductDetail = ProductSummary & {
+  brand: string | null;
+  categoryName: string;
+  description: string | null;
+  specs: { key: string; value: string }[];
+  images: { url: string; alt: string }[];
+};
+
 export type CategorySummary = {
   slug: string;
   name: string;
@@ -36,14 +44,14 @@ export type BundleSummary = {
 /**
  * Image references in the database are either a Supabase Storage path
  * ("products/<id>/<file>.webp", uploaded in the admin) or an absolute URL
- * (placeholder photos in sample data).
+ * or a site path like "/sample/laptop-stand.webp" (placeholder photos in sample data).
  */
 export function resolveImageUrl(
   pathOrUrl: string | null | undefined,
   bucket = "product-images",
 ): string | null {
   if (!pathOrUrl) return null;
-  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
+  if (/^https?:\/\//.test(pathOrUrl) || pathOrUrl.startsWith("/")) return pathOrUrl;
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   return base ? `${base}/storage/v1/object/public/${bucket}/${pathOrUrl}` : null;
 }

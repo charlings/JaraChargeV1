@@ -12,13 +12,22 @@ type Props = {
   name: string;
   imageUrl: string | null;
   price: number;
+  quantity?: number;
   maxQuantity?: number;
   disabled?: boolean;
   variant?: "icon" | "full";
+  label?: string;
   className?: string;
 };
 
-export function AddToCartButton({ variant = "icon", disabled, className, ...item }: Props) {
+export function AddToCartButton({
+  variant = "icon",
+  disabled,
+  className,
+  label,
+  quantity = 1,
+  ...item
+}: Props) {
   const add = useCart((s) => s.add);
 
   function onClick() {
@@ -30,8 +39,9 @@ export function AddToCartButton({ variant = "icon", disabled, className, ...item
       imageUrl: item.imageUrl,
       unitPrice: item.price,
       maxQuantity: item.maxQuantity,
+      quantity,
     });
-    toast.success("Added to cart", { description: item.name });
+    toast.success(quantity > 1 ? `${quantity} added to cart` : "Added to cart", { description: item.name });
   }
 
   if (variant === "full") {
@@ -41,11 +51,11 @@ export function AddToCartButton({ variant = "icon", disabled, className, ...item
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          "rounded-control bg-navy hover:bg-blue disabled:bg-line disabled:text-slate inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-sm font-semibold text-white transition-colors",
+          "rounded-control bg-navy hover:bg-blue disabled:bg-line disabled:text-slate inline-flex h-12 w-full items-center justify-center gap-2 px-5 text-[13px] font-bold tracking-[0.06em] text-white uppercase transition-colors",
           className,
         )}
       >
-        {disabled ? "Out of stock" : "Add to cart"}
+        {disabled ? "Out of stock" : (label ?? "Add to cart")}
       </button>
     );
   }

@@ -77,19 +77,22 @@ Error messages raised by the database (map these to friendly text in the UI):
 
 ## Brand and design
 
-Navy `#14243A`, blue `#3978F6`, off-white `#F5F7FA`, slate `#687789`, ok `#1F9D61`, warn `#E08A12`.
-Headings Manrope ExtraBold with tight tracking, body Inter. Tagline: "Everything your workspace needs."
+Navy `#14243A`, blue `#3978F6`, night `#06080C` (hero), stage grey `#F1F3F6` (product tiles),
+slate `#687789`, ok `#1F9D61`, warn `#E08A12`. Headings Manrope ExtraBold, body Inter.
+Tagline: "Everything your workspace needs." Hero line: "Fully charged."
 
-- **Photo-led, like the good store templates**: dark navy hero with a framed desk photo and a
-  floating product card; everything below is white/off-white with big product photos.
-- **Charge meter** (`AvailabilityMeter`): the brand's signature detail. Four bars show how ready an
-  item is to ship (4 = in stock, 2 = only a few left, empty + "Ships in N days" = on order).
-- Reuse `ProductCard`, `AddToCartButton`, `AvailabilityMeter` everywhere; don't invent new card styles.
-- Placeholder photos come from Unsplash (`src/features/catalog/photos.ts`, free licence) and load
-  through the custom loader in `src/lib/image-loader.ts`. Real product photos replace them via the admin.
-- Without Supabase env vars, catalogue queries return `sample-catalog.ts` so the store can be reviewed.
-- Copy: plain, sentence case, Nigerian context where it helps ("when the light goes"). No
-  all-caps labels, no invented reviews or ratings.
+- **Studio look** (reference: premium electronics stores): black hero with a cut-out product on a
+  pedestal and a blue light streak; dark feature bar; uppercase nav, section titles and buttons;
+  every product sits alone on a soft grey stage (`bg-stage`), never on a busy photo.
+- **Product photos must be cut-outs or shot on plain white.** Cut-outs (transparent WebP/PNG) sit on
+  the grey directly; white-background photos blend in via `mix-blend-multiply`. Lifestyle photos are
+  only for banners.
+- **Charge meter** (`AvailabilityMeter`) replaces star ratings: four bars show how ready an item is to
+  ship. We have no reviews yet, so we never show stars or review counts.
+- Reuse `ProductCard`, `AddToCartButton`, `AvailabilityMeter`, `ProductGallery`, `ProductPurchase`.
+- Sample imagery: `/public/sample/*.webp` (Unsplash photos with backgrounds removed, free licence) and
+  a few Unsplash CDN banners (`src/features/catalog/photos.ts`). Without Supabase env vars, catalogue
+  queries return `sample-catalog.ts`.
 
 ## Definition of done (every milestone)
 

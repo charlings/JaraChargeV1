@@ -5,7 +5,9 @@ export default function StoreLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       {/* M4: read the announcement from settings (public_settings()) instead of a constant. */}
-      <AnnouncementBar text="Checked before it ships. Delivered across Nigeria." />
+      <AnnouncementBar
+        items={["Checked before it ships", "Delivery across Nigeria", "Pay by bank transfer"]}
+      />
       <Header />
       <main id="main" className="flex-1">
         {children}

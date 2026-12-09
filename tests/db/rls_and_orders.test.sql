@@ -83,7 +83,8 @@ begin
     )
   ));
   assert res ->> 'reference' = format('JC-%s-0001', extract(year from now() at time zone 'Africa/Lagos')), 'first reference';
-  assert (res ->> 'subtotal_ngn')::int = 15000 * 2 + 47000, 'subtotal from DB prices, duplicates merged';
+  assert (res ->> 'subtotal_ngn')::int = (select price_ngn * 2 from public.products where sku = 'JC-WS-STAND-01')
+    + (select price_ngn from public.bundles where slug = 'jaracharge-starter'), 'subtotal from DB prices, duplicates merged';
   assert jsonb_array_length(res -> 'items') = 2, 'two lines after merging';
   assert (select count(*) from public.customers) = 1, 'customer created';
 end $$;
@@ -133,7 +134,7 @@ select pg_temp.expect_error($q$ select public.set_order_status((select id from p
 update public.orders set delivery_fee_ngn = 3500;
 select public.set_order_status((select id from public.orders limit 1), 'awaiting_payment');
 do $$ begin
-  assert (select total_ngn from public.orders limit 1) = 77000 + 3500, 'total includes delivery';
+  assert (select total_ngn = subtotal_ngn + 3500 from public.orders limit 1), 'total includes delivery';
 end $$;
 select pg_temp.expect_error($q$ select public.set_order_status((select id from public.orders limit 1), 'paid') $q$, 'PAYMENT_REFERENCE_REQUIRED');
 select public.set_order_status((select id from public.orders limit 1), 'paid', null, 'TRF-123456');

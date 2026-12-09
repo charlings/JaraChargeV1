@@ -1,13 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck, Landmark, MessageCircle, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronRight, Landmark, MessageCircle, Truck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { AddToCartButton } from "@/components/store/add-to-cart-button";
-import { AvailabilityMeter } from "@/components/store/availability";
 import { ProductCard } from "@/components/store/product-card";
-import { photos } from "@/features/catalog/photos";
+import { cutouts, photos } from "@/features/catalog/photos";
 import { getBundles, getCategories, getFeaturedProducts } from "@/features/catalog/queries";
-import type { BundleSummary, ProductSummary } from "@/features/catalog/types";
+import type { BundleSummary, CategorySummary } from "@/features/catalog/types";
 import { formatNaira } from "@/lib/money";
 
 export default async function HomePage() {
@@ -16,80 +15,41 @@ export default async function HomePage() {
     getFeaturedProducts(8),
     getBundles(),
   ]);
-  const spotlight = featured[0];
 
   return (
     <>
-      <Hero spotlight={spotlight} />
-      <TrustStrip />
+      <Hero />
+      <FeatureBar />
+      <Categories categories={categories} />
 
-      {/* Categories */}
-      <section aria-labelledby="categories-heading" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 md:pt-24">
-        <SectionHeading
-          id="categories-heading"
-          title="Shop by category"
-          href="/shop"
-          linkLabel="All products"
-        />
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-          {categories.map((c, i) => (
-            <li key={c.slug}>
-              <Link
-                href={`/category/${c.slug}`}
-                className="group rounded-card bg-navy relative block aspect-[4/3] overflow-hidden"
-              >
-                {c.imageUrl && (
-                  <Image
-                    src={c.imageUrl}
-                    alt=""
-                    fill
-                    priority={i < 3}
-                    sizes="(min-width: 1024px) 400px, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                )}
-                <span className="from-navy-950/85 via-navy-950/20 absolute inset-0 bg-gradient-to-t to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                  <span className="font-display block text-base font-bold text-white sm:text-xl">
-                    {c.name}
-                  </span>
-                  <span className="mt-1 hidden text-sm text-white/75 sm:block">{c.blurb}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Featured products */}
-      <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 md:pt-24">
+      <section aria-labelledby="featured-heading" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
         <SectionHeading
           id="featured-heading"
           title="Picked for remote work"
-          intro="Gear people ask for most when they start a remote job."
           href="/shop"
-          linkLabel="See everything"
+          linkLabel="View all products"
         />
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-          {featured.map((p) => (
-            <ProductCard key={p.id} product={p} />
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {featured.map((p, i) => (
+            <ProductCard key={p.id} product={p} priority={i < 4} />
           ))}
         </div>
       </section>
 
       <PromoPair />
 
-      {/* Bundles */}
       {bundles.length > 0 && (
-        <section aria-labelledby="bundles-heading" className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 md:pt-24">
+        <section aria-labelledby="bundles-heading" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
           <SectionHeading
             id="bundles-heading"
             title="Ready-made setups"
-            intro="Everything for one kind of workday, priced together. Swap items on WhatsApp if you need to."
             href="/bundles"
             linkLabel="All setups"
           />
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
+          <p className="text-slate mt-2 max-w-2xl text-sm">
+            Everything for one kind of workday, priced together. Swap items on WhatsApp if you need to.
+          </p>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
             {bundles.map((b) => (
               <BundleCard key={b.id} bundle={b} />
             ))}
@@ -103,117 +63,167 @@ export default async function HomePage() {
   );
 }
 
-function Hero({ spotlight }: { spotlight?: ProductSummary }) {
+/* ─── Hero ─────────────────────────────────────────────────────────────────── */
+
+function Hero() {
   return (
-    <section className="bg-navy-950 relative isolate overflow-hidden text-white">
-      <div
-        aria-hidden
-        className="bg-blue/20 absolute top-1/2 right-[-10%] -z-10 size-[720px] -translate-y-1/2 rounded-full blur-[120px]"
-      />
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-4 pt-14 pb-20 sm:px-6 md:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:pb-24">
+    <section className="bg-night relative isolate overflow-hidden text-white">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="bg-blue/20 absolute top-1/2 right-[8%] size-[560px] -translate-y-1/2 rounded-full blur-[120px]" />
+        <div className="via-blue absolute right-[-12%] bottom-[26%] h-[2px] w-[72%] rotate-[-22deg] bg-gradient-to-l from-white to-transparent shadow-[0_0_26px_5px_rgb(57_120_246/0.55)]" />
+        <div className="from-blue absolute right-[-8%] bottom-[14%] h-px w-[58%] rotate-[-12deg] bg-gradient-to-l to-transparent shadow-[0_0_18px_3px_rgb(57_120_246/0.35)]" />
+      </div>
+
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-6 px-4 pt-12 sm:px-6 lg:min-h-[560px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-0">
         <div className="max-w-xl">
-          <h1 className="text-[2.6rem] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">
-            Everything your workspace needs.
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
-            Stands, headsets, hubs and backup power for people who work from home, a hub or anywhere with
-            Wi‑Fi. Every order is checked before it ships.
+          <p className="text-blue text-[11px] font-bold tracking-[0.16em] uppercase sm:text-xs">
+            Remote work gear, checked before it ships
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/shop" size="lg">
-              Shop all products
-            </ButtonLink>
-            <ButtonLink href="/bundles" size="lg" variant="ghostLight">
-              See ready-made setups
-            </ButtonLink>
+          <h1 className="mt-5 text-[1.9rem] leading-[1.04] font-extrabold tracking-[-0.01em] uppercase min-[400px]:text-[2.1rem] sm:text-5xl lg:text-[3.5rem]">
+            <span className="block">Everything your</span>
+            <span className="block">workspace needs.</span>
+            <span className="text-blue block">Fully charged.</span>
+          </h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
+            Stands, headsets, hubs and backup power for people who work from home, a hub or anywhere with
+            Wi‑Fi.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/shop"
+              className="rounded-control bg-blue inline-flex h-12 items-center gap-2 px-6 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors hover:bg-blue-600"
+            >
+              Shop now <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <Link
+              href="/bundles"
+              className="rounded-control inline-flex h-12 items-center border border-white/25 px-6 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors hover:border-white/60 hover:bg-white/5"
+            >
+              Explore setups
+            </Link>
           </div>
         </div>
 
-        <div className="relative lg:pb-10 lg:pl-10">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] ring-1 ring-white/10">
+        <div className="relative mx-auto h-[300px] w-full max-w-[560px] sm:h-[400px] lg:h-[540px]">
+          {/* Pedestal */}
+          <div className="absolute bottom-[7%] left-1/2 h-[15%] w-[62%] -translate-x-1/2">
+            <div className="h-[20%] rounded-t-[3px] border-t border-white/15 bg-gradient-to-b from-[#2e3746] to-[#1a202b]" />
+            <div className="h-[78%] bg-gradient-to-b from-[#141922] to-[#07090d] shadow-[0_30px_60px_-10px_rgb(0_0_0/0.9)]" />
+          </div>
+          <Link
+            href="/category/audio-video"
+            aria-label="Shop audio and video"
+            className="absolute inset-x-[10%] top-[7%] bottom-[19%]"
+          >
             <Image
-              src={photos.heroDesk}
-              alt="A tidy desk at night with a monitor, laptop, keyboard and desk lamp"
+              src={cutouts.heroHeadphones}
+              alt="Black over-ear headphones"
               fill
               priority
-              sizes="(min-width: 1024px) 640px, 100vw"
-              className="object-cover object-[72%_center]"
+              sizes="(min-width: 1024px) 480px, 80vw"
+              className="object-contain drop-shadow-[0_34px_38px_rgb(0_0_0/0.75)]"
             />
-          </div>
-
-          {spotlight && (
-            <article className="text-ink relative mx-auto -mt-10 flex w-[92%] max-w-sm items-center gap-4 rounded-[18px] bg-white p-3 pr-4 shadow-[0_24px_50px_-18px_rgb(0_0_0/0.6)] lg:absolute lg:bottom-0 lg:left-0 lg:mt-0 lg:w-[360px]">
-              <Link
-                href={`/product/${spotlight.slug}`}
-                className="bg-offwhite relative size-20 shrink-0 overflow-hidden rounded-[10px]"
-              >
-                {spotlight.imageUrl && (
-                  <Image
-                    src={spotlight.imageUrl}
-                    alt={spotlight.imageAlt}
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                )}
-              </Link>
-              <div className="min-w-0 flex-1">
-                <p className="text-blue text-xs font-semibold">This week&apos;s pick</p>
-                <h2 className="mt-0.5 line-clamp-2 font-sans text-sm leading-snug font-semibold">
-                  <Link href={`/product/${spotlight.slug}`} className="hover:text-blue">
-                    {spotlight.name}
-                  </Link>
-                </h2>
-                <p className="mt-1 flex items-baseline gap-2">
-                  <span className="text-navy font-bold">{formatNaira(spotlight.price)}</span>
-                  {spotlight.compareAtPrice && (
-                    <span className="text-slate text-xs line-through">
-                      {formatNaira(spotlight.compareAtPrice)}
-                    </span>
-                  )}
-                </p>
-                <AvailabilityMeter
-                  className="mt-1"
-                  availability={spotlight.availability}
-                  leadTimeDays={spotlight.leadTimeDays}
-                />
-              </div>
-              <AddToCartButton
-                type="product"
-                id={spotlight.id}
-                slug={spotlight.slug}
-                name={spotlight.name}
-                imageUrl={spotlight.imageUrl}
-                price={spotlight.price}
-                maxQuantity={spotlight.stockQty ?? undefined}
-                disabled={spotlight.availability === "out_of_stock"}
-              />
-            </article>
-          )}
+          </Link>
         </div>
       </div>
     </section>
   );
 }
 
-const trust = [
-  { icon: BadgeCheck, title: "Checked before it ships", body: "Right model, no damage, all accessories." },
-  { icon: Truck, title: "Delivery across Nigeria", body: "Fee confirmed for your address before you pay." },
-  { icon: Landmark, title: "Pay by bank transfer", body: "No card needed. Pay once we've confirmed." },
-  { icon: MessageCircle, title: "Help on WhatsApp", body: "Real people who know the products." },
+const features = [
+  {
+    icon: Truck,
+    title: "Delivery across Nigeria",
+    body: "Fee confirmed before you pay",
+    href: "/policies/delivery",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Checked before it ships",
+    body: "Right model, nothing missing",
+    href: "/policies/returns",
+  },
+  { icon: Landmark, title: "Pay by bank transfer", body: "No card needed", href: "/faq" },
+  { icon: MessageCircle, title: "Help on WhatsApp", body: "Real people, real answers", href: "/contact" },
 ];
 
-function TrustStrip() {
+function FeatureBar() {
   return (
-    <section aria-label="Why shop with JaraCharge" className="border-line border-b bg-white">
-      <ul className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
-        {trust.map((t) => (
-          <li key={t.title} className="flex gap-3 px-4 py-4 sm:px-6 sm:py-6">
-            <t.icon className="text-blue mt-0.5 size-5 shrink-0" aria-hidden />
-            <div>
-              <p className="text-navy text-sm font-semibold">{t.title}</p>
-              <p className="text-slate mt-1 hidden text-sm leading-relaxed sm:block">{t.body}</p>
-            </div>
+    <section
+      aria-label="Why shop with JaraCharge"
+      className="bg-night-800 border-t border-white/5 text-white"
+    >
+      <ul className="mx-auto max-w-7xl divide-y divide-white/10 px-4 sm:px-6 md:grid md:grid-cols-4 md:divide-y-0">
+        {features.map((f) => (
+          <li key={f.title}>
+            <Link href={f.href} className="flex items-center gap-3.5 py-4 md:py-6">
+              <f.icon className="size-6 shrink-0 text-white/85" strokeWidth={1.6} aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-bold tracking-[0.06em] uppercase">{f.title}</span>
+                <span className="mt-0.5 block text-xs text-white/60">{f.body}</span>
+              </span>
+              <ChevronRight className="size-4 text-white/40 md:hidden" aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ─── Categories ───────────────────────────────────────────────────────────── */
+
+function Categories({ categories }: { categories: CategorySummary[] }) {
+  return (
+    <section aria-labelledby="categories-heading" className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16">
+      <SectionHeading id="categories-heading" title="Shop by category" href="/shop" linkLabel="View all" />
+
+      {/* Phones: round chips that scroll sideways */}
+      <ul className="-mx-4 mt-5 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:hidden">
+        {categories.map((c) => (
+          <li key={c.slug} className="snap-start">
+            <Link
+              href={`/category/${c.slug}`}
+              className="flex w-[72px] flex-col items-center gap-2 text-center"
+            >
+              <span className="bg-stage relative grid size-[68px] place-items-center rounded-full">
+                {c.imageUrl && (
+                  <Image
+                    src={c.imageUrl}
+                    alt=""
+                    fill
+                    sizes="68px"
+                    className="object-contain p-3 mix-blend-multiply"
+                  />
+                )}
+              </span>
+              <span className="text-ink text-[11px] leading-tight font-semibold">{c.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {/* Larger screens: tiles */}
+      <ul className="mt-6 hidden grid-cols-3 gap-4 md:grid lg:grid-cols-6">
+        {categories.map((c) => (
+          <li key={c.slug}>
+            <Link
+              href={`/category/${c.slug}`}
+              className="group bg-stage flex h-full flex-col items-center rounded-[16px] px-4 pt-5 pb-4 text-center transition-shadow hover:shadow-[0_16px_40px_-20px_rgb(15_27_43/0.35)]"
+            >
+              <span className="relative block aspect-[4/3] w-full">
+                {c.imageUrl && (
+                  <Image
+                    src={c.imageUrl}
+                    alt=""
+                    fill
+                    sizes="180px"
+                    className="object-contain mix-blend-multiply drop-shadow-[0_10px_14px_rgb(15_27_43/0.18)] transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                )}
+              </span>
+              <span className="text-ink mt-3 text-sm font-semibold">{c.name}</span>
+            </Link>
           </li>
         ))}
       </ul>
@@ -224,63 +234,60 @@ function TrustStrip() {
 function SectionHeading({
   id,
   title,
-  intro,
   href,
   linkLabel,
 }: {
   id: string;
   title: string;
-  intro?: string;
   href: string;
   linkLabel: string;
 }) {
   return (
     <div className="flex items-end justify-between gap-6">
-      <div className="max-w-2xl">
-        <h2 id={id} className="text-navy text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">
-          {title}
-        </h2>
-        {intro && <p className="text-slate mt-3">{intro}</p>}
-      </div>
+      <h2 id={id} className="text-navy text-lg font-extrabold tracking-[0.02em] uppercase sm:text-xl">
+        {title}
+      </h2>
       <Link
         href={href}
-        className="text-blue shrink-0 text-sm font-semibold underline-offset-4 hover:underline"
+        className="text-ink/80 hover:text-blue inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.06em] uppercase"
       >
-        {linkLabel}
+        {linkLabel} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
     </div>
   );
 }
 
+/* ─── Promos, bundles, help ────────────────────────────────────────────────── */
+
 function PromoPair() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-4 px-4 pt-16 sm:px-6 md:grid-cols-2 md:pt-24">
+    <section className="mx-auto grid max-w-7xl gap-4 px-4 pt-14 sm:px-6 md:grid-cols-2 md:pt-20">
       <Link
         href="/category/power-charging"
-        className="group bg-navy relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[18px] p-7 text-white sm:p-9"
+        className="group bg-night relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px] p-7 text-white sm:p-9"
       >
         <Image
           src={photos.ups}
           alt=""
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="-z-20 object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          className="-z-20 object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <span className="from-navy-950 via-navy-950/60 absolute inset-0 -z-10 bg-gradient-to-t from-20% via-55% to-transparent" />
-        <h2 className="max-w-sm text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
-          Keep working when the power goes.
+        <span className="from-night via-night/60 absolute inset-0 -z-10 bg-gradient-to-t from-20% via-55% to-transparent" />
+        <h2 className="max-w-sm text-2xl font-extrabold uppercase sm:text-[1.7rem]">
+          Keep working when the light goes.
         </h2>
-        <p className="mt-2 max-w-sm text-sm text-white/75 sm:text-base">
+        <p className="mt-2 max-w-sm text-sm text-white/75">
           Router UPS, laptop power banks and surge protection.
         </p>
-        <span className="rounded-control text-navy group-hover:bg-blue mt-6 inline-flex w-fit bg-white px-5 py-3 text-sm font-semibold transition-colors group-hover:text-white">
-          Shop power &amp; charging
+        <span className="rounded-control text-navy group-hover:bg-blue mt-6 inline-flex w-fit items-center gap-2 bg-white px-5 py-3 text-xs font-bold tracking-[0.06em] uppercase transition-colors group-hover:text-white">
+          Shop power <ArrowRight className="size-3.5" aria-hidden />
         </span>
       </Link>
 
       <Link
         href="/category/audio-video"
-        className="group relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden rounded-[18px] bg-blue-50 p-7 sm:p-9"
+        className="group relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px] bg-blue-50 p-7 sm:p-9"
       >
         <Image
           src={photos.workerVideoCall}
@@ -290,14 +297,14 @@ function PromoPair() {
           className="-z-20 object-cover object-[60%_30%] transition-transform duration-500 group-hover:scale-[1.03]"
         />
         <span className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-25% via-white/70 via-55% to-transparent" />
-        <h2 className="text-navy max-w-sm text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">
+        <h2 className="text-navy max-w-sm text-2xl font-extrabold uppercase sm:text-[1.7rem]">
           Sound clear on every call.
         </h2>
-        <p className="text-ink/75 mt-2 max-w-sm text-sm sm:text-base">
-          Headsets with proper mics, and webcams that make interviews easier.
+        <p className="text-ink/75 mt-2 max-w-sm text-sm">
+          Headsets with proper mics, and webcams for interviews.
         </p>
-        <span className="rounded-control bg-navy group-hover:bg-blue mt-6 inline-flex w-fit px-5 py-3 text-sm font-semibold text-white transition-colors">
-          Shop audio &amp; video
+        <span className="rounded-control bg-navy group-hover:bg-blue mt-6 inline-flex w-fit items-center gap-2 px-5 py-3 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors">
+          Shop audio &amp; video <ArrowRight className="size-3.5" aria-hidden />
         </span>
       </Link>
     </section>
@@ -308,29 +315,35 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
   const saving = bundle.itemsTotal - bundle.price;
   const images = bundle.items.filter((i) => i.imageUrl).slice(0, 4);
   return (
-    <article className="border-line flex flex-col rounded-[18px] border bg-white p-4">
+    <article className="border-line flex flex-col rounded-[18px] border bg-white p-3">
       <Link
         href={`/bundles/${bundle.slug}`}
-        className="rounded-card grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-1.5 overflow-hidden"
+        className="grid aspect-[4/3] grid-cols-2 grid-rows-2 gap-2"
         aria-label={bundle.name}
       >
         {images.map((img, i) => (
           <span
             key={img.name}
-            className={`bg-offwhite relative ${images.length === 3 && i === 0 ? "row-span-2" : ""}`}
+            className={`bg-stage relative rounded-[12px] ${images.length === 3 && i === 0 ? "row-span-2" : ""}`}
           >
-            <Image src={img.imageUrl!} alt="" fill sizes="200px" className="object-cover" />
+            <Image
+              src={img.imageUrl!}
+              alt=""
+              fill
+              sizes="200px"
+              className="object-contain p-4 mix-blend-multiply"
+            />
           </span>
         ))}
       </Link>
-      <div className="flex flex-1 flex-col px-1 pt-5">
-        <h3 className="text-navy text-xl font-extrabold tracking-[-0.01em]">
+      <div className="flex flex-1 flex-col px-2 pt-4 pb-2">
+        <h3 className="text-navy text-lg font-extrabold uppercase">
           <Link href={`/bundles/${bundle.slug}`} className="hover:text-blue">
             {bundle.name}
           </Link>
         </h3>
         <p className="text-slate mt-1 text-sm">{bundle.description}</p>
-        <ul className="text-ink/80 mt-4 space-y-1.5 text-sm">
+        <ul className="text-ink/80 mt-3 space-y-1 text-sm">
           {bundle.items.map((i) => (
             <li key={i.name} className="flex gap-2">
               <span className="bg-blue mt-2 size-1 shrink-0 rounded-full" aria-hidden />
@@ -339,20 +352,21 @@ function BundleCard({ bundle }: { bundle: BundleSummary }) {
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-6">
+        <div className="mt-auto pt-5">
           <p className="flex items-baseline gap-2">
             <span className="text-navy text-2xl font-bold">{formatNaira(bundle.price)}</span>
             {saving > 0 && <span className="text-ok text-sm font-semibold">Save {formatNaira(saving)}</span>}
           </p>
           <AddToCartButton
             variant="full"
-            className="mt-4"
+            className="mt-3"
             type="bundle"
             id={bundle.id}
             slug={bundle.slug}
             name={bundle.name}
             imageUrl={images[0]?.imageUrl ?? null}
             price={bundle.price}
+            label="Add setup to cart"
           />
         </div>
       </div>
@@ -369,25 +383,25 @@ const steps = [
 
 function HowOrderingWorks() {
   return (
-    <section aria-labelledby="how-heading" className="bg-offwhite mt-16 md:mt-24">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+    <section aria-labelledby="how-heading" className="bg-stage mt-14 md:mt-20">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
         <h2
           id="how-heading"
-          className="text-navy max-w-xl text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl"
+          className="text-navy text-lg font-extrabold tracking-[0.02em] uppercase sm:text-xl"
         >
-          No card needed. Here&apos;s how ordering works.
+          How ordering works
         </h2>
-        <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {steps.map((s, i) => (
-            <li key={s.title} className="relative lg:pr-6">
+            <li key={s.title} className="lg:pr-6">
               <div className="flex items-center gap-3">
-                <span className="bg-navy font-display grid size-10 place-items-center rounded-full text-sm font-bold text-white">
+                <span className="bg-navy grid size-9 place-items-center rounded-full text-sm font-bold text-white">
                   {i + 1}
                 </span>
                 {i < steps.length - 1 && <span className="bg-line hidden h-px flex-1 lg:block" aria-hidden />}
               </div>
-              <h3 className="text-navy mt-5 text-lg font-bold">{s.title}</h3>
-              <p className="text-slate mt-1.5 text-sm leading-relaxed">{s.body}</p>
+              <h3 className="text-navy mt-4 text-base font-bold">{s.title}</h3>
+              <p className="text-slate mt-1 text-sm leading-relaxed">{s.body}</p>
             </li>
           ))}
         </ol>
@@ -398,9 +412,9 @@ function HowOrderingWorks() {
 
 function HelpBand() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-      <div className="bg-navy grid overflow-hidden rounded-[18px] text-white md:grid-cols-2">
-        <div className="relative min-h-[260px]">
+    <section className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+      <div className="bg-night grid overflow-hidden rounded-[18px] text-white md:grid-cols-2">
+        <div className="relative min-h-[240px]">
           <Image
             src={photos.workerHeadphones}
             alt="A man with headphones working on his laptop by a window"
@@ -410,12 +424,16 @@ function HelpBand() {
           />
         </div>
         <div className="flex flex-col justify-center p-8 sm:p-12">
-          <h2 className="text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">Not sure what you need?</h2>
-          <p className="mt-4 max-w-md text-white/75">
+          <h2 className="text-2xl font-extrabold uppercase sm:text-3xl">Not sure what you need?</h2>
+          <p className="mt-4 max-w-md text-white/70">
             Starting a support job, fighting neck pain, or losing Wi‑Fi every time the light goes? Tell us how
             you work and your budget. We&apos;ll suggest a setup.
           </p>
-          <ButtonLink href="/contact" size="lg" className="mt-8 w-fit">
+          <ButtonLink
+            href="/contact"
+            size="lg"
+            className="mt-8 w-fit text-[13px] tracking-[0.06em] uppercase"
+          >
             <MessageCircle aria-hidden /> Ask us on WhatsApp
           </ButtonLink>
         </div>

@@ -4,7 +4,13 @@ import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { sampleBundles, sampleCategories, sampleProducts } from "./sample-catalog";
 import { launchCategories } from "./categories";
-import { resolveImageUrl, type BundleSummary, type CategorySummary, type ProductSummary } from "./types";
+import {
+  resolveImageUrl,
+  type BundleSummary,
+  type CategorySummary,
+  type ProductDetail,
+  type ProductSummary,
+} from "./types";
 
 /**
  * Public catalogue reads. Cached; admin writes call updateTag('products' | 'categories' | 'bundles').
@@ -140,4 +146,80 @@ export async function getBundles(): Promise<BundleSummary[]> {
       }),
     };
   });
+}
+
+type ProductDetailRow = ProductRow & {
+  brand: string | null;
+  description: string | null;
+  specs: { key: string; value: string }[] | null;
+  categories: { slug: string; name: string } | null;
+};
+
+export async function getProductSlugs(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  if (!hasSupabaseEnv()) return sampleProducts.map((p) => p.slug);
+
+  const { data, error } = await createPublicClient().from("products").select("slug");
+  if (error) throw error;
+  return data.map((r) => r.slug);
+}
+
+export async function getProductBySlug(slug: string): Promise<ProductDetail | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  if (!hasSupabaseEnv()) return sampleProducts.find((p) => p.slug === slug) ?? null;
+
+  const { data, error } = await createPublicClient()
+    .from("products")
+    .select(`${productSelect}, brand, description, specs, categories(slug, name)`)
+    .eq("slug", slug)
+    .maybeSingle()
+    .overrideTypes<ProductDetailRow | null, { merge: false }>();
+  if (error) throw error;
+  if (!data) return null;
+
+  const summary = toSummary(data);
+  const images = [...(data.product_images ?? [])]
+    .sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || a.sort_order - b.sort_order)
+    .map((img) => ({ url: resolveImageUrl(img.storage_path)!, alt: img.alt || data.name }))
+    .filter((img) => img.url);
+
+  return {
+    ...summary,
+    brand: data.brand,
+    categoryName: data.categories?.name ?? "",
+    description: data.description,
+    specs: data.specs ?? [],
+    images,
+  };
+}
+
+export async function getRelatedProducts(
+  categorySlug: string,
+  excludeId: string,
+  limit = 4,
+): Promise<ProductSummary[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products");
+  if (!hasSupabaseEnv()) {
+    const same = sampleProducts.filter(
+      (p) => p.categorySlug === categorySlug && p.id !== excludeId && p.imageUrl,
+    );
+    const others = sampleProducts.filter((p) => p.categorySlug !== categorySlug && p.imageUrl);
+    return [...same, ...others].slice(0, limit);
+  }
+
+  const { data, error } = await createPublicClient()
+    .from("products")
+    .select(`${productSelect.replace("categories(slug)", "categories!inner(slug)")}`)
+    .eq("categories.slug", categorySlug)
+    .neq("id", excludeId)
+    .limit(limit)
+    .overrideTypes<ProductRow[], { merge: false }>();
+  if (error) throw error;
+  return data.map(toSummary);
 }

@@ -15,18 +15,18 @@ values
    (select id from cat where slug = 'workspace-essentials'), 'Full-size quiet keyboard and mouse on one USB receiver.',
    '[{"key":"Connection","value":"2.4 GHz USB receiver"}]', '{keyboard,mouse}',
    16500, null, 'on_order', null, 2, true, 'published'),
-  ('JC-WS-MOUSE-01', 'Ergonomic Vertical Wireless Mouse', 'ergonomic-vertical-wireless-mouse',
-   (select id from cat where slug = 'workspace-essentials'), 'Keeps your wrist in a natural handshake position.',
+  ('JC-WS-MOUSE-01', 'Ergonomic Trackball Mouse', 'ergonomic-trackball-mouse',
+   (select id from cat where slug = 'workspace-essentials'), 'Move the cursor with your thumb, not your wrist.',
    '[{"key":"Connection","value":"Bluetooth + USB receiver"}]', '{ergonomic,mouse}',
    14000, null, 'on_order', null, 2, false, 'published'),
-  ('JC-WS-MAT-01', 'Large Desk Mat (90 × 40 cm)', 'large-desk-mat-90x40',
-   (select id from cat where slug = 'workspace-essentials'), 'Smooth surface for keyboard and mouse, protects your desk.',
-   '[{"key":"Size","value":"90 × 40 cm"}]', '{desk}',
-   9000, null, 'on_order', null, 2, false, 'published'),
-  ('JC-AV-HEADSET-01', 'USB Headset with Noise-Cancelling Mic', 'usb-headset-noise-cancelling-mic',
-   (select id from cat where slug = 'audio-video'), 'Clear voice for calls, support shifts and meetings.',
-   '[{"key":"Connection","value":"USB-A"},{"key":"Mic","value":"Noise-cancelling boom"}]', '{headset,calls}',
-   34000, null, 'limited_stock', 2, null, true, 'published'),
+  ('JC-WS-KEYB-01', 'Compact Mechanical Keyboard (65%)', 'compact-mechanical-keyboard-65',
+   (select id from cat where slug = 'workspace-essentials'), 'Small footprint, satisfying keys.',
+   '[{"key":"Layout","value":"65%"}]', '{keyboard}',
+   22000, null, 'on_order', null, 2, false, 'published'),
+  ('JC-AV-HEADSET-01', 'Over-Ear Wired Headphones', 'over-ear-wired-headphones',
+   (select id from cat where slug = 'audio-video'), 'Soft ear cushions for long listening and focus time.',
+   '[{"key":"Connection","value":"3.5 mm jack"},{"key":"Cable","value":"1.2 m"}]', '{headphones}',
+   25000, null, 'limited_stock', 2, null, true, 'published'),
   ('JC-AV-WEBCAM-01', '1080p Webcam with Microphone', '1080p-webcam-with-microphone',
    (select id from cat where slug = 'audio-video'), 'Sharp video for interviews and meetings; clips on any laptop.',
    '[{"key":"Resolution","value":"1920 × 1080"}]', '{webcam,video}',
@@ -70,8 +70,8 @@ values
 on conflict (sku) do nothing;
 
 insert into public.bundles (name, slug, description, price_ngn, status) values
-  ('Starter Desk', 'jaracharge-starter', 'A comfortable first setup for a new remote job.', 38500, 'published'),
-  ('Call Ready', 'jaracharge-professional', 'For support agents and VAs who are on calls all day.', 86000, 'published'),
+  ('Starter Desk', 'jaracharge-starter', 'A comfortable first setup for a new remote job.', 49500, 'published'),
+  ('Call Ready', 'jaracharge-professional', 'For support agents and VAs who are on calls all day.', 77000, 'published'),
   ('Developer Desk', 'jaracharge-productivity', 'For developers and designers who plug in a lot of gear.', 62000, 'published')
 on conflict (slug) do nothing;
 
@@ -80,7 +80,7 @@ select b.id, p.id, 1
 from (values
   ('jaracharge-starter', 'JC-WS-STAND-01'),
   ('jaracharge-starter', 'JC-WS-COMBO-01'),
-  ('jaracharge-starter', 'JC-WS-MAT-01'),
+  ('jaracharge-starter', 'JC-WS-KEYB-01'),
   ('jaracharge-professional', 'JC-AV-HEADSET-01'),
   ('jaracharge-professional', 'JC-AV-WEBCAM-01'),
   ('jaracharge-professional', 'JC-WS-STAND-01'),
@@ -94,37 +94,36 @@ join public.bundles b on b.slug = v.bundle_slug
 join public.products p on p.sku = v.sku
 on conflict do nothing;
 
--- Placeholder photos (Unsplash, free licence). image paths may be absolute URLs; real uploads use
--- Storage paths. Replace with supplier photos through the admin.
+-- Placeholder product cut-outs (Unsplash photos with the background removed, served from /public/sample).
+-- Image paths may be site paths or URLs; real uploads use Storage paths. Replace via the admin.
 insert into public.product_images (product_id, storage_path, alt, sort_order, is_primary)
-select p.id, 'https://images.unsplash.com/' || v.photo, p.name, 0, true
+select p.id, '/sample/' || v.file || '.webp', p.name, 0, true
 from (values
-  ('JC-WS-STAND-01', 'photo-1629317480872-45e07211ffd4'),
-  ('JC-WS-COMBO-01', 'photo-1677245359931-0bd5993ad965'),
-  ('JC-WS-MOUSE-01', 'photo-1602726428221-9af5b227ed5d'),
-  ('JC-WS-MAT-01', 'photo-1584727151652-d09b17ebf23f'),
-  ('JC-AV-HEADSET-01', 'photo-1553775282-20af80779df7'),
-  ('JC-AV-WEBCAM-01', 'photo-1623949556303-b0d17d198863'),
-  ('JC-CN-HUB-01', 'photo-1616578273461-3a99ce422de6'),
-  ('JC-CN-HDMI-01', 'photo-1760462788271-2909bf082437'),
-  ('JC-PW-UPS-01', 'photo-1736516434209-51ece1006788'),
-  ('JC-PW-BANK-01', 'photo-1585995603413-eb35b5f4a50b'),
-  ('JC-ST-SSD-01', 'photo-1577538926210-fc6cc624fde2'),
-  ('JC-LS-LAMP-01', 'photo-1570974802254-4b0ad1a755f5')
-) as v (sku, photo)
+  ('JC-WS-STAND-01', 'laptop-stand'),
+  ('JC-WS-COMBO-01', 'keyboard-mouse-combo'),
+  ('JC-WS-MOUSE-01', 'ergonomic-mouse'),
+  ('JC-WS-KEYB-01', 'compact-keyboard'),
+  ('JC-AV-HEADSET-01', 'headphones-white'),
+  ('JC-AV-WEBCAM-01', 'webcam'),
+  ('JC-CN-HUB-01', 'usb-c-hub'),
+  ('JC-PW-UPS-01', 'mini-ups'),
+  ('JC-PW-BANK-01', 'power-banks'),
+  ('JC-ST-SSD-01', 'portable-ssd'),
+  ('JC-LS-LAMP-01', 'desk-lamp')
+) as v (sku, file)
 join public.products p on p.sku = v.sku
 where not exists (select 1 from public.product_images pi where pi.product_id = p.id);
 
 update public.products set is_featured = true
 where sku in ('JC-WS-STAND-01','JC-WS-COMBO-01','JC-AV-HEADSET-01','JC-AV-WEBCAM-01','JC-CN-HUB-01','JC-PW-UPS-01','JC-PW-BANK-01','JC-ST-SSD-01');
 
-update public.categories c set image_path = 'https://images.unsplash.com/' || v.photo
+update public.categories c set image_path = '/sample/' || v.file || '.webp'
 from (values
-  ('workspace-essentials', 'photo-1623251606108-512c7c4a3507'),
-  ('audio-video', 'photo-1583394838336-acd977736f90'),
-  ('connectivity', 'photo-1616578273577-5d54546f4dec'),
-  ('power-charging', 'photo-1596207891316-23851be3cc20'),
-  ('storage-memory', 'photo-1725085815038-279c8139c8a4'),
-  ('workspace-lifestyle', 'photo-1526040652367-ac003a0475fe')
-) as v (slug, photo)
+  ('workspace-essentials', 'laptop-stand'),
+  ('audio-video', 'headphones-white'),
+  ('connectivity', 'usb-c-hub'),
+  ('power-charging', 'power-banks'),
+  ('storage-memory', 'portable-ssd'),
+  ('workspace-lifestyle', 'desk-lamp')
+) as v (slug, file)
 where c.slug = v.slug and c.image_path is null;
