@@ -8,6 +8,11 @@ PG_BIN="${PG_BIN:-$(dirname "$(command -v initdb 2>/dev/null || ls -d /usr/lib/p
 WORK="$(mktemp -d)"
 PORT="${PGPORT_TEST:-54329}"
 RUN_AS=()
+# Copy the SQL into the work folder so the postgres user can read it when running as root.
+mkdir -p "$WORK/src/tests"
+cp -r "$ROOT/supabase" "$WORK/src/"
+cp -r "$ROOT/tests/db" "$WORK/src/tests/"
+SRC="$WORK/src"
 if [ "$(id -u)" = "0" ]; then
   chown -R postgres "$WORK"
   RUN_AS=(runuser -u postgres --)
@@ -21,11 +26,11 @@ trap cleanup EXIT
 
 PSQL=("${RUN_AS[@]}" psql -X -q -v ON_ERROR_STOP=1 -h "$WORK" -p "$PORT" -U postgres -d postgres)
 
-"${PSQL[@]}" -f "$ROOT/tests/db/supabase-stubs.sql"
-for f in "$ROOT"/supabase/migrations/*.sql; do
+"${PSQL[@]}" -f "$SRC/tests/db/supabase-stubs.sql"
+for f in "$SRC"/supabase/migrations/*.sql; do
   echo "migrate: $(basename "$f")"
   "${PSQL[@]}" -f "$f"
 done
-"${PSQL[@]}" -f "$ROOT/supabase/seed.sql"
-"${PSQL[@]}" -f "$ROOT/supabase/sample-data.sql"
-"${PSQL[@]}" -f "$ROOT/tests/db/rls_and_orders.test.sql"
+"${PSQL[@]}" -f "$SRC/supabase/seed.sql"
+"${PSQL[@]}" -f "$SRC/supabase/sample-data.sql"
+"${PSQL[@]}" -f "$SRC/tests/db/rls_and_orders.test.sql"
