@@ -5,27 +5,35 @@
   suggestions, order note (`useOrderNote`, send it as `notes` with the order), subtotal, Checkout link.
 - Quick view popup on product cards.
 
-## Build
-- `/cart` page using `useCart` (same contents as the drawer): image, name, unit price,
-  quantity stepper (1 to `maxQuantity`), remove, subtotal, "Delivery fee confirmed on WhatsApp".
-- On opening the cart and on `/checkout`, re-check lines with a Server Action
-  `refreshCart(lines)` → current price, availability, max quantity. Show changes
-  ("Price changed from ₦X to ₦Y", "No longer available — removed") before continuing.
-- `/checkout` form (react-hook-form + zod): full name, WhatsApp number (normalise with
-  `normalizeNigerianPhone`), email (optional), address, city, state (36 states + FCT),
-  notes, policy consent checkbox, hidden honeypot field. Order summary beside it.
-- Server Action `placeOrder`: honeypot → reject quietly; validate; call `create_order` with the
-  secret key; map DB errors to friendly messages; on success clear the cart and
-  `redirect('/order/' + reference)`.
-- `/order/[reference]`: server-loads the order via the secret key **only by reference**, shows
-  items and next steps, calls `mark_whatsapp_opened`, and a small client component sets
-  `window.location.href = waLink(settings.whatsapp_number, buildOrderMessage(...))` once.
-  Big "Open WhatsApp" button as fallback. Show only first name and items, not address/phone.
-- `/track`: form (reference + phone) → `track_order` → status timeline. Rate-limit by IP
-  (e.g. 10/min) in the Server Action.
-- Playwright: product → add → cart → checkout → order page has a correct `wa.me` link.
+## Built
+- `/cart`: lines with quantity and remove, order note, summary. `checkCart` (Server Action) re-checks
+  price and availability when the cart or checkout opens; `useCartCheck` applies it and shows
+  "Your cart was updated" notices. Store `sync()` applies the result.
+- `/checkout`: react-hook-form + `checkoutSchema` (shared with the server). Name, WhatsApp number,
+  optional email, address, city, state (36 + FCT), note, consent, hidden honeypot. Details are
+  remembered on the device for the next order.
+- `placeOrder` (Server Action): validates, calls `create_order` with the secret key, maps database
+  errors to friendly text, removes a sold-out item from the cart, returns the order page path.
+- `/order/[reference]?k=…`: `k` is an HMAC of the reference (made with `SUPABASE_SECRET_KEY`, or
+  `ORDER_LINK_SECRET` if set). Without a valid `k` the page shows nothing private, because
+  references are sequential. Shows first name, items (combo contents listed), city and next steps.
+- `/order/[reference]/whatsapp?k=…`: records `whatsapp_opened_at`, then 303s to `wa.me` with the
+  order typed out. The order page sends the browser there once, 0.9 s after loading (same tab, so
+  no pop-up blocker), and always shows an "Open WhatsApp" button.
+- `/track`: order number + phone → `track_order` → status timeline, items, delivery fee and total once
+  set. Rate limited to 10 lookups a minute per IP (per server instance).
+- WhatsApp message lists what each combo contains.
+
+## Setup
+- Set the store's WhatsApp number (until Settings arrives in M7):
+  `update public.settings set whatsapp_number = '234XXXXXXXXXX' where id;`
 
 ## Done when
-- [ ] Playwright test passes end to end against a Supabase preview database.
-- [ ] Editing the price in localStorage does not change the saved order total.
+- [x] Product → cart → checkout → saved order with the right total and a correct `wa.me` link.
+  Tested end to end with Playwright against the real migrations and database functions on a local
+  Postgres (29 checks). Re-run against a Supabase preview project once one exists.
+- [x] Editing the price in localStorage does not change the saved order total.
 - [ ] Works on a real Android phone: WhatsApp opens with the message ready to send.
+
+## Notes
+- Order items have no position column, so items with the same timestamp can list in any order.

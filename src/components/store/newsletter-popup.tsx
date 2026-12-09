@@ -26,7 +26,7 @@ export function NewsletterPopup() {
   }, []);
 
   useEffect(() => {
-    if (/^\/(checkout|order|cart)/.test(pathname)) return;
+    if (/^\/(checkout|order|cart|track)/.test(pathname)) return;
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(KEY);

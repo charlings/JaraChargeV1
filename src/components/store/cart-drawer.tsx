@@ -227,13 +227,22 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
             >
               Checkout
             </Link>
-            <button
-              type="button"
-              onClick={close}
-              className="text-slate hover:text-ink mt-2 w-full py-2 text-xs font-semibold"
-            >
-              Continue shopping
-            </button>
+            <div className="mt-2 flex items-center justify-between">
+              <button
+                type="button"
+                onClick={close}
+                className="text-slate hover:text-ink py-2 text-xs font-semibold"
+              >
+                Continue shopping
+              </button>
+              <Link
+                href="/cart"
+                onClick={close}
+                className="text-slate hover:text-ink py-2 text-xs font-semibold underline underline-offset-4"
+              >
+                View cart
+              </Link>
+            </div>
           </footer>
         )}
       </div>

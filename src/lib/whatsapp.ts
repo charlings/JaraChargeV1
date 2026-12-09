@@ -25,7 +25,13 @@ export type OrderMessageInput = {
   city: string;
   state: string;
   notes?: string | null;
-  items: { name: string; quantity: number; lineTotal: number }[];
+  items: {
+    name: string;
+    quantity: number;
+    lineTotal: number;
+    /** What a combo contains, listed under it. */
+    components?: { name: string; quantity: number }[] | null;
+  }[];
   subtotal: number;
   trackUrl: string;
 };
@@ -44,6 +50,9 @@ export function buildOrderMessage(o: OrderMessageInput): string {
   lines.push("", "Items:");
   o.items.forEach((item, i) => {
     lines.push(`${i + 1}. ${trimName(item.name)} x${item.quantity} - ${formatNairaPlain(item.lineTotal)}`);
+    for (const part of item.components ?? []) {
+      lines.push(`   - ${trimName(part.name)} x${part.quantity}`);
+    }
   });
   lines.push(
     "",

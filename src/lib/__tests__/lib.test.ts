@@ -56,6 +56,24 @@ describe("whatsapp", () => {
     expect(msg).not.toContain("₦");
   });
 
+  it("lists what a combo contains", () => {
+    const msg = buildOrderMessage({
+      ...order,
+      items: [
+        {
+          name: "Starter Desk",
+          quantity: 1,
+          lineTotal: 49500,
+          components: [
+            { name: "Laptop Stand", quantity: 1 },
+            { name: "Compact Keyboard", quantity: 1 },
+          ],
+        },
+      ],
+    });
+    expect(msg).toContain("1. Starter Desk x1 - N49,500\n   - Laptop Stand x1\n   - Compact Keyboard x1");
+  });
+
   it("trims long item names", () => {
     const msg = buildOrderMessage({
       ...order,

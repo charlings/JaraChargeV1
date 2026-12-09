@@ -8,7 +8,9 @@ import { createJSONStorage, persist } from "zustand/middleware";
  * item was added; the server re-prices everything at checkout (create_order).
  */
 
-export const MAX_LINE_QUANTITY = 10;
+import { MAX_LINE_QUANTITY, type CartCheckResult } from "./shared";
+
+export { MAX_LINE_QUANTITY, type CartCheckResult };
 
 export type CartItemType = "product" | "bundle";
 
@@ -35,6 +37,8 @@ type CartState = {
   setQuantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
   clear: () => void;
+  /** Apply the server's current prices and availability (see checkCart). */
+  sync: (results: CartCheckResult[]) => void;
 };
 
 const clamp = (n: number, max: number) => Math.max(1, Math.min(Math.floor(n), max));
@@ -80,6 +84,18 @@ export const useCart = create<CartState>()(
         })),
       remove: (key) => set((state) => ({ lines: state.lines.filter((l) => l.key !== key) })),
       clear: () => set({ lines: [] }),
+      sync: (results) =>
+        set((state) => ({
+          lines: state.lines.flatMap((l) => {
+            const r = results.find((x) => x.key === l.key);
+            if (!r) return [l];
+            if (!r.available) return [];
+            const max = Math.min(r.maxQuantity, MAX_LINE_QUANTITY);
+            return [
+              { ...l, name: r.name, unitPrice: r.price, maxQuantity: max, quantity: clamp(l.quantity, max) },
+            ];
+          }),
+        })),
     }),
     {
       name: "jaracharge-cart",

@@ -7,7 +7,8 @@ import { NewsletterPopup } from "@/components/store/newsletter-popup";
 import { getFeaturedProducts } from "@/features/catalog/queries";
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
-  const suggestions = await getFeaturedProducts(8);
+  // Suggestions are a nice-to-have: never take the whole store down over them.
+  const suggestions = await getFeaturedProducts(8).catch(() => []);
 
   return (
     <>
