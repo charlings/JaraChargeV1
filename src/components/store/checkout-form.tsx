@@ -11,6 +11,7 @@ import { placeOrder } from "@/features/checkout/actions";
 import { checkoutSchema, type CheckoutValues } from "@/features/checkout/schema";
 import { selectCount, selectSubtotal, useCart, useOrderNote } from "@/features/cart/store";
 import { useCartCheck } from "@/features/cart/use-cart-check";
+import { trackShop } from "@/lib/analytics";
 import { formatNaira } from "@/lib/money";
 import { NIGERIAN_STATES } from "@/lib/nigeria";
 import { cn } from "@/lib/utils";
@@ -112,6 +113,20 @@ export function CheckoutForm() {
     },
   });
 
+  // Once per visit to checkout with something in the cart.
+  useEffect(() => {
+    if (!hydrated) return;
+    const lines = useCart.getState().lines;
+    if (!lines.length) return;
+    trackShop({
+      name: "Checkout started",
+      props: {
+        items: lines.reduce((n, l) => n + l.quantity, 0),
+        value: lines.reduce((n, l) => n + l.unitPrice * l.quantity, 0),
+      },
+    });
+  }, [hydrated]);
+
   // Fill in details from the last order on this device, and the note typed in the cart.
   useEffect(() => {
     if (!hydrated) return;
@@ -125,6 +140,13 @@ export function CheckoutForm() {
       const items = useCart.getState().lines.map((l) => ({ type: l.type, id: l.id, quantity: l.quantity }));
       const result = await placeOrder(values, items, company);
       if (result.ok) {
+        trackShop({
+          name: "Order placed",
+          props: {
+            items: items.reduce((n, i) => n + i.quantity, 0),
+            value: useCart.getState().lines.reduce((n, l) => n + l.unitPrice * l.quantity, 0),
+          },
+        });
         saveDetails({
           name: values.name,
           phone: values.phone,

@@ -168,3 +168,15 @@ describe("inspection checklist input", () => {
     expect(isValidInspection(null)).toBe(false);
   });
 });
+
+describe("error page support link", () => {
+  it("goes straight to WhatsApp when the fallback number is set, else to the contact page", async () => {
+    const { supportHref } = await import("@/lib/support");
+    const before = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "234 801 111 2222";
+    expect(supportHref()).toMatch(/^https:\/\/wa\.me\/2348011112222\?text=/);
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = "0801";
+    expect(supportHref()).toBe("/contact");
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = before;
+  });
+});

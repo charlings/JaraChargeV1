@@ -9,6 +9,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
  */
 
 import { MAX_LINE_QUANTITY, type CartCheckResult } from "./shared";
+import { trackShop } from "@/lib/analytics";
 
 export { MAX_LINE_QUANTITY, type CartCheckResult };
 
@@ -49,7 +50,8 @@ export const useCart = create<CartState>()(
   persist(
     (set) => ({
       lines: [],
-      add: (item) =>
+      add: (item) => {
+        trackShop({ name: "Add to cart", props: { type: item.type, price: item.unitPrice } });
         set((state) => {
           const key = cartKey(item.type, item.id);
           const max = Math.min(item.maxQuantity ?? MAX_LINE_QUANTITY, MAX_LINE_QUANTITY);
@@ -75,7 +77,8 @@ export const useCart = create<CartState>()(
               { ...item, key, maxQuantity: max, quantity: clamp(item.quantity ?? 1, max) },
             ],
           };
-        }),
+        });
+      },
       setQuantity: (key, quantity) =>
         set((state) => ({
           lines: state.lines.map((l) =>
