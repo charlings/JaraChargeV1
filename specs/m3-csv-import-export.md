@@ -1,4 +1,4 @@
-# M3 — CSV import and export
+# M3 — CSV import and export ✅
 
 Upsert by `sku`. Never deletes. Export uses the same columns, so export → edit in Sheets → import works.
 
@@ -29,7 +29,30 @@ Upsert by `sku`. Never deletes. Export uses the same columns, so export → edit
 6. Summary + `updateTag('products')`.
 7. `/admin/products` → Export CSV (owner includes supplier columns, staff does not).
 
+## Built
+- `src/features/admin/csv.ts` (pure, shared by browser and server): columns, cell parsers, `validateRow(s)`,
+  `productToRow`. The browser preview and the server import run the same checks.
+- Only the columns present in the file change an existing product (a file with `sku,price_ngn` updates
+  prices only). An empty cell in a present column clears it; required fields can't be cleared. An empty
+  `status` keeps the current one. Slug and SEO fields are never changed by an import.
+- Preview: new / to update / unchanged / with errors, an error table (row · column · problem) and a
+  "what will change" table listing changed columns. Import stays disabled while errors remain unless
+  "Skip the N rows with errors" is ticked.
+- `importBatch` (≤ 50 rows per call, rows carry their spreadsheet row numbers) re-checks against the
+  current database, inserts (slug from name, `-2`… if taken) or updates, and saves the supplier in the
+  file as the preferred one.
+- `importProductImages` runs once per product: downloads only new links (links the product already has
+  are skipped), 10 s timeout, ≤ 5 MB, images only, every redirect checked, private/local addresses
+  refused (`IMPORT_ALLOW_PRIVATE_URLS=1` lifts this for local tests only), ≥ 800 px, converted to WebP
+  ≤ 1600 px with sharp. Failures are listed; the product still imports.
+- Export: `/admin/products/export.csv` (owner adds `supplier`, `supplier_cost_ngn` from the preferred
+  supplier). UTF-8 with BOM for Excel; cells that look like formulas are escaped with `'`, which the
+  importer removes again. Template: `/admin/import/template.csv` with two examples using real categories.
+- Import is owner only (menu link hidden for staff).
+- Limitation: `;` inside a spec value isn't supported (it separates specs).
+
 ## Done when
-- [ ] Export → edit 10 rows → import updates exactly those 10.
-- [ ] A file with 3 bad rows shows 3 clear errors and imports nothing until fixed or skipped.
-- [ ] Unit tests for the CSV row parser (specs, tags, booleans, numbers).
+- [x] Export → edit 10 rows → import updates exactly those 10 (tested end to end; the other rows keep
+  their `updated_at`).
+- [x] A file with 3 bad rows shows 3 clear errors and imports nothing until fixed or skipped.
+- [x] Unit tests for the CSV row parser (specs, tags, booleans, numbers, formulas, merging, errors).

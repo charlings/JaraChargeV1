@@ -4,7 +4,7 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0, M1, M2 and M5 done (admin catalogue, cart, checkout, WhatsApp hand-off, tracking); home and product pages built. See `specs/m*.md`.
+- Status: M0, M1, M2, M3 and M5 done (admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking); home and product pages built. See `specs/m*.md`.
 
 ## Setup (once)
 

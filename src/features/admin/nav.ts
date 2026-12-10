@@ -32,7 +32,7 @@ export const adminNav: AdminNavGroup[] = [
       { href: "/admin/categories", label: "Categories", icon: "categories", ownerOnly: true },
       { href: "/admin/inventory", label: "Inventory", icon: "inventory" },
       { href: "/admin/bundles", label: "Combos", icon: "combos" },
-      { href: "/admin/import", label: "Import", icon: "import" },
+      { href: "/admin/import", label: "Import", icon: "import", ownerOnly: true },
     ],
   },
   {

@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +10,7 @@ import {
   availabilityLabels,
   AvailabilityBadge,
   Badge,
+  buttonClass,
   ButtonLink,
   EmptyState,
   StatusBadge,
@@ -54,15 +55,21 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
             : "Staff can change stock in Inventory."
         }
         actions={
-          owner ? (
-            <ButtonLink href="/admin/products/new">
-              <Plus className="size-4" aria-hidden /> New product
-            </ButtonLink>
-          ) : (
-            <ButtonLink href="/admin/inventory" variant="secondary">
-              Go to Inventory
-            </ButtonLink>
-          )
+          <div className="flex flex-wrap gap-2">
+            {/* A plain link: the CSV is a file download, not a page. */}
+            <a href="/admin/products/export.csv" className={buttonClass("secondary")}>
+              <Download className="size-4" aria-hidden /> Export CSV
+            </a>
+            {owner ? (
+              <ButtonLink href="/admin/products/new">
+                <Plus className="size-4" aria-hidden /> New product
+              </ButtonLink>
+            ) : (
+              <ButtonLink href="/admin/inventory" variant="secondary">
+                Go to Inventory
+              </ButtonLink>
+            )}
+          </div>
         }
       />
       <div className="mt-8 space-y-4">
