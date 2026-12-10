@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Toaster } from "sonner";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -29,6 +30,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {children}
         <Toaster position="top-center" richColors closeButton />
+        {/* Only on Vercel, which serves the analytics script; elsewhere it would 404. */}
+        {process.env.VERCEL && <SiteAnalytics />}
       </body>
     </html>
   );

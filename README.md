@@ -4,11 +4,12 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0 to M7 done (storefront, admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking, admin orders and customers, overview, reports, settings, pages). M8 (launch) is next. See `specs/m*.md`.
+- Status: built (M0 to M8). Going live: follow **Launch** below. See `specs/m*.md`.
 
 ## Setup (once)
 
 ### 1. Supabase
+
 1. Create a project at supabase.com (region closest to Nigeria, e.g. EU West / Frankfurt).
 2. Open **SQL Editor** and run these files in order, pasting each one:
    1. `supabase/migrations/20261208000100_schema.sql`
@@ -19,6 +20,8 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
    6. `supabase/migrations/20261211000100_admin_directory.sql`
    7. `supabase/seed.sql`
    8. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
+   9. `supabase/policy-drafts.sql` — first drafts of the policy, About and FAQ pages. Read and edit
+      them in Admin → Pages before launch.
 3. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up".
 4. **Authentication → Users → Add user**: your email and a strong password.
 5. Edit the email in `supabase/make-owner.sql`, then run it in the SQL Editor.
@@ -34,11 +37,40 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 Then sign in at `/admin/login`.
 
 ### 2. Vercel
+
 1. Import this GitHub repo.
 2. Add environment variables from `.env.example`
    (`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`).
 3. Deploy. The Hobby plan is fine while building; it doesn't allow commercial use, so move to
    Pro (or another host) before taking real orders.
+
+## Launch
+
+Do these in order. Each one is a few minutes.
+
+1. **Production Supabase project.** Use a fresh project for the live store (keep the test one for
+   trying things). Run the setup steps above, **without** `sample-data.sql`. If the live project
+   already has the sample products, run `supabase/remove-sample-data.sql` once.
+2. **Vercel Pro.** Hobby doesn't allow commercial use. Upgrade the project's team to Pro (custom
+   analytics events also need it).
+3. **Environment variables** (Vercel → Project → Settings → Environment Variables, Production):
+   `NEXT_PUBLIC_SITE_URL` (your domain, e.g. `https://jaracharge.ng`), the three Supabase values,
+   and `NEXT_PUBLIC_WHATSAPP_NUMBER` (234…, used only on error pages if the database is down).
+   Redeploy after changing them: `NEXT_PUBLIC_*` values are built into the site.
+4. **Domain.** Vercel → Project → Settings → Domains → add it, then set the DNS records Vercel shows at
+   your registrar. Put the same address in Supabase → Authentication → URL Configuration (Site URL and
+   `https://<domain>/admin/auth/confirm` as a redirect URL).
+5. **Analytics.** Vercel → Project → Analytics → Enable. Page views, Add to cart, Checkout started and
+   Order placed show there (no cookies, no personal data; admin pages are never counted).
+6. **Settings and pages.** Sign in at `/admin`: fill in Settings (WhatsApp number, bank details,
+   announcement), then read every page in Pages and remove "Draft" text.
+7. **Products.** Add real products and photos (Products, or Import with a CSV).
+8. **Test order.** On your phone, on mobile data: place a small order, open WhatsApp, pay a small amount
+   by transfer, and take it from Pending to Delivered in the admin. Then run PageSpeed Insights
+   (pagespeed.web.dev, mobile) on the home page and a product page.
+9. **Supabase Pro** once orders are regular: daily backups, and the project never pauses.
+
+If spam orders start, add Cloudflare Turnstile to checkout (not needed until then).
 
 ## Develop
 

@@ -128,7 +128,7 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
             {...cartProps}
             quantity={qty}
             variant="full"
-            className="bg-blue w-auto shrink-0 px-6 hover:bg-blue-600 sm:px-10"
+            className="hover:bg-navy w-auto shrink-0 bg-blue-600 px-6 sm:px-10"
           />
         </div>
       </div>

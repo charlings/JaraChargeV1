@@ -27,7 +27,6 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
     description:
       product.seoDescription || product.shortDescription || `${product.name} from ${siteConfig.name}.`,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { images: product.imageUrl ? [product.imageUrl] : undefined },
   };
 }
 
