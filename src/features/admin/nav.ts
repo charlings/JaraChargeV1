@@ -29,7 +29,7 @@ export const adminNav: AdminNavGroup[] = [
     label: "Catalogue",
     items: [
       { href: "/admin/products", label: "Products", icon: "products" },
-      { href: "/admin/categories", label: "Categories", icon: "categories" },
+      { href: "/admin/categories", label: "Categories", icon: "categories", ownerOnly: true },
       { href: "/admin/inventory", label: "Inventory", icon: "inventory" },
       { href: "/admin/bundles", label: "Combos", icon: "combos" },
       { href: "/admin/import", label: "Import", icon: "import" },

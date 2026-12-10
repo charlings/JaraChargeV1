@@ -4,7 +4,7 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0, M1 and M5 done (cart, checkout, WhatsApp hand-off, tracking); home and product pages built. See `specs/m*.md`.
+- Status: M0, M1, M2 and M5 done (admin catalogue, cart, checkout, WhatsApp hand-off, tracking); home and product pages built. See `specs/m*.md`.
 
 ## Setup (once)
 
@@ -15,8 +15,9 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
    2. `supabase/migrations/20261208000200_functions.sql`
    3. `supabase/migrations/20261208000300_rls.sql`
    4. `supabase/migrations/20261209000100_newsletter.sql`
-   5. `supabase/seed.sql`
-   6. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
+   5. `supabase/migrations/20261210000100_bundle_items.sql`
+   6. `supabase/seed.sql`
+   7. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
 3. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up".
 4. **Authentication → Users → Add user**: your email and a strong password.
 5. Edit the email in `supabase/make-owner.sql`, then run it in the SQL Editor.

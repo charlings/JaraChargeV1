@@ -219,4 +219,52 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 do $$ begin assert (select count(*) from public.newsletter_subscribers) = 1, 'owner reads list'; end $$;
 reset role;
 
+\echo '11. combos: set_bundle_items replaces items in one step, owner only'
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false);
+do $$
+declare
+  b uuid := (select id from public.bundles order by created_at limit 1);
+  p1 uuid := (select id from public.products order by sku limit 1);
+  p2 uuid := (select id from public.products order by sku offset 1 limit 1);
+begin
+  perform public.set_bundle_items(b, jsonb_build_array(
+    jsonb_build_object('product_id', p1, 'quantity', 2),
+    jsonb_build_object('product_id', p2, 'quantity', 1)));
+  assert (select count(*) from public.bundle_items where bundle_id = b) = 2, 'two items';
+  assert (select quantity from public.bundle_items where bundle_id = b and product_id = p1) = 2, 'quantity kept';
+end $$;
+-- A bad item list changes nothing.
+select pg_temp.expect_error($q$
+  select public.set_bundle_items((select id from public.bundles order by created_at limit 1),
+    jsonb_build_array(jsonb_build_object('product_id', (select id from public.products order by sku limit 1), 'quantity', 1)))
+$q$, 'INVALID_ITEMS');
+select pg_temp.expect_error($q$
+  select public.set_bundle_items((select id from public.bundles order by created_at limit 1),
+    jsonb_build_array(jsonb_build_object('product_id', (select id from public.products order by sku limit 1), 'quantity', 1),
+                      jsonb_build_object('product_id', (select id from public.products order by sku limit 1), 'quantity', 1)))
+$q$, 'duplicate key');
+do $$ begin
+  assert (select count(*) from public.bundle_items where bundle_id = (select id from public.bundles order by created_at limit 1)) = 2,
+    'failed save left the items alone';
+end $$;
+-- Staff can't change combos.
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false);
+do $$
+declare b uuid := (select id from public.bundles order by created_at limit 1);
+begin
+  perform public.set_bundle_items(b, jsonb_build_array(
+    jsonb_build_object('product_id', (select id from public.products order by sku offset 2 limit 1), 'quantity', 1),
+    jsonb_build_object('product_id', (select id from public.products order by sku offset 3 limit 1), 'quantity', 1)));
+  raise exception 'staff should not be able to write combo items';
+exception when insufficient_privilege or others then
+  if sqlerrm = 'staff should not be able to write combo items' then raise; end if;
+end $$;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000a"}', false);
+do $$ begin
+  assert (select count(*) from public.bundle_items where bundle_id = (select id from public.bundles order by created_at limit 1)) = 2,
+    'staff attempt changed nothing';
+end $$;
+reset role;
+
 \echo 'ALL DATABASE TESTS PASSED'

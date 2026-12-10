@@ -29,3 +29,8 @@
 - [ ] Lighthouse mobile ≥ 90 on home and a product page.
 - [ ] Editing a product in admin shows on the store within a minute.
 - [ ] Draft/archived products and hidden categories never appear (including sitemap and search).
+
+## Follow-up found in M2
+- `/product/[slug]` reads `params` outside `<Suspense>`. Products added after a deploy aren't
+  prerendered, so their pages can't stream instantly (Next.js warns in dev). Wrap the page body in
+  `<Suspense>` with a product skeleton, or add a `loading.tsx` for the route.
