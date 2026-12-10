@@ -30,11 +30,33 @@ export type CategorySummary = {
   slug: string;
   name: string;
   blurb: string;
+  /** Longer text for the category page banner. */
+  description: string;
   imageUrl: string | null;
+};
+
+/** A product with the extra fields the shop needs to search, filter and sort. */
+export type BrowseProduct = ProductSummary & {
+  brand: string | null;
+  tags: string[];
+  categoryName: string;
+  isFeatured: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ContentPage = { slug: string; title: string; body: string; updatedAt: string };
+
+export type PublicSettings = {
+  storeName: string;
+  whatsappNumber: string | null;
+  announcement: string | null;
+  deliveryNote: string | null;
 };
 
 export type BundleSummary = {
   id: string;
+  updatedAt?: string;
   slug: string;
   name: string;
   description: string;
@@ -42,7 +64,14 @@ export type BundleSummary = {
   imageUrl: string | null;
   price: number;
   itemsTotal: number;
-  items: { name: string; quantity: number; imageUrl: string | null }[];
+  items: {
+    name: string;
+    slug: string;
+    quantity: number;
+    price: number;
+    imageUrl: string | null;
+    availability: Availability;
+  }[];
 };
 
 /**

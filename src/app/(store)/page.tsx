@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, ChevronRight, Landmark, MessageCircle, Truck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
+import { CategoryIcon } from "@/components/store/category-icon";
 import { ComboCarousel } from "@/components/store/combo-carousel";
 import { ProductCard } from "@/components/store/product-card";
 import { cutouts, photos } from "@/features/catalog/photos";
@@ -32,8 +33,8 @@ export default async function HomePage() {
           linkLabel="View all products"
         />
         <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {featured.map((p, i) => (
-            <ProductCard key={p.id} product={p} priority={i < 4} />
+          {featured.map((p) => (
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
@@ -102,7 +103,8 @@ function Hero() {
               src={cutouts.heroHeadphones}
               alt="Black over-ear headphones"
               fill
-              priority
+              preload
+              fetchPriority="high"
               sizes="(min-width: 1024px) 480px, 80vw"
               quality={92}
               className="object-contain drop-shadow-[0_34px_38px_rgb(0_0_0/0.75)]"
@@ -174,15 +176,7 @@ function Categories({ categories }: { categories: CategorySummary[] }) {
               className="flex w-[72px] flex-col items-center gap-2 text-center"
             >
               <span className="bg-stage relative grid size-[68px] place-items-center rounded-full">
-                {c.imageUrl && (
-                  <Image
-                    src={c.imageUrl}
-                    alt=""
-                    fill
-                    sizes="68px"
-                    className="object-contain p-3 mix-blend-multiply"
-                  />
-                )}
+                <CategoryImage category={c} sizes="68px" className="object-contain p-3 mix-blend-multiply" />
               </span>
               <span className="text-ink text-[11px] leading-tight font-semibold">{c.name}</span>
             </Link>
@@ -199,15 +193,11 @@ function Categories({ categories }: { categories: CategorySummary[] }) {
               className="group bg-stage flex h-full flex-col items-center rounded-[16px] px-4 pt-5 pb-4 text-center transition-shadow hover:shadow-[0_16px_40px_-20px_rgb(15_27_43/0.35)]"
             >
               <span className="relative block aspect-[4/3] w-full">
-                {c.imageUrl && (
-                  <Image
-                    src={c.imageUrl}
-                    alt=""
-                    fill
-                    sizes="180px"
-                    className="object-contain mix-blend-multiply drop-shadow-[0_10px_14px_rgb(15_27_43/0.18)] transition-transform duration-500 group-hover:scale-[1.05]"
-                  />
-                )}
+                <CategoryImage
+                  category={c}
+                  sizes="180px"
+                  className="object-contain mix-blend-multiply drop-shadow-[0_10px_14px_rgb(15_27_43/0.18)] transition-transform duration-500 group-hover:scale-[1.05]"
+                />
               </span>
               <span className="text-ink mt-3 text-sm font-semibold">{c.name}</span>
             </Link>
@@ -215,6 +205,26 @@ function Categories({ categories }: { categories: CategorySummary[] }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** The category's photo, or its icon until the owner uploads one. */
+function CategoryImage({
+  category,
+  sizes,
+  className,
+}: {
+  category: CategorySummary;
+  sizes: string;
+  className: string;
+}) {
+  if (category.imageUrl) {
+    return <Image src={category.imageUrl} alt="" fill sizes={sizes} className={className} />;
+  }
+  return (
+    <span className="text-navy/70 absolute inset-0 grid place-items-center">
+      <CategoryIcon slug={category.slug} className="size-[42%]" strokeWidth={1.4} />
+    </span>
   );
 }
 

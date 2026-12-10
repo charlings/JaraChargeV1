@@ -103,6 +103,7 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
           showBar ? "translate-y-0" : "translate-y-full"
         }`}
         aria-hidden={!showBar}
+        inert={!showBar}
       >
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
           <span className="bg-stage relative hidden size-12 shrink-0 rounded-[10px] sm:block">

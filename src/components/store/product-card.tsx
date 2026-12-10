@@ -16,7 +16,8 @@ const actionButton =
  * add-to-cart / quick-view buttons slide up. Cut-outs sit on the grey directly; photos
  * shot on white blend into it (mix-blend-multiply).
  */
-export function ProductCard({ product, priority = false }: { product: ProductSummary; priority?: boolean }) {
+/** `eager`: load at once (cards at the top of a page) without a preload, so the page's main image still goes first. */
+export function ProductCard({ product, eager = false }: { product: ProductSummary; eager?: boolean }) {
   const href = `/product/${product.slug}`;
   const saving =
     product.compareAtPrice && product.compareAtPrice > product.price
@@ -39,7 +40,7 @@ export function ProductCard({ product, priority = false }: { product: ProductSum
                   src={product.imageUrl}
                   alt={product.imageAlt}
                   fill
-                  priority={priority}
+                  loading={eager ? "eager" : "lazy"}
                   sizes={sizes}
                   quality={92}
                   className={`${imageClass} transition-opacity duration-500 ${product.secondImageUrl ? "group-hover:opacity-0" : ""}`}
@@ -67,7 +68,7 @@ export function ProductCard({ product, priority = false }: { product: ProductSum
         </Link>
 
         {saving ? (
-          <span className="bg-blue pointer-events-none absolute top-0 left-0 rounded-full px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="pointer-events-none absolute top-0 left-0 rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white">
             −{saving}%
           </span>
         ) : null}

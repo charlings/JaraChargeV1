@@ -1,12 +1,12 @@
 import { cutouts, photos } from "./photos";
-import type { BundleSummary, CategorySummary, ProductDetail, ProductSummary } from "./types";
+import type { BrowseProduct, BundleSummary, CategorySummary, ProductDetail, ProductSummary } from "./types";
 
 /**
  * SAMPLE catalogue shown only when no Supabase project is connected (local dev, design review).
  * Mirrors supabase/sample-data.sql. Prices are placeholders, not supplier quotes.
  */
 
-export const sampleCategories: CategorySummary[] = [
+const sampleCategoryList: Omit<CategorySummary, "description">[] = [
   {
     slug: "workspace-essentials",
     name: "Workspace Essentials",
@@ -44,6 +44,11 @@ export const sampleCategories: CategorySummary[] = [
     imageUrl: cutouts.deskLamp,
   },
 ];
+
+export const sampleCategories: CategorySummary[] = sampleCategoryList.map((c) => ({
+  ...c,
+  description: c.blurb,
+}));
 
 type SampleInput = Partial<ProductDetail> &
   Pick<ProductSummary, "sku" | "slug" | "name" | "categorySlug" | "price" | "availability">;
@@ -282,7 +287,14 @@ function bundle(
     imageUrl,
     price,
     itemsTotal: items.reduce((n, i) => n + i.price, 0),
-    items: items.map((i) => ({ name: i.name, quantity: 1, imageUrl: i.imageUrl })),
+    items: items.map((i) => ({
+      name: i.name,
+      slug: i.slug,
+      quantity: 1,
+      price: i.price,
+      imageUrl: i.imageUrl,
+      availability: i.availability,
+    })),
   };
 }
 
@@ -324,3 +336,12 @@ export const sampleBundles: BundleSummary[] = [
     photos.nightDesk,
   ),
 ];
+
+/** Sample products in the shape the shop browses. */
+export const sampleBrowseProducts: BrowseProduct[] = sampleProducts.map((p, i) => ({
+  ...p,
+  tags: [],
+  isFeatured: i < 8,
+  createdAt: new Date(Date.UTC(2026, 11, 1) - i * 86_400_000).toISOString(),
+  updatedAt: new Date(Date.UTC(2026, 11, 1)).toISOString(),
+}));

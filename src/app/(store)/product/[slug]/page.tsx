@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { BadgeCheck, ChevronRight, Landmark, MessageCircle, Truck } from "lucide-react";
 import { AvailabilityMeter } from "@/components/store/availability";
+import { Markdown } from "@/components/store/markdown";
 import { ProductCard } from "@/components/store/product-card";
 import { ProductGallery } from "@/components/store/product-gallery";
 import { ProductPurchase } from "@/components/store/product-purchase";
@@ -21,8 +23,10 @@ export async function generateMetadata(props: PageProps<"/product/[slug]">): Pro
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product not found" };
   return {
-    title: product.name,
-    description: product.shortDescription ?? `${product.name} from ${siteConfig.name}.`,
+    title: product.seoTitle || product.name,
+    description:
+      product.seoDescription || product.shortDescription || `${product.name} from ${siteConfig.name}.`,
+    alternates: { canonical: `/product/${product.slug}` },
     openGraph: { images: product.imageUrl ? [product.imageUrl] : undefined },
   };
 }
@@ -34,8 +38,34 @@ const promises = [
   { icon: MessageCircle, text: "Questions? Ask us on WhatsApp before you order" },
 ];
 
-export default async function ProductPage(props: PageProps<"/product/[slug]">) {
-  const { slug } = await props.params;
+export default function ProductPage(props: PageProps<"/product/[slug]">) {
+  // Products added after a deploy aren't prerendered: stream them in behind a skeleton.
+  return (
+    <Suspense fallback={<ProductSkeleton />}>
+      <Product params={props.params} />
+    </Suspense>
+  );
+}
+
+function ProductSkeleton() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 pt-6 pb-28 sm:px-6 md:pt-8" aria-hidden>
+      <div className="bg-stage h-3 w-56 animate-pulse rounded" />
+      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="bg-stage aspect-square animate-pulse rounded-[18px]" />
+        <div className="space-y-4 lg:pt-4">
+          <div className="bg-stage h-10 w-3/4 animate-pulse rounded" />
+          <div className="bg-stage h-5 w-1/2 animate-pulse rounded" />
+          <div className="bg-stage h-9 w-40 animate-pulse rounded" />
+          <div className="bg-stage mt-8 h-12 w-full animate-pulse rounded-[8px]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+async function Product({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
@@ -113,7 +143,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
               {saving > 0 && (
                 <>
                   <p className="text-slate text-lg line-through">{formatNaira(product.compareAtPrice!)}</p>
-                  <p className="text-blue rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold">
+                  <p className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600">
                     You save {formatNaira(saving)}
                   </p>
                 </>
@@ -175,9 +205,7 @@ export default async function ProductPage(props: PageProps<"/product/[slug]">) {
                 >
                   About this product
                 </h2>
-                <p className="text-ink/85 mt-4 max-w-prose leading-relaxed whitespace-pre-line">
-                  {product.description}
-                </p>
+                <Markdown className="mt-4 max-w-prose">{product.description}</Markdown>
               </section>
             )}
           </div>

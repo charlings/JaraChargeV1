@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Landmark, Mail, MapPin, MessageCircle } from "lucide-react";
-import { launchCategories } from "@/features/catalog/categories";
+import type { CategorySummary } from "@/features/catalog/types";
 import { siteConfig } from "@/lib/site";
 import { BrandIcon, type Brand } from "./brand-icon";
 import { Logo } from "./logo";
@@ -12,7 +12,7 @@ const information = [
   { href: "/contact", label: "Contact us" },
   { href: "/faq", label: "FAQs" },
   { href: "/track", label: "Track your order" },
-  { href: "/bundles", label: "Combo deals" },
+  { href: "/bundles", label: "Setups" },
 ];
 
 const service = [
@@ -46,7 +46,7 @@ function Column({ title, links }: { title: string; links: { href: string; label:
   );
 }
 
-export function Footer() {
+export function Footer({ categories }: { categories: Pick<CategorySummary, "slug" | "name">[] }) {
   const socials = (Object.entries(siteConfig.social) as [Brand, string][]).filter(([, url]) => url);
 
   return (
@@ -85,7 +85,7 @@ export function Footer() {
         <Column title="Information" links={information} />
         <Column
           title="Shop"
-          links={launchCategories.map((c) => ({ href: `/category/${c.slug}`, label: c.name }))}
+          links={categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name }))}
         />
         <Column title="Customer service" links={service} />
 

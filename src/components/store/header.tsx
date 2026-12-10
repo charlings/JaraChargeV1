@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronDown, Search } from "lucide-react";
-import { launchCategories } from "@/features/catalog/categories";
+import type { CategorySummary } from "@/features/catalog/types";
 import { Logo } from "./logo";
 import { CartButton } from "./cart-button";
 import { MobileMenu } from "./mobile-menu";
@@ -20,11 +20,11 @@ export function AnnouncementBar({ items }: { items: string[] }) {
   );
 }
 
-export function Header() {
+export function Header({ categories }: { categories: CategorySummary[] }) {
   return (
     <header className="border-line sticky top-0 z-30 border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="relative mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <MobileMenu />
+        <MobileMenu categories={categories} />
         <Logo />
         <nav aria-label="Main" className="ml-10 hidden lg:block">
           <ul className="flex items-center gap-8">
@@ -34,12 +34,12 @@ export function Header() {
               </Link>
             </li>
             <li className="group relative">
-              <Link href="/shop#categories" className={`${navLink} inline-flex items-center gap-1`}>
+              <Link href="/shop" className={`${navLink} inline-flex items-center gap-1`}>
                 Categories <ChevronDown className="size-3.5" aria-hidden />
               </Link>
               <div className="invisible absolute top-full left-1/2 z-40 w-72 -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <ul className="rounded-card border-line border bg-white p-2 shadow-[0_18px_40px_-18px_rgb(15_27_43/0.35)]">
-                  {launchCategories.map((c) => (
+                  {categories.map((c) => (
                     <li key={c.slug}>
                       <Link
                         href={`/category/${c.slug}`}
@@ -55,7 +55,7 @@ export function Header() {
             </li>
             <li>
               <Link href="/bundles" className={navLink}>
-                Bundles
+                Setups
               </Link>
             </li>
             <li>

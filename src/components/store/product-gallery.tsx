@@ -17,7 +17,8 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
             src={current.url}
             alt={current.alt || name}
             fill
-            priority
+            preload
+            fetchPriority="high"
             sizes="(min-width: 1024px) 600px, 100vw"
             className="object-contain p-10 mix-blend-multiply drop-shadow-[0_24px_30px_rgb(15_27_43/0.2)] sm:p-16"
           />

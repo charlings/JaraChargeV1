@@ -13,7 +13,7 @@
   --color-blue-600: #2a63d9;
   --color-blue-50: #edf3fe;
   --color-offwhite: #f5f7fa;
-  --color-slate: #687789;
+  --color-slate: #5f6e80;
   --color-line: #e3e8ef;
   --color-ink: #0f1b2b;
   --color-night: #06080c;
@@ -131,6 +131,15 @@ dialog::backdrop {
   }
 }
 
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @keyframes drawer-in {
   from {
     transform: translateX(100%);
@@ -149,4 +158,47 @@ dialog::backdrop {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Owner-written Markdown: policies, FAQ, product descriptions. */
+.prose-store {
+  @apply text-ink/85 leading-relaxed;
+}
+.prose-store > * + * {
+  @apply mt-4;
+}
+.prose-store h2 {
+  @apply text-navy mt-10 text-xl font-extrabold;
+}
+.prose-store h3 {
+  @apply text-navy mt-8 text-base font-bold;
+}
+.prose-store h2 + *,
+.prose-store h3 + * {
+  @apply mt-2;
+}
+.prose-store ul {
+  @apply list-disc space-y-1.5 pl-5;
+}
+.prose-store ol {
+  @apply list-decimal space-y-1.5 pl-5;
+}
+.prose-store a {
+  @apply text-blue underline underline-offset-2 hover:text-blue-600;
+}
+.prose-store strong {
+  @apply text-ink font-semibold;
+}
+.prose-store blockquote {
+  @apply border-blue rounded-r-[8px] border-l-4 bg-blue-50 px-4 py-3;
+}
+.prose-store hr {
+  @apply border-line my-8;
+}
+.prose-store table {
+  @apply w-full text-left text-sm;
+}
+.prose-store th,
+.prose-store td {
+  @apply border-line border-b py-2 pr-4;
 }

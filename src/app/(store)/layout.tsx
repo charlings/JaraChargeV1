@@ -4,23 +4,33 @@ import { BackToTop } from "@/components/store/back-to-top";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { Footer } from "@/components/store/footer";
 import { NewsletterPopup } from "@/components/store/newsletter-popup";
-import { getFeaturedProducts } from "@/features/catalog/queries";
+import { getCategories, getFeaturedProducts, getPublicSettings } from "@/features/catalog/queries";
+
+const defaultAnnouncement = ["Checked before it ships", "Delivery across Nigeria", "Pay by bank transfer"];
 
 export default async function StoreLayout({ children }: LayoutProps<"/">) {
   // Suggestions are a nice-to-have: never take the whole store down over them.
-  const suggestions = await getFeaturedProducts(8).catch(() => []);
+  const [suggestions, categories, settings] = await Promise.all([
+    getFeaturedProducts(8).catch(() => []),
+    getCategories(),
+    getPublicSettings().catch(() => null),
+  ]);
+  // The owner writes the announcement in Settings; "|" separates the parts shown on wider screens.
+  const announcement = settings?.announcement
+    ? settings.announcement
+        .split("|")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : defaultAnnouncement;
 
   return (
     <>
-      {/* M4: read the announcement from settings (public_settings()) instead of constants. */}
-      <AnnouncementBar
-        items={["Checked before it ships", "Delivery across Nigeria", "Pay by bank transfer"]}
-      />
-      <Header />
+      <AnnouncementBar items={announcement} />
+      <Header categories={categories} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer />
+      <Footer categories={categories} />
       <CartDrawer suggestions={suggestions} />
       <BackToTop />
       <Suspense fallback={null}>

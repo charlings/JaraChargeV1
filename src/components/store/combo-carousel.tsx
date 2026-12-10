@@ -94,7 +94,7 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
           >
             <ChevronRight className="size-5" aria-hidden />
           </button>
-          <div className="absolute inset-x-0 bottom-5 flex justify-center gap-2">
+          <div className="absolute inset-x-0 bottom-4 flex justify-center gap-0.5">
             {combos.map((c, i) => (
               <button
                 key={c.id}
@@ -102,11 +102,15 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
                 onClick={() => goTo(i)}
                 aria-label={`Show ${c.name}`}
                 aria-current={i === active}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
-                  i === active ? "w-8 bg-white" : "w-3 bg-white/40 hover:bg-white/70",
-                )}
-              />
+                className="group grid h-6 min-w-6 place-items-center px-1"
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 rounded-full transition-all duration-300",
+                    i === active ? "w-8 bg-white" : "w-3 bg-white/40 group-hover:bg-white/70",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </>
@@ -144,7 +148,7 @@ function ComboSlide({
           fill
           sizes="100vw"
           quality={85}
-          priority={index === 0}
+          loading={index === 0 ? "eager" : "lazy"}
           className={cn(
             "-z-20 object-cover transition-transform duration-[2500ms] ease-out",
             active ? "scale-100" : "scale-[1.06]",

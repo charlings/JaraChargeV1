@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { launchCategories } from "@/features/catalog/categories";
+import type { CategorySummary } from "@/features/catalog/types";
 
-export function MobileMenu() {
+export function MobileMenu({ categories }: { categories: Pick<CategorySummary, "slug" | "name">[] }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,7 +37,7 @@ export function MobileMenu() {
             </li>
             <li>
               <Link href="/bundles" className="block py-3 font-semibold">
-                Bundles
+                Setups
               </Link>
             </li>
             <li>
@@ -45,10 +45,15 @@ export function MobileMenu() {
                 Track order
               </Link>
             </li>
+            <li>
+              <Link href="/contact" className="block py-3 font-semibold">
+                Support
+              </Link>
+            </li>
           </ul>
           <p className="text-slate mt-5 mb-2 text-xs font-semibold tracking-wide uppercase">Categories</p>
           <ul className="grid grid-cols-2 gap-2">
-            {launchCategories.map((c) => (
+            {categories.map((c) => (
               <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}`}
