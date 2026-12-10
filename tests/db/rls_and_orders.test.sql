@@ -267,4 +267,17 @@ do $$ begin
 end $$;
 reset role;
 
+\echo '12. admin_directory: names for admins only'
+set role authenticated;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-00000000000b"}', false);
+do $$ begin
+  assert (select count(*) from public.admin_directory()) = 2, 'staff see both admin names';
+  assert (select count(*) from public.profiles) = 1, 'staff still read only their own profile';
+end $$;
+reset role;
+set role anon;
+select set_config('request.jwt.claims', '', false);
+select pg_temp.expect_error($q$ select * from public.admin_directory() $q$, 'permission denied');
+reset role;
+
 \echo 'ALL DATABASE TESTS PASSED'

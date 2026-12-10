@@ -4,7 +4,7 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0, M1, M2, M3 and M5 done (admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking); home and product pages built. See `specs/m*.md`.
+- Status: M0, M1, M2, M3, M5 and M6 done (admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking, admin orders and customers); home and product pages built. See `specs/m*.md`.
 
 ## Setup (once)
 
@@ -16,8 +16,9 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
    3. `supabase/migrations/20261208000300_rls.sql`
    4. `supabase/migrations/20261209000100_newsletter.sql`
    5. `supabase/migrations/20261210000100_bundle_items.sql`
-   6. `supabase/seed.sql`
-   7. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
+   6. `supabase/migrations/20261211000100_admin_directory.sql`
+   7. `supabase/seed.sql`
+   8. `supabase/sample-data.sql` — **only** for a test/preview project (sample products and prices).
 3. **Authentication → Sign In / Providers**: turn off "Allow new users to sign up".
 4. **Authentication → Users → Add user**: your email and a strong password.
 5. Edit the email in `supabase/make-owner.sql`, then run it in the SQL Editor.
@@ -28,6 +29,8 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 8. Set the store's WhatsApp number in the SQL Editor (orders open WhatsApp to this number):
    `update public.settings set whatsapp_number = '234XXXXXXXXXX' where id;`
+9. Set the bank details sent to customers with payment instructions (until the Settings page lands in M7):
+   `update public.settings set bank_name = 'Bank', account_name = 'JaraCharge', account_number = '0123456789' where id;`
 
 Then sign in at `/admin/login`.
 

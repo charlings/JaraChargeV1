@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { formatNaira, formatNairaPlain } from "../money";
 import { formatPhoneLocal, normalizeNigerianPhone } from "../phone";
-import { buildOrderMessage, buildPaymentDetailsMessage, waLink } from "../whatsapp";
+import { buildOrderMessage, buildPaymentDetailsMessage, buildStatusMessage, waLink } from "../whatsapp";
 
 describe("money", () => {
   it("formats naira without decimals", () => {
@@ -103,5 +103,68 @@ describe("whatsapp", () => {
     expect(msg).toContain("Hi Ada,");
     expect(msg).toContain("Total to pay: N36,500");
     expect(msg).toContain("Delivery (Ikeja): N3,500");
+  });
+});
+
+describe("status messages", () => {
+  const o = {
+    customerName: "Ada Okafor",
+    reference: "JC-2026-0007",
+    trackUrl: "https://jaracharge.ng/track?ref=JC-2026-0007",
+  };
+  it("greets by first name and names the order", () => {
+    for (const kind of ["paid", "shipped", "delivered"] as const) {
+      const msg = buildStatusMessage(kind, o);
+      expect(msg.startsWith("Hi Ada,")).toBe(true);
+      expect(msg).toContain("JC-2026-0007");
+      expect(msg).not.toContain("₦");
+    }
+  });
+  it("links to tracking until it's delivered", () => {
+    expect(buildStatusMessage("shipped", o)).toContain(o.trackUrl);
+    expect(buildStatusMessage("delivered", o)).not.toContain(o.trackUrl);
+  });
+});
+
+describe("order errors in plain words", async () => {
+  const { orderErrorMessage } = await import("@/features/orders/status");
+  it("explains each blocked step", () => {
+    expect(orderErrorMessage("DELIVERY_FEE_REQUIRED")).toBe("Add and save the delivery fee first.");
+    expect(orderErrorMessage("PAYMENT_REFERENCE_REQUIRED")).toBe(
+      "Add the transfer reference from your bank app.",
+    );
+    expect(orderErrorMessage("INSPECTION_INCOMPLETE")).toBe("Tick all 9 inspection checks first.");
+    expect(orderErrorMessage("CANCEL_REASON_REQUIRED")).toBe("Say why the order is being cancelled.");
+    expect(orderErrorMessage("ORDER_LOCKED")).toContain("can't change");
+    expect(orderErrorMessage("TRANSITION_NOT_ALLOWED", "shipped -> paid")).toBe(
+      "An order that is shipped can't be marked paid.",
+    );
+    expect(orderErrorMessage("FIELD_NOT_EDITABLE", "delivery_fee_ngn")).toBe(
+      "The delivery fee can't change once the order is paid.",
+    );
+    expect(orderErrorMessage("SOMETHING_NEW")).toBe("Couldn't update the order. Please try again.");
+  });
+});
+
+describe("Lagos day boundaries", async () => {
+  const { lagosMidnight } = await import("@/features/admin/orders-time");
+  it("starts the day at midnight Lagos time (23:00 UTC)", () => {
+    expect(new Date(lagosMidnight(Date.parse("2026-12-10T22:30:00Z"))).toISOString()).toBe(
+      "2026-12-09T23:00:00.000Z",
+    );
+    expect(new Date(lagosMidnight(Date.parse("2026-12-10T23:30:00Z"))).toISOString()).toBe(
+      "2026-12-10T23:00:00.000Z",
+    );
+  });
+});
+
+describe("inspection checklist input", () => {
+  it("accepts some checks ticked and refuses anything else", async () => {
+    const { isValidInspection } = await import("@/features/orders/status");
+    expect(isValidInspection({ tested: true })).toBe(true);
+    expect(isValidInspection({ tested: true, no_damage: false })).toBe(true);
+    expect(isValidInspection({ hacked: true })).toBe(false);
+    expect(isValidInspection({ tested: "yes" })).toBe(false);
+    expect(isValidInspection(null)).toBe(false);
   });
 });
