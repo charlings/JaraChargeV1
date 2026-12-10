@@ -30,7 +30,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer categories={categories} />
+      <Footer categories={categories} socials={settings?.socials} />
       <CartDrawer suggestions={suggestions} />
       <BackToTop />
       <Suspense fallback={null}>

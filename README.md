@@ -4,7 +4,7 @@ Online store for remote-work equipment in Nigeria: storefront + admin dashboard 
 Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
 
 - Specs: [`specs/`](specs/) — start with `00-overview.md`
-- Status: M0 to M6 done (storefront, admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking, admin orders and customers). See `specs/m*.md`.
+- Status: M0 to M7 done (storefront, admin catalogue, CSV import/export, cart, checkout, WhatsApp hand-off, tracking, admin orders and customers, overview, reports, settings, pages). M8 (launch) is next. See `specs/m*.md`.
 
 ## Setup (once)
 
@@ -27,10 +27,9 @@ Next.js app, Supabase database, WhatsApp checkout, bank-transfer payment.
    (password reset links land there).
 7. **Project Settings → API Keys**: copy the URL, the publishable key and the secret key.
 
-8. Set the store's WhatsApp number in the SQL Editor (orders open WhatsApp to this number):
-   `update public.settings set whatsapp_number = '234XXXXXXXXXX' where id;`
-9. Set the bank details sent to customers with payment instructions (until the Settings page lands in M7):
-   `update public.settings set bank_name = 'Bank', account_name = 'JaraCharge', account_number = '0123456789' where id;`
+8. After the first deploy, sign in at `/admin` and open **Settings**: add the store's WhatsApp number
+   (checkout opens WhatsApp to it) and the bank details sent with payment instructions. Add staff there
+   too: each new admin gets a one-time sign-in link you send them yourself.
 
 Then sign in at `/admin/login`.
 

@@ -76,7 +76,8 @@ export async function getCustomerOrder(reference: string, key: unknown): Promise
       components: i.components,
     }));
 
-  const storeNumber = (settings as { whatsapp_number?: string | null } | null)?.whatsapp_number ?? null;
+  const store = settings as { whatsapp_number?: string | null; store_name?: string | null } | null;
+  const storeNumber = store?.whatsapp_number ?? null;
   const message = buildOrderMessage({
     reference: order.reference,
     customerName: order.customer_name,
@@ -88,6 +89,7 @@ export async function getCustomerOrder(reference: string, key: unknown): Promise
     items,
     subtotal: order.subtotal_ngn,
     trackUrl: `${siteConfig.url}/track?ref=${order.reference}`,
+    storeName: store?.store_name ?? undefined,
   });
 
   return {

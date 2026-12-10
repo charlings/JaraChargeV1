@@ -4,6 +4,7 @@ import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { createPublicClient } from "@/lib/supabase/public";
 import { sampleBrowseProducts, sampleBundles, sampleCategories, sampleProducts } from "./sample-catalog";
 import { launchCategories } from "./categories";
+import { STANDALONE_PAGES } from "./pages";
 import {
   resolveImageUrl,
   type BrowseProduct,
@@ -325,8 +326,7 @@ export async function getPages(): Promise<ContentPage[]> {
   return data.map((d) => ({ slug: d.slug, title: d.title, body: d.body, updatedAt: d.updated_at }));
 }
 
-/** Pages that have their own address instead of /policies/<slug>. */
-export const STANDALONE_PAGES = ["about", "faq", "contact"];
+export { STANDALONE_PAGES } from "./pages";
 const policyOrder = ["delivery", "returns", "warranty", "terms", "privacy"];
 
 export async function getPolicies(): Promise<ContentPage[]> {
@@ -339,16 +339,23 @@ export async function getPublicSettings(): Promise<PublicSettings> {
   "use cache";
   cacheLife("hours");
   cacheTag("settings");
-  const empty = { storeName: "JaraCharge", whatsappNumber: null, announcement: null, deliveryNote: null };
+  const empty = {
+    storeName: "JaraCharge",
+    whatsappNumber: null,
+    announcement: null,
+    deliveryNote: null,
+    socials: {},
+  };
   if (!hasSupabaseEnv()) return empty;
 
   const { data, error } = await createPublicClient().rpc("public_settings");
   if (error) throw error;
-  const s = (data ?? {}) as Record<string, string | null>;
+  const s = (data ?? {}) as Record<string, string | null> & { socials?: Record<string, string> | null };
   return {
     storeName: s.store_name || empty.storeName,
     whatsappNumber: s.whatsapp_number || null,
     announcement: s.announcement?.trim() || null,
     deliveryNote: s.delivery_note?.trim() || null,
+    socials: s.socials ?? {},
   };
 }

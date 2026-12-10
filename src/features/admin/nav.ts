@@ -11,6 +11,7 @@ export type AdminNavIcon =
   | "import"
   | "suppliers"
   | "reports"
+  | "pages"
   | "settings";
 
 export type AdminNavItem = { href: string; label: string; icon: AdminNavIcon; ownerOnly?: boolean };
@@ -40,6 +41,7 @@ export const adminNav: AdminNavGroup[] = [
     items: [
       { href: "/admin/suppliers", label: "Suppliers", icon: "suppliers", ownerOnly: true },
       { href: "/admin/reports", label: "Reports", icon: "reports", ownerOnly: true },
+      { href: "/admin/pages", label: "Pages", icon: "pages", ownerOnly: true },
       { href: "/admin/settings", label: "Settings", icon: "settings", ownerOnly: true },
     ],
   },

@@ -55,6 +55,7 @@ async function Order({ params }: Pick<PageProps<"/admin/orders/[id]">, "params">
             bankName: settings.bank_name!,
             accountName: settings.account_name!,
             accountNumber: settings.account_number!,
+            storeName: settings.store_name ?? undefined,
           }),
         )
       : null;
@@ -67,7 +68,12 @@ async function Order({ params }: Pick<PageProps<"/admin/orders/[id]">, "params">
   const message = (kind: "paid" | "shipped" | "delivered") =>
     waLink(
       order.customer_phone,
-      buildStatusMessage(kind, { customerName: order.customer_name, reference: order.reference, trackUrl }),
+      buildStatusMessage(kind, {
+        customerName: order.customer_name,
+        reference: order.reference,
+        trackUrl,
+        storeName: settings.store_name ?? undefined,
+      }),
     );
   const inspectionDone = INSPECTION_CHECKS.filter((c) => order.inspection?.[c.key]).length;
   const feeEditable = order.status === "pending_confirmation" || order.status === "awaiting_payment";

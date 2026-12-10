@@ -52,6 +52,7 @@ export type PublicSettings = {
   whatsappNumber: string | null;
   announcement: string | null;
   deliveryNote: string | null;
+  socials: Record<string, string>;
 };
 
 export type BundleSummary = {

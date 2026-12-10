@@ -154,9 +154,10 @@ export async function storeSettings() {
   const db = await createClient();
   const { data } = await db
     .from("settings")
-    .select("whatsapp_number, bank_name, account_name, account_number, delivery_note")
+    .select("store_name, whatsapp_number, bank_name, account_name, account_number, delivery_note")
     .maybeSingle();
   return (data ?? {}) as {
+    store_name?: string | null;
     whatsapp_number?: string | null;
     bank_name?: string | null;
     account_name?: string | null;

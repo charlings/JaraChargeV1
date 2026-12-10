@@ -46,8 +46,20 @@ function Column({ title, links }: { title: string; links: { href: string; label:
   );
 }
 
-export function Footer({ categories }: { categories: Pick<CategorySummary, "slug" | "name">[] }) {
-  const socials = (Object.entries(siteConfig.social) as [Brand, string][]).filter(([, url]) => url);
+export function Footer({
+  categories,
+  socials: fromSettings = {},
+}: {
+  categories: Pick<CategorySummary, "slug" | "name">[];
+  /** Social links from Settings; the NEXT_PUBLIC_* ones are a fallback. */
+  socials?: Record<string, string>;
+}) {
+  const socials = (Object.keys(siteConfig.social) as Brand[])
+    .map(
+      (brand) =>
+        [brand, fromSettings[brand] || siteConfig.social[brand as keyof typeof siteConfig.social]] as const,
+    )
+    .filter(([, url]) => url);
 
   return (
     <footer className="border-line text-ink mt-auto border-t bg-white">

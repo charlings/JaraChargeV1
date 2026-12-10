@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
-import { ComingSoon, PageHeader } from "@/components/admin/page-header";
+import { ArrowRight, FileText } from "lucide-react";
+import { PageHeader } from "@/components/admin/page-header";
+import { AdminUsers, StoreSettingsForm } from "@/components/admin/settings-forms";
+import { getStoreSettings, listAdmins } from "@/features/admin/settings";
 import { requireOwner } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -8,8 +12,11 @@ export const metadata: Metadata = { title: "Settings" };
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title="Settings" description="Store details customers see. Owner only." />
-      <Suspense>
+      <PageHeader
+        title="Settings"
+        description="Store details customers see, and who can use the admin. Owner only."
+      />
+      <Suspense fallback={<div className="rounded-card bg-offwhite mt-8 h-96 animate-pulse" aria-hidden />}>
         <Body />
       </Suspense>
     </>
@@ -17,14 +24,32 @@ export default function SettingsPage() {
 }
 
 async function Body() {
-  await requireOwner();
+  const me = await requireOwner();
+  const [settings, admins] = await Promise.all([getStoreSettings(), listAdmins()]);
   return (
-    <ComingSoon
-      milestone="M7"
-      items={[
-        "WhatsApp number, bank details and announcement bar",
-        "Policy pages, social links and admin users",
-      ]}
-    />
+    <div className="mt-8 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:items-start">
+      <StoreSettingsForm settings={settings} />
+      <div className="space-y-6">
+        <AdminUsers admins={admins} me={me.id} />
+        <Link
+          href="/admin/pages"
+          className="border-line rounded-card hover:border-navy group flex items-center gap-4 border bg-white p-5"
+        >
+          <span className="bg-stage text-navy grid size-10 shrink-0 place-items-center rounded-full">
+            <FileText className="size-5" aria-hidden />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Policy pages</span>
+            <span className="text-slate block text-sm">
+              Delivery, returns, warranty, terms, privacy, about and FAQ.
+            </span>
+          </span>
+          <ArrowRight
+            className="text-slate size-4 transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </Link>
+      </div>
+    </div>
   );
 }

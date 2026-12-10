@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useTransition, type ReactNode } from "react";
+import { useId, useRef, useTransition, type ReactNode } from "react";
 import { toast } from "sonner";
 import type { ActionResult } from "@/features/admin/action-result";
 import { Button, type ButtonVariant } from "./ui";
@@ -32,6 +32,8 @@ export function ConfirmButton({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [pending, start] = useTransition();
+  // Unique per button, so several on one page (a list of rows) each label their own dialog.
+  const titleId = useId();
 
   return (
     <>
@@ -45,14 +47,14 @@ export function ConfirmButton({
       </Button>
       <dialog
         ref={ref}
-        aria-labelledby="confirm-title"
+        aria-labelledby={titleId}
         className="rounded-card m-auto w-[min(92vw,420px)] bg-white p-0 shadow-2xl"
         onClick={(e) => {
           if (e.target === e.currentTarget) ref.current?.close();
         }}
       >
         <div className="p-6">
-          <h2 id="confirm-title" className="text-ink text-lg font-bold">
+          <h2 id={titleId} className="text-ink text-lg font-bold">
             {title}
           </h2>
           <div className="text-slate mt-2 text-sm leading-relaxed">{body}</div>

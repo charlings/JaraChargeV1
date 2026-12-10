@@ -3,6 +3,7 @@
 import {
   BarChart3,
   Boxes,
+  FileText,
   FileUp,
   LayoutDashboard,
   Menu,
@@ -33,6 +34,7 @@ const icons: Record<AdminNavIcon, LucideIcon> = {
   import: FileUp,
   suppliers: Truck,
   reports: BarChart3,
+  pages: FileText,
   settings: Settings,
 };
 

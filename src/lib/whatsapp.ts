@@ -34,12 +34,14 @@ export type OrderMessageInput = {
   }[];
   subtotal: number;
   trackUrl: string;
+  /** From Settings; defaults to JaraCharge. */
+  storeName?: string;
 };
 
 /** Customer → JaraCharge: the prefilled order message. */
 export function buildOrderMessage(o: OrderMessageInput): string {
   const lines = [
-    "Hello JaraCharge, I'd like to place an order.",
+    `Hello ${o.storeName || "JaraCharge"}, I'd like to place an order.`,
     "",
     `Order: ${o.reference}`,
     `Name: ${o.customerName}`,
@@ -74,6 +76,7 @@ export type PaymentDetailsInput = {
   bankName: string;
   accountName: string;
   accountNumber: string;
+  storeName?: string;
 };
 
 /** JaraCharge → customer: sent from the admin when the order moves to "Awaiting payment". */
@@ -81,7 +84,7 @@ export function buildPaymentDetailsMessage(p: PaymentDetailsInput): string {
   const firstName = p.customerName.trim().split(/\s+/)[0] ?? p.customerName;
   const delivery = p.deliveryLabel ? `Delivery (${p.deliveryLabel})` : "Delivery";
   return [
-    `Hi ${firstName}, thanks for your JaraCharge order ${p.reference}.`,
+    `Hi ${firstName}, thanks for your ${p.storeName || "JaraCharge"} order ${p.reference}.`,
     "",
     `Items: ${formatNairaPlain(p.subtotal)}`,
     `${delivery}: ${formatNairaPlain(p.deliveryFee)}`,
@@ -102,7 +105,7 @@ export type StatusMessageKind = "paid" | "shipped" | "delivered";
 /** One-tap updates the admin sends from an order. Short, plain, no ₦ sign (see formatNairaPlain). */
 export function buildStatusMessage(
   kind: StatusMessageKind,
-  o: { customerName: string; reference: string; trackUrl: string },
+  o: { customerName: string; reference: string; trackUrl: string; storeName?: string },
 ): string {
   const firstName = o.customerName.trim().split(/\s+/)[0] ?? o.customerName;
   const lines: Record<StatusMessageKind, string[]> = {
@@ -118,7 +121,7 @@ export function buildStatusMessage(
     ],
     delivered: [
       `Hi ${firstName}, your order ${o.reference} has been delivered.`,
-      "Thanks for shopping with JaraCharge. If anything isn't right, reply here and we'll sort it out.",
+      `Thanks for shopping with ${o.storeName || "JaraCharge"}. If anything isn't right, reply here and we'll sort it out.`,
     ],
   };
   return lines[kind].join("\n");
