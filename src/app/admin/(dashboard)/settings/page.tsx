@@ -33,9 +33,9 @@ async function Body() {
         <AdminUsers admins={admins} me={me.id} />
         <Link
           href="/admin/pages"
-          className="border-line rounded-card hover:border-navy group flex items-center gap-4 border bg-white p-5"
+          className="border-line rounded-card hover:border-fg/40 group bg-surface flex items-center gap-4 border p-5"
         >
-          <span className="bg-stage text-navy grid size-10 shrink-0 place-items-center rounded-full">
+          <span className="bg-stage text-fg grid size-10 shrink-0 place-items-center rounded-full">
             <FileText className="size-5" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">

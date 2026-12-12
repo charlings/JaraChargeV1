@@ -24,6 +24,10 @@
   --accent-hover: #065f46;
   --accent-fg: #ffffff;
   --accent-soft: #ecfdf5;
+  --warn: #b45309;
+  --chart-bar: #94a3b8;
+  --chart-line: #09090b;
+  --chart-grid: #eef2f6;
   color-scheme: light;
 }
 
@@ -39,6 +43,10 @@
   --accent-hover: #6ee7b7;
   --accent-fg: #09090b;
   --accent-soft: rgb(52 211 153 / 0.12);
+  --warn: #fbbf24;
+  --chart-bar: #52525b;
+  --chart-line: #fafafa;
+  --chart-grid: #1f1f23;
   color-scheme: dark;
 }
 
@@ -73,8 +81,8 @@
   --color-night: #09090b;
   --color-night-800: #18181b;
   --color-amber: #f59e0b;
-  --color-ok: #047857;
-  --color-warn: #b45309;
+  --color-ok: var(--accent);
+  --color-warn: var(--warn);
 }
 
 @theme {

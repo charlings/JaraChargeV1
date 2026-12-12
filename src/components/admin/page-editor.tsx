@@ -37,7 +37,7 @@ export function PageEditor({ page }: { page: { slug: string; title: string; body
   const tabClass = (t: typeof tab) =>
     cn(
       "rounded-control h-9 px-3 text-sm font-semibold lg:hidden",
-      tab === t ? "bg-navy text-white" : "text-slate hover:bg-offwhite",
+      tab === t ? "bg-fg text-surface" : "text-slate hover:bg-offwhite",
     );
 
   return (
@@ -85,16 +85,16 @@ export function PageEditor({ page }: { page: { slug: string; title: string; body
             rows={24}
             spellCheck
             aria-invalid={errors.body ? true : undefined}
-            className="border-line focus:border-blue w-full rounded-[8px] border bg-white p-3 font-mono text-sm leading-relaxed focus:outline-none"
+            className="border-line focus:border-blue bg-surface w-full rounded-[8px] border p-3 font-mono text-sm leading-relaxed focus:outline-none"
           />
-          {errors.body && <p className="mt-1.5 text-sm text-red-600">{errors.body}</p>}
+          {errors.body && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{errors.body}</p>}
         </Card>
         <Card
           title="Preview"
           description="How it looks on the store."
           className={cn(tab !== "preview" && "hidden lg:block")}
         >
-          <h2 className="text-navy text-2xl font-extrabold uppercase">{title || "Untitled"}</h2>
+          <h2 className="text-fg text-2xl font-semibold tracking-[-0.02em]">{title || "Untitled"}</h2>
           {body.trim() ? (
             <Markdown className="mt-5">{body}</Markdown>
           ) : (

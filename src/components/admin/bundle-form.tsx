@@ -126,7 +126,7 @@ export function BundleForm({ bundle, products }: { bundle: AdminBundle | null; p
           description="At least two. Raise the quantity instead of adding the same product twice."
         >
           <div className="space-y-3">
-            {errors.items && <p className="text-sm text-red-600">{errors.items}</p>}
+            {errors.items && <p className="text-sm text-red-600 dark:text-red-400">{errors.items}</p>}
             <ul className="divide-line divide-y">
               {items.map((item, i) => {
                 const p = byId.get(item.product_id);
@@ -191,7 +191,7 @@ export function BundleForm({ bundle, products }: { bundle: AdminBundle | null; p
               </Button>
             </div>
             {unavailable.length > 0 && (
-              <p className="rounded-control bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              <p className="rounded-control bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">
                 {unavailable.length === 1 ? "One product is" : `${unavailable.length} products are`} out of
                 stock or not published, so customers can&apos;t order this combo until that changes.
               </p>
@@ -220,7 +220,9 @@ export function BundleForm({ bundle, products }: { bundle: AdminBundle | null; p
             {saving !== null && itemsTotal > 0 && (
               <p
                 className={
-                  saving > 0 ? "text-ok text-sm font-semibold" : "text-sm font-semibold text-red-600"
+                  saving > 0
+                    ? "text-ok text-sm font-semibold"
+                    : "text-sm font-semibold text-red-600 dark:text-red-400"
                 }
               >
                 {saving > 0

@@ -30,7 +30,7 @@ async function NoAccess({ searchParams }: Pick<PageProps<"/admin/no-access">, "s
       >
         <Link
           href="/admin"
-          className="bg-navy hover:bg-blue rounded-control inline-flex h-12 w-full items-center justify-center text-sm font-semibold tracking-wide text-white uppercase transition-colors"
+          className="bg-accent text-accent-fg hover:bg-accent-hover rounded-control inline-flex h-11 w-full items-center justify-center text-sm font-medium transition-colors"
         >
           Back to the dashboard
         </Link>
@@ -43,8 +43,8 @@ async function NoAccess({ searchParams }: Pick<PageProps<"/admin/no-access">, "s
       title="No access yet"
       intro={
         <>
-          You&apos;re signed in as <strong className="text-ink">{user.email}</strong>, but this account
-          isn&apos;t set up as a JaraCharge admin. Ask the owner to add you.
+          You&apos;re signed in as <strong className="text-fg font-medium">{user.email}</strong>, but this
+          account isn&apos;t set up as a JaraCharge admin. Ask the owner to add you.
         </>
       }
     >

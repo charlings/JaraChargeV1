@@ -48,7 +48,7 @@ export function ConfirmButton({
       <dialog
         ref={ref}
         aria-labelledby={titleId}
-        className="rounded-card m-auto w-[min(92vw,420px)] bg-white p-0 shadow-2xl"
+        className="rounded-card bg-surface m-auto w-[min(92vw,420px)] p-0 shadow-2xl"
         onClick={(e) => {
           if (e.target === e.currentTarget) ref.current?.close();
         }}

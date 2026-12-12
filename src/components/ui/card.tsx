@@ -47,10 +47,12 @@ export function Metric({
   delta?: number | null;
 }) {
   return (
-    <div className="border-hairline bg-surface rounded-card border px-5 py-4">
+    <div className="border-hairline bg-surface rounded-card min-w-0 border px-4 py-4 sm:px-5">
       <dt className="text-muted text-[13px]">{label}</dt>
       <dd className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="num text-fg text-2xl leading-none font-medium tracking-[-0.03em]">{value}</span>
+        <span className="num text-fg text-xl leading-none font-medium tracking-[-0.03em] sm:text-2xl">
+          {value}
+        </span>
         {delta !== undefined && delta !== null && <Delta value={delta} />}
       </dd>
       {note && <dd className="text-muted mt-2 text-xs">{note}</dd>}

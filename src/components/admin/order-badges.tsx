@@ -1,16 +1,18 @@
 import { adminStatusLabels, type OrderStatus } from "@/features/orders/status";
+import type { BadgeTone } from "@/components/ui/badge";
 import { Badge } from "./ui";
 
-const tones: Record<OrderStatus, "neutral" | "blue" | "green" | "amber" | "red"> = {
+export const statusTones: Record<OrderStatus, BadgeTone> = {
   pending_confirmation: "amber",
   awaiting_payment: "blue",
   paid: "green",
-  processing: "blue",
-  ready_for_dispatch: "blue",
+  processing: "violet",
+  ready_for_dispatch: "violet",
   shipped: "blue",
   delivered: "green",
-  cancelled: "red",
+  cancelled: "neutral",
 };
+const tones = statusTones;
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {
   return <Badge tone={tones[status]}>{adminStatusLabels[status]}</Badge>;

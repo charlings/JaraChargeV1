@@ -47,7 +47,7 @@ async function Customer({ params }: Pick<PageProps<"/admin/customers/[id]">, "pa
             href={waLink(c.phone, `Hi ${firstName}, it's JaraCharge.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-control border-line hover:bg-offwhite inline-flex h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold"
+            className="rounded-control border-line hover:bg-offwhite bg-surface inline-flex h-11 items-center gap-2 border px-4 text-sm font-semibold"
           >
             <MessageCircle className="size-4" aria-hidden /> Message on WhatsApp
           </a>

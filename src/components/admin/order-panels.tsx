@@ -65,7 +65,7 @@ function WhatsAppLink({
         "rounded-control inline-flex h-11 items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors",
         primary
           ? "bg-[#1fa855] text-white hover:bg-[#178a45]"
-          : "border-line text-ink hover:bg-offwhite border bg-white",
+          : "border-line text-ink hover:bg-offwhite bg-surface border",
       )}
     >
       <MessageCircle className="size-4" aria-hidden />
@@ -109,7 +109,7 @@ export function NextStep(p: NextStepProps) {
           ) : (
             <>
               <Button disabled>Send payment details on WhatsApp</Button>
-              <p className="text-sm font-medium text-amber-700">{p.paymentBlocker}</p>
+              <p className="text-sm font-medium text-amber-700 dark:text-amber-300">{p.paymentBlocker}</p>
             </>
           )}
           {p.paymentLink && (
@@ -178,7 +178,7 @@ export function NextStep(p: NextStepProps) {
             Ready for dispatch
           </Button>
           {!done && (
-            <p className="text-sm font-medium text-amber-700">
+            <p className="text-sm font-medium text-amber-700 dark:text-amber-300">
               Tick all 9 inspection checks first ({p.inspectionDone} of {INSPECTION_CHECKS.length} done).
             </p>
           )}
@@ -233,7 +233,10 @@ export function NextStep(p: NextStepProps) {
       <div className="space-y-4">
         {body}
         {error && (
-          <p role="alert" className="rounded-control bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p
+            role="alert"
+            className="rounded-control bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300"
+          >
             {error}
           </p>
         )}
@@ -254,7 +257,7 @@ function CancelOrder({ orderId }: { orderId: string }) {
       <dialog
         ref={ref}
         aria-labelledby="cancel-title"
-        className="rounded-card m-auto w-[min(92vw,440px)] bg-white p-0 shadow-2xl"
+        className="rounded-card bg-surface m-auto w-[min(92vw,440px)] p-0 shadow-2xl"
       >
         <div className="space-y-4 p-6">
           <h2 id="cancel-title" className="text-lg font-bold">
@@ -270,7 +273,7 @@ function CancelOrder({ orderId }: { orderId: string }) {
           >
             <Textarea id="cancel-reason" rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
           <div className="flex justify-end gap-2">
             <Button variant="secondary" onClick={() => ref.current?.close()}>
               Keep order
@@ -561,7 +564,12 @@ export function OrderCosts({
           </div>
           <div className="flex justify-between pt-1 text-base">
             <dt className="font-bold">Profit</dt>
-            <dd className={cn("font-extrabold tabular-nums", profit < 0 ? "text-red-600" : "text-ok")}>
+            <dd
+              className={cn(
+                "font-semibold tabular-nums",
+                profit < 0 ? "text-red-600 dark:text-red-400" : "text-ok",
+              )}
+            >
               {formatNaira(profit)}
               {margin !== null && (
                 <span className="text-slate ml-1.5 text-xs font-semibold">({margin}% margin)</span>
@@ -569,7 +577,7 @@ export function OrderCosts({
             </dd>
           </div>
           {missing > 0 && (
-            <p className="text-xs text-amber-700">
+            <p className="text-xs text-amber-700 dark:text-amber-300">
               {missing} item cost{missing === 1 ? "" : "s"} missing, so profit is too high.
             </p>
           )}

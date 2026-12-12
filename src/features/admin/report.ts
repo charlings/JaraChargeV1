@@ -164,7 +164,8 @@ export function buildReport(orders: ReportOrder[], period: Period, now: number) 
   };
 }
 
-/** Start of this Lagos month and day, for the overview. */
+/** Start of this Lagos month and day, and of last month, for the overview. */
 export function monthAndDayStart(now: number) {
-  return { month: bucketStart(now, "month"), day: lagosMidnight(now) };
+  const month = bucketStart(now, "month");
+  return { month, day: lagosMidnight(now), previousMonth: previousStart(month, "month") };
 }

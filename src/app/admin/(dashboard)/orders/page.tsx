@@ -58,7 +58,7 @@ async function Orders({ searchParams }: Pick<PageProps<"/admin/orders">, "search
               aria-current={active ? "page" : undefined}
               className={cn(
                 "rounded-control inline-flex h-9 shrink-0 items-center gap-2 px-3 text-sm font-semibold whitespace-nowrap transition-colors",
-                active ? "bg-navy text-white" : "text-slate hover:text-ink hover:bg-white",
+                active ? "bg-fg text-surface" : "text-slate hover:text-ink hover:bg-surface",
               )}
             >
               {t.label}

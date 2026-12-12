@@ -264,7 +264,9 @@ export function ProductForm({
                 <p className="mt-1 truncate text-[17px] text-[#1a0dab]">
                   {seoTitle || name || "Product name"} | JaraCharge
                 </p>
-                <p className="truncate text-xs text-emerald-700">jaracharge.ng/product/{slug || "…"}</p>
+                <p className="truncate text-xs text-emerald-700 dark:text-emerald-300">
+                  jaracharge.ng/product/{slug || "…"}
+                </p>
                 <p className="text-slate line-clamp-2 text-sm">
                   {seoDescription || shortDescription || "Short description shows here."}
                 </p>
@@ -419,7 +421,7 @@ export function ProductForm({
         </div>
       </div>
 
-      <div className="border-line fixed inset-x-0 bottom-0 z-20 border-t bg-white/95 backdrop-blur lg:left-64">
+      <div className="border-line bg-surface/95 fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur lg:left-(--sidebar-width)">
         <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
           <p className="text-slate text-sm" aria-live="polite">
             {isDirty ? "Unsaved changes" : product ? "All changes saved" : "New product"}

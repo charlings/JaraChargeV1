@@ -147,7 +147,7 @@ async function Order({ params }: Pick<PageProps<"/admin/orders/[id]">, "params">
               </div>
               <div className="flex justify-between pt-1 text-base">
                 <dt className="font-bold">Total</dt>
-                <dd className="font-extrabold tabular-nums">
+                <dd className="font-semibold tabular-nums">
                   {formatNaira(order.total_ngn)}
                   {order.delivery_fee_ngn === null && (
                     <span className="text-slate ml-1 text-xs font-normal">+ delivery</span>
@@ -171,7 +171,7 @@ async function Order({ params }: Pick<PageProps<"/admin/orders/[id]">, "params">
             <ol className="space-y-4">
               {order.events.map((e) => (
                 <li key={e.id} className="flex gap-3 text-sm">
-                  <span className="bg-navy mt-1.5 size-2 shrink-0 rounded-full" aria-hidden />
+                  <span className="bg-fg mt-1.5 size-2 shrink-0 rounded-full" aria-hidden />
                   <div>
                     <p className="font-semibold">
                       {e.from_status ? adminStatusLabels[e.to_status] : "Order placed"}
@@ -218,7 +218,7 @@ async function Order({ params }: Pick<PageProps<"/admin/orders/[id]">, "params">
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-control border-line hover:bg-offwhite inline-flex h-10 w-full items-center justify-center gap-2 border bg-white text-sm font-semibold"
+                className="rounded-control border-line hover:bg-offwhite bg-surface inline-flex h-10 w-full items-center justify-center gap-2 border text-sm font-semibold"
               >
                 <MessageCircle className="size-4" aria-hidden /> Message customer
               </a>

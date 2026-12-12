@@ -87,7 +87,7 @@ async function Bundles() {
                       className={
                         saving > 0
                           ? "text-ok text-right tabular-nums"
-                          : "text-right text-red-600 tabular-nums"
+                          : "text-right text-red-600 tabular-nums dark:text-red-400"
                       }
                     >
                       {formatNaira(saving)}

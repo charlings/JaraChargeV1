@@ -145,8 +145,8 @@ function PeriodTabs({ current }: { current: Period }) {
           className={cn(
             "rounded-control inline-flex h-9 items-center px-3.5 text-sm font-semibold",
             p.value === current
-              ? "bg-navy text-white"
-              : "border-line text-ink hover:bg-offwhite border bg-white",
+              ? "bg-fg text-surface"
+              : "border-line text-ink hover:bg-offwhite bg-surface border",
           )}
         >
           {p.label}
@@ -158,7 +158,7 @@ function PeriodTabs({ current }: { current: Period }) {
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="border-line rounded-card border bg-white px-5 py-4">
+    <div className="border-line rounded-card bg-surface border px-5 py-4">
       <dt className="text-slate text-sm">{label}</dt>
       <dd className="text-ink mt-1 text-2xl font-bold tabular-nums">{value}</dd>
       {note && <dd className="text-slate mt-1 text-xs">{note}</dd>}

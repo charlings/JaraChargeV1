@@ -175,13 +175,13 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
         <div className="flex flex-wrap gap-2">
           <a
             href="/admin/import/template.csv"
-            className="border-line rounded-control hover:bg-offwhite inline-flex h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold"
+            className="border-line rounded-control hover:bg-offwhite bg-surface inline-flex h-11 items-center gap-2 border px-4 text-sm font-semibold"
           >
             <Download className="size-4" aria-hidden /> Download template
           </a>
           <a
             href="/admin/products/export.csv"
-            className="border-line rounded-control hover:bg-offwhite inline-flex h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold"
+            className="border-line rounded-control hover:bg-offwhite bg-surface inline-flex h-11 items-center gap-2 border px-4 text-sm font-semibold"
           >
             <FileSpreadsheet className="size-4" aria-hidden /> Export current products
           </a>
@@ -227,7 +227,7 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
             readFile(e.dataTransfer.files[0]);
           }}
           className={cn(
-            "border-line text-slate hover:border-navy hover:text-navy rounded-card flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-10 text-center text-sm transition-colors",
+            "border-line text-slate hover:border-fg/40 hover:text-fg rounded-card flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-10 text-center text-sm transition-colors",
             dragging && "border-blue bg-blue-50",
             busy && "pointer-events-none opacity-50",
           )}
@@ -248,7 +248,10 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
           }}
         />
         {fileError && (
-          <p role="alert" className="rounded-control mt-4 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p
+            role="alert"
+            className="rounded-control mt-4 bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300"
+          >
             {fileError}
           </p>
         )}
@@ -269,7 +272,7 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
               </p>
             )}
             {parsed.unknown.length > 0 && (
-              <p className="rounded-control bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              <p className="rounded-control bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">
                 Ignoring column{parsed.unknown.length === 1 ? "" : "s"} we don&apos;t use:{" "}
                 {parsed.unknown.join(", ")}.
               </p>
@@ -338,11 +341,16 @@ function Stat({
   value: number;
   tone: "blue" | "green" | "neutral" | "red";
 }) {
-  const colors = { blue: "text-blue", green: "text-ok", neutral: "text-slate", red: "text-red-600" };
+  const colors = {
+    blue: "text-blue",
+    green: "text-ok",
+    neutral: "text-slate",
+    red: "text-red-600 dark:text-red-400",
+  };
   return (
     <li className="border-line rounded-control border p-3">
-      <p className={cn("text-2xl font-extrabold tabular-nums", colors[tone])}>{value}</p>
-      <p className="text-slate text-xs font-semibold uppercase">{label}</p>
+      <p className={cn("text-2xl font-semibold tabular-nums", colors[tone])}>{value}</p>
+      <p className="text-slate text-xs font-medium">{label}</p>
     </li>
   );
 }
@@ -353,7 +361,7 @@ function ErrorTable({ results }: { results: RowResult[] }) {
   );
   return (
     <div>
-      <p className="flex items-center gap-2 text-sm font-semibold text-red-700">
+      <p className="flex items-center gap-2 text-sm font-semibold text-red-700 dark:text-red-300">
         <TriangleAlert className="size-4" aria-hidden /> Fix these in your file
       </p>
       <Table className="mt-2 max-h-80 overflow-y-auto">

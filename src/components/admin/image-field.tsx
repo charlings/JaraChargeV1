@@ -65,15 +65,15 @@ export function ImageField({
           <div className="text-slate absolute inset-0 grid place-items-center text-sm">No photo yet</div>
         )}
         {busy && (
-          <div className="absolute inset-0 grid place-items-center bg-white/70">
-            <LoaderCircle className="text-navy size-6 animate-spin" aria-label="Uploading" />
+          <div className="bg-surface/70 absolute inset-0 grid place-items-center">
+            <LoaderCircle className="text-fg size-6 animate-spin" aria-label="Uploading" />
           </div>
         )}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         <label
           htmlFor={inputId}
-          className="border-line rounded-control hover:bg-offwhite inline-flex h-9 cursor-pointer items-center gap-2 border bg-white px-3 text-sm font-semibold"
+          className="border-line rounded-control hover:bg-offwhite bg-surface inline-flex h-9 cursor-pointer items-center gap-2 border px-3 text-sm font-semibold"
         >
           <ImagePlus className="size-4" aria-hidden />
           {url ? `Replace ${label.toLowerCase()}` : `Upload ${label.toLowerCase()}`}

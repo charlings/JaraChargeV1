@@ -19,7 +19,7 @@ export type InventoryRow = {
 };
 
 const cellInput =
-  "border-line focus:border-blue focus:ring-blue/20 h-9 w-20 rounded-md border bg-white px-2 text-sm tabular-nums outline-none focus:ring-2 aria-invalid:border-red-500";
+  "border-line focus:border-blue focus:ring-blue/20 h-9 w-20 rounded-md border bg-surface px-2 text-sm tabular-nums outline-none focus:ring-2 aria-invalid:border-red-500";
 
 /** One table for availability, stock and lead time. Owner and staff can both use it. */
 export function InventoryTable({ rows }: { rows: InventoryRow[] }) {
@@ -41,7 +41,7 @@ export function InventoryTable({ rows }: { rows: InventoryRow[] }) {
     <div className="space-y-3">
       <div
         className={cn(
-          "border-line rounded-card flex flex-wrap items-center gap-3 border bg-white px-4 py-3 transition-opacity",
+          "border-line rounded-card bg-surface flex flex-wrap items-center gap-3 border px-4 py-3 transition-opacity",
           selected.size === 0 && "opacity-60",
         )}
       >

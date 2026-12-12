@@ -6,7 +6,7 @@ import { useFormStatus } from "react-dom";
 import { cn } from "@/lib/utils";
 
 const inputClass =
-  "border-line text-ink placeholder:text-slate/70 focus:border-blue focus:ring-blue/20 h-12 w-full rounded-control border bg-white px-4 text-[15px] outline-none transition focus:ring-4";
+  "border-hairline text-fg placeholder:text-muted/70 hover:border-hairline-strong focus:border-accent focus:ring-accent/15 h-11 w-full rounded-control border bg-surface px-3.5 text-[15px] outline-none transition-[border-color,box-shadow] focus:ring-[3px]";
 
 export function Field({
   id,
@@ -22,7 +22,7 @@ export function Field({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-sm font-semibold">
+        <label htmlFor={id} className="text-fg text-[13px] font-medium">
           {label}
         </label>
         {hint}
@@ -48,7 +48,7 @@ export function PasswordInput(props: Omit<ComponentProps<"input">, "type">) {
       <button
         type="button"
         onClick={() => setShown((v) => !v)}
-        className="text-slate hover:text-ink absolute inset-y-0 right-0 grid w-12 place-items-center"
+        className="text-muted hover:text-fg absolute inset-y-0 right-0 grid w-11 place-items-center"
         aria-label={shown ? "Hide password" : "Show password"}
         aria-pressed={shown}
       >
@@ -64,7 +64,7 @@ export function SubmitButton({ children, pendingLabel }: { children: ReactNode; 
     <button
       type="submit"
       disabled={pending}
-      className="bg-navy hover:bg-blue rounded-control inline-flex h-12 w-full items-center justify-center gap-2 text-sm font-semibold tracking-wide text-white uppercase transition-colors disabled:opacity-70"
+      className="bg-accent text-accent-fg hover:bg-accent-hover rounded-control inline-flex h-11 w-full items-center justify-center gap-2 text-sm font-medium transition-colors disabled:opacity-70"
     >
       {pending && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
       {pending ? pendingLabel : children}
@@ -78,8 +78,10 @@ export function FormMessage({ status, message }: { status: "idle" | "ok" | "erro
     <p
       role={status === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-control px-4 py-3 text-sm",
-        status === "error" ? "bg-red-50 text-red-700" : "text-navy bg-blue-50",
+        "rounded-lg border px-3.5 py-3 text-[13px]",
+        status === "error"
+          ? "border-red-200 bg-red-50 text-red-800 dark:border-red-400/20 dark:bg-red-500/10 dark:text-red-200"
+          : "border-accent/20 bg-accent-soft text-fg",
       )}
     >
       {message}

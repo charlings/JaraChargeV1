@@ -12,7 +12,7 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
     error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : null;
 
   return (
-    <div className="border-line rounded-card border bg-white px-6 py-14 text-center">
+    <div className="border-line rounded-card bg-surface border px-6 py-14 text-center">
       <h1 className="text-ink text-lg font-bold">This page couldn&apos;t load</h1>
       <p className="text-slate mx-auto mt-1 max-w-md text-sm">
         Nothing was changed. Try again; if it keeps happening, check that Supabase is up
@@ -21,7 +21,7 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
       <button
         type="button"
         onClick={() => retry()}
-        className="rounded-control bg-navy hover:bg-blue mt-6 inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold text-white"
+        className="rounded-control bg-accent text-accent-fg hover:bg-accent-hover mt-6 inline-flex h-10 items-center gap-2 px-4 text-sm font-medium"
       >
         <RotateCw className="size-4" aria-hidden /> Try again
       </button>

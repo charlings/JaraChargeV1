@@ -37,7 +37,7 @@ export function LoginForm({ connected }: { connected: boolean }) {
 
 function NotConnected() {
   return (
-    <p className="rounded-control bg-amber/15 text-ink px-4 py-3 text-sm">
+    <p className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-3 text-[13px] text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
       The database isn&apos;t connected yet. Add the Supabase keys to <code>.env.local</code> to sign in.
     </p>
   );
@@ -79,7 +79,11 @@ function SignInForm({
         id="password"
         label="Password"
         hint={
-          <button type="button" onClick={onForgot} className="text-blue text-sm font-medium hover:underline">
+          <button
+            type="button"
+            onClick={onForgot}
+            className="text-muted hover:text-fg text-[13px] font-medium underline-offset-4 hover:underline"
+          >
             Forgot password?
           </button>
         }
@@ -130,7 +134,7 @@ function ResetForm({
       <button
         type="button"
         onClick={onBack}
-        className="text-blue w-full text-center text-sm font-medium hover:underline"
+        className="text-muted hover:text-fg w-full text-center text-[13px] font-medium underline-offset-4 hover:underline"
       >
         Back to sign in
       </button>

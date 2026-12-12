@@ -2,6 +2,7 @@
 
 import { Monitor, Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { THEME_KEY, THEME_ROOT_ID } from "@/lib/theme-ids";
 import { cn } from "@/lib/utils";
 
 /*
@@ -11,8 +12,8 @@ import { cn } from "@/lib/utils";
  */
 
 export type Theme = "light" | "dark" | "system";
-const KEY = "jc-admin-theme";
-export const THEME_ROOT_ID = "admin-root";
+const KEY = THEME_KEY;
+export { THEME_ROOT_ID };
 
 function readTheme(): Theme {
   try {

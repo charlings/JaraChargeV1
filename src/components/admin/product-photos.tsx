@@ -94,7 +94,7 @@ export function ProductPhotos({
       >
         <ul className={cn("grid grid-cols-2 gap-4 sm:grid-cols-3", pending && "opacity-70")}>
           {photos.map((photo, i) => (
-            <li key={photo.id} className="border-line rounded-card overflow-hidden border bg-white">
+            <li key={photo.id} className="border-line rounded-card bg-surface overflow-hidden border">
               <div className="bg-stage relative aspect-square">
                 <Image
                   src={photo.url}
@@ -105,7 +105,7 @@ export function ProductPhotos({
                   className="object-contain p-3 mix-blend-multiply"
                 />
                 {photo.is_primary && (
-                  <span className="bg-navy absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white">
+                  <span className="bg-fg text-surface absolute top-2 left-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold">
                     <Star className="size-3 fill-current" aria-hidden /> Main
                   </span>
                 )}
@@ -160,7 +160,7 @@ export function ProductPhotos({
               key={`up-${i}`}
               className="border-line rounded-card bg-stage grid aspect-square place-items-center border"
             >
-              <LoaderCircle className="text-navy size-6 animate-spin" aria-label="Uploading" />
+              <LoaderCircle className="text-fg size-6 animate-spin" aria-label="Uploading" />
             </li>
           ))}
 
@@ -168,7 +168,7 @@ export function ProductPhotos({
             <li>
               <label
                 htmlFor={inputId}
-                className="border-line text-slate hover:border-navy hover:text-navy rounded-card flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed text-center text-sm font-semibold transition-colors"
+                className="border-line text-slate hover:border-fg/40 hover:text-fg rounded-card flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed text-center text-sm font-semibold transition-colors"
               >
                 <ImagePlus className="size-7" aria-hidden />
                 Add photos

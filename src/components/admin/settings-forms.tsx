@@ -108,7 +108,7 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettings }) {
           </Field>
         </div>
         {!(v.bank_name && v.account_name && v.account_number) && (
-          <p className="mt-5 rounded-[8px] bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <p className="mt-5 rounded-[8px] bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">
             Fill in all three bank details to send payment instructions from an order.
           </p>
         )}
