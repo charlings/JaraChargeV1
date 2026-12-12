@@ -1,54 +1,132 @@
 @import "tailwindcss";
 
 /*
- * JaraCharge brand tokens.
- * Colours and type come from specs/00-overview.md ("Brand tokens").
- * Use the Tailwind names (bg-navy, text-blue, font-display …) rather than raw hex values.
+ * JaraCharge design tokens.
+ *
+ * Restrained and neutral: white and cool greys, obsidian for dark surfaces, 1px hairlines instead
+ * of shadows, and one accent ("charge green") kept for primary actions, focus and active states.
+ * Light/dark values live in CSS variables below; the admin switches them with a `.dark` class.
+ *
+ * The older names (navy, blue, ink, slate, line, stage, offwhite, night) are kept as aliases so
+ * every page picks up the new palette; pages move to the semantic names as they're redesigned.
  */
-@theme {
-  --color-navy: #14243a;
-  --color-navy-950: #0b1524;
-  --color-navy-800: #1d3250;
-  --color-blue: #3978f6;
-  --color-blue-600: #2a63d9;
-  --color-blue-50: #edf3fe;
-  --color-offwhite: #f5f7fa;
-  --color-slate: #5f6e80;
-  --color-line: #e3e8ef;
-  --color-ink: #0f1b2b;
-  --color-night: #06080c;
-  --color-night-800: #0d121a;
-  --color-stage: #f1f3f6;
-  --color-amber: #ffc23d;
-  --color-ok: #1f9d61;
-  --color-warn: #e08a12;
+@custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f5f9;
+  --fg: #09090b;
+  --fg-muted: #5b6779;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #047857;
+  --accent-hover: #065f46;
+  --accent-fg: #ffffff;
+  --accent-soft: #ecfdf5;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090b;
+  --bg-subtle: #0e0e11;
+  --bg-muted: #18181b;
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-fg: #09090b;
+  --accent-soft: rgb(52 211 153 / 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* Semantic: use these in new code. */
+  --color-surface: var(--bg);
+  --color-subtle: var(--bg-subtle);
+  --color-sunken: var(--bg-muted);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-hairline: var(--border);
+  --color-hairline-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-obsidian: #09090b;
+  --color-obsidian-800: #18181b;
+
+  /* Older names, now pointing at the new palette. */
+  --color-ink: var(--fg);
+  --color-slate: var(--fg-muted);
+  --color-line: var(--border);
+  --color-offwhite: var(--bg-subtle);
+  --color-stage: var(--bg-muted);
+  --color-blue: var(--accent);
+  --color-blue-600: var(--accent-hover);
+  --color-blue-50: var(--accent-soft);
+  --color-navy: #09090b;
+  --color-navy-950: #000000;
+  --color-navy-800: #27272a;
+  --color-night: #09090b;
+  --color-night-800: #18181b;
+  --color-amber: #f59e0b;
+  --color-ok: #047857;
+  --color-warn: #b45309;
+}
+
+@theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --radius-card: 12px;
   --radius-control: 8px;
+
+  --tracking-tightest: -0.035em;
+  --tracking-heading: -0.022em;
 }
 
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply text-ink bg-white font-sans antialiased;
+    @apply bg-surface text-fg font-sans antialiased;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display tracking-tight;
+    @apply tracking-heading font-sans;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   :focus-visible {
-    @apply outline-blue outline-2 outline-offset-2;
+    @apply outline-accent outline-2 outline-offset-2;
   }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+/* Numbers that should line up: prices, SKUs, references, metrics. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "zero" 0;
+  letter-spacing: -0.01em;
 }
 
 /* ─── Motion ──────────────────────────────────────────────────────────────── */
