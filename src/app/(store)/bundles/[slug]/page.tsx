@@ -31,7 +31,7 @@ export async function generateMetadata(props: PageProps<"/bundles/[slug]">): Pro
 export default function BundlePage(props: PageProps<"/bundles/[slug]">) {
   return (
     <div className="mx-auto max-w-7xl px-4 pt-6 pb-20 sm:px-6 md:pt-8">
-      <Suspense fallback={<div className="bg-stage h-[480px] animate-pulse rounded-[18px]" aria-hidden />}>
+      <Suspense fallback={<div className="bg-subtle h-[480px] animate-pulse rounded-3xl" aria-hidden />}>
         <Bundle params={props.params} />
       </Suspense>
     </div>
@@ -54,7 +54,7 @@ async function Bundle({ params }: { params: Promise<{ slug: string }> }) {
       />
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="bg-night relative aspect-[4/3] overflow-hidden rounded-[18px]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-[#0b0c10]">
           {bundle.imageUrl && (
             <Image
               src={bundle.imageUrl}
@@ -69,13 +69,13 @@ async function Bundle({ params }: { params: Promise<{ slug: string }> }) {
         </div>
 
         <div>
-          <p className="text-ink/85 text-base leading-relaxed">{bundle.description}</p>
+          <p className="text-fg/80 text-base leading-relaxed">{bundle.description}</p>
           <div className="mt-6 flex flex-wrap items-baseline gap-3">
-            <p className="text-navy text-3xl font-bold">{formatNaira(bundle.price)}</p>
+            <p className="num text-fg text-[1.75rem] tracking-[-0.03em]">{formatNaira(bundle.price)}</p>
             {saving > 0 && (
               <>
-                <p className="text-slate text-lg line-through">{formatNaira(bundle.itemsTotal)}</p>
-                <p className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600">
+                <p className="num text-muted text-base line-through">{formatNaira(bundle.itemsTotal)}</p>
+                <p className="bg-accent-soft text-accent rounded-full px-2.5 py-0.5 text-xs font-medium">
                   You save {formatNaira(saving)}
                 </p>
               </>
@@ -96,29 +96,32 @@ async function Bundle({ params }: { params: Promise<{ slug: string }> }) {
           />
 
           {(unavailable || onOrder) && (
-            <p className="text-ink/85 bg-stage mt-4 flex gap-2.5 rounded-[10px] px-4 py-3 text-sm">
-              <Info className="text-blue mt-0.5 size-4 shrink-0" aria-hidden />
+            <p className="text-fg/80 bg-subtle mt-4 flex gap-2.5 rounded-lg px-4 py-3 text-sm">
+              <Info className="text-fg/60 mt-0.5 size-4 shrink-0" aria-hidden />
               {unavailable
                 ? "One of the items is out of stock right now. Ask us on WhatsApp and we'll tell you when it's back."
                 : "Some items ship on order. We confirm the delivery date on WhatsApp before you pay."}
             </p>
           )}
 
-          <p className="text-ink/85 mt-6 flex gap-2.5 text-sm">
-            <BadgeCheck className="text-blue mt-0.5 size-5 shrink-0" strokeWidth={1.8} aria-hidden />
+          <p className="text-fg/80 mt-6 flex gap-2.5 text-sm">
+            <BadgeCheck className="text-fg/60 mt-0.5 size-5 shrink-0" strokeWidth={1.8} aria-hidden />
             Every item is checked and tested before the setup ships.
           </p>
         </div>
       </div>
 
-      <section aria-labelledby="inside-heading" className="border-line mt-14 border-t pt-10">
-        <h2 id="inside-heading" className="text-navy text-lg font-extrabold tracking-[0.02em] uppercase">
+      <section aria-labelledby="inside-heading" className="border-hairline mt-14 border-t pt-10">
+        <h2
+          id="inside-heading"
+          className="text-fg text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]"
+        >
           What&apos;s inside
         </h2>
-        <ul className="divide-line border-line mt-6 divide-y border-y">
+        <ul className="divide-hairline border-hairline mt-6 divide-y border-y">
           {bundle.items.map((i) => (
             <li key={i.slug} className="flex items-center gap-4 py-4">
-              <Link href={`/product/${i.slug}`} className="bg-stage relative size-20 shrink-0 rounded-[12px]">
+              <Link href={`/product/${i.slug}`} className="bg-subtle relative size-20 shrink-0 rounded-xl">
                 {i.imageUrl && (
                   <Image
                     src={i.imageUrl}
@@ -130,30 +133,28 @@ async function Bundle({ params }: { params: Promise<{ slug: string }> }) {
                 )}
               </Link>
               <div className="min-w-0 flex-1">
-                <Link href={`/product/${i.slug}`} className="text-ink hover:text-blue font-semibold">
+                <Link href={`/product/${i.slug}`} className="text-fg font-medium hover:underline">
                   {i.name}
                 </Link>
-                {i.quantity > 1 && <span className="text-slate"> × {i.quantity}</span>}
+                {i.quantity > 1 && <span className="text-muted"> × {i.quantity}</span>}
                 <AvailabilityMeter
                   className="mt-1.5 flex"
                   availability={i.availability}
                   leadTimeDays={null}
                 />
               </div>
-              <p className="text-ink text-sm font-semibold whitespace-nowrap">
-                {formatNaira(i.price * i.quantity)}
-              </p>
+              <p className="num text-fg text-sm whitespace-nowrap">{formatNaira(i.price * i.quantity)}</p>
             </li>
           ))}
         </ul>
         <dl className="mt-4 ml-auto max-w-xs space-y-2 text-sm">
           <div className="flex justify-between">
-            <dt className="text-slate">Bought separately</dt>
-            <dd className="text-slate">{formatNaira(bundle.itemsTotal)}</dd>
+            <dt className="text-muted">Bought separately</dt>
+            <dd className="num text-muted">{formatNaira(bundle.itemsTotal)}</dd>
           </div>
-          <div className="text-navy flex justify-between text-base font-bold">
+          <div className="text-fg flex justify-between text-base font-medium">
             <dt>Setup price</dt>
-            <dd>{formatNaira(bundle.price)}</dd>
+            <dd className="num">{formatNaira(bundle.price)}</dd>
           </div>
         </dl>
       </section>

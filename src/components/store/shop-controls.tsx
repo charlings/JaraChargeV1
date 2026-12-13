@@ -100,26 +100,26 @@ export function ShopControls({ filters: current, result, fixedCategory, categori
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="rounded-control border-line text-ink inline-flex h-11 items-center gap-2 border px-4 text-sm font-semibold lg:hidden"
+            className="border-hairline text-fg hover:bg-subtle inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium lg:hidden"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
             Filters
             {filterCount > 0 && (
-              <span className="bg-navy grid size-5 place-items-center rounded-full text-[11px] text-white">
+              <span className="bg-fg text-surface num grid size-5 place-items-center rounded-full text-[11px]">
                 {filterCount}
               </span>
             )}
           </button>
-          <p className="text-slate hidden text-sm lg:block" aria-live="polite">
+          <p className="text-muted hidden text-sm lg:block" aria-live="polite">
             {result.total === 1 ? "1 product" : `${result.total} products`}
           </p>
           <label className="ml-auto flex items-center gap-2 text-sm">
-            <span className="text-slate hidden sm:inline">Sort by</span>
+            <span className="text-muted hidden sm:inline">Sort by</span>
             <span className="sr-only sm:hidden">Sort by</span>
             <select
               value={filters.sort}
               onChange={(e) => go({ sort: e.target.value as Sort })}
-              className="rounded-control border-line text-ink focus:border-blue h-11 border bg-white pr-8 pl-3 font-semibold focus:outline-none"
+              className="border-hairline text-fg focus:border-accent hover:border-hairline-strong h-10 rounded-lg border bg-white pr-8 pl-3 text-sm focus:outline-none"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -130,7 +130,7 @@ export function ShopControls({ filters: current, result, fixedCategory, categori
           </label>
         </div>
 
-        <p className="text-slate mt-3 text-sm lg:hidden" aria-live="polite">
+        <p className="text-muted mt-3 text-sm lg:hidden" aria-live="polite">
           {result.total === 1 ? "1 product" : `${result.total} products`}
         </p>
 
@@ -141,7 +141,7 @@ export function ShopControls({ filters: current, result, fixedCategory, categori
                 <Link
                   href={href(c.next)}
                   scroll={false}
-                  className="bg-stage text-ink hover:bg-line inline-flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-3 text-xs font-semibold"
+                  className="bg-sunken text-fg hover:bg-hairline inline-flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-3 text-xs font-medium"
                   aria-label={`Remove filter: ${c.label}`}
                 >
                   {c.label} <X className="size-3.5" aria-hidden />
@@ -153,7 +153,7 @@ export function ShopControls({ filters: current, result, fixedCategory, categori
                 <Link
                   href={pathname}
                   scroll={false}
-                  className="text-slate hover:text-ink px-1 text-xs font-semibold underline underline-offset-2"
+                  className="text-muted hover:text-fg px-1 text-xs underline underline-offset-2"
                 >
                   Clear all
                 </Link>
@@ -179,27 +179,27 @@ export function ShopControls({ filters: current, result, fixedCategory, categori
           if (e.target === e.currentTarget) setSheetOpen(false);
         }}
         aria-labelledby="filters-title"
-        className="text-ink fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none rounded-t-[18px] bg-white p-0 open:animate-[sheet-in_240ms_ease-out] lg:hidden"
+        className="text-fg fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none rounded-t-3xl bg-white p-0 open:animate-[sheet-in_240ms_ease-out] lg:hidden"
       >
-        <div className="border-line sticky top-0 z-10 flex items-center justify-between border-b bg-white px-5 py-4">
-          <h2 id="filters-title" className="text-navy text-base font-extrabold tracking-[0.04em] uppercase">
+        <div className="border-hairline sticky top-0 z-10 flex items-center justify-between border-b bg-white px-5 py-4">
+          <h2 id="filters-title" className="text-fg text-base font-semibold">
             Filters
           </h2>
           <button
             type="button"
             onClick={() => setSheetOpen(false)}
-            className="hover:bg-stage grid size-9 place-items-center rounded-full"
+            className="hover:bg-sunken grid size-9 place-items-center rounded-full"
             aria-label="Close filters"
           >
             <X className="size-5" aria-hidden />
           </button>
         </div>
         <div className="px-5 pt-2 pb-6">{form("m")}</div>
-        <div className="border-line sticky bottom-0 border-t bg-white px-5 py-4">
+        <div className="border-hairline sticky bottom-0 border-t bg-white px-5 py-4">
           <button
             type="button"
             onClick={() => setSheetOpen(false)}
-            className="rounded-control bg-navy hover:bg-blue h-12 w-full text-sm font-bold text-white"
+            className="bg-accent text-accent-fg hover:bg-accent-hover h-12 w-full rounded-lg text-[15px] font-medium"
           >
             {result.total === 1 ? "Show 1 product" : `Show ${result.total} products`}
           </button>
@@ -261,18 +261,18 @@ function FilterForm({
         e.preventDefault();
         onChange({ q: q.trim(), min: toNumber(min), max: toNumber(max) });
       }}
-      className="divide-line divide-y"
+      className="divide-hairline divide-y"
     >
       {/* Keep the other filters when the form is sent without JavaScript. */}
       {filters.sort !== "featured" && <input type="hidden" name="sort" value={filters.sort} />}
 
       <div className="pb-6">
-        <label htmlFor={`${idPrefix}-q`} className="text-navy text-sm font-bold">
+        <label htmlFor={`${idPrefix}-q`} className="text-fg text-sm font-medium">
           Search
         </label>
         <div className="relative mt-3">
           <Search
-            className="text-slate pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+            className="text-muted pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
             aria-hidden
           />
           <input
@@ -282,14 +282,14 @@ function FilterForm({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Stand, hub, UPS…"
-            className="rounded-control border-line focus:border-blue h-11 w-full border bg-white pr-3 pl-9 text-sm focus:outline-none"
+            className="border-hairline focus:border-accent h-11 w-full rounded-lg border bg-white pr-3 pl-9 text-sm transition-colors focus:outline-none"
           />
         </div>
       </div>
 
       {categories && (
         <fieldset className="py-6">
-          <legend className="text-navy float-left w-full text-sm font-bold">Category</legend>
+          <legend className="text-fg float-left w-full text-sm font-medium">Category</legend>
           {filters.category && <input type="hidden" name="category" value={filters.category} />}
           <ul className="clear-both space-y-1 pt-3">
             <li>
@@ -313,7 +313,7 @@ function FilterForm({
       )}
 
       <fieldset className="py-6">
-        <legend className="text-navy float-left w-full text-sm font-bold">Availability</legend>
+        <legend className="text-fg float-left w-full text-sm font-medium">Availability</legend>
         <ul className="clear-both space-y-2.5 pt-3">
           {result.facets.stock.map((s) => (
             <li key={s.value}>
@@ -333,7 +333,7 @@ function FilterForm({
 
       {result.facets.brands.length > 0 && (
         <fieldset className="py-6">
-          <legend className="text-navy float-left w-full text-sm font-bold">Brand</legend>
+          <legend className="text-fg float-left w-full text-sm font-medium">Brand</legend>
           <ul className="clear-both max-h-64 space-y-2.5 overflow-y-auto pt-3">
             {result.facets.brands.map((b, i) => (
               <li key={b.value}>
@@ -369,9 +369,9 @@ function FilterForm({
       )}
 
       <fieldset className="pt-6">
-        <legend className="text-navy float-left w-full text-sm font-bold">Price</legend>
+        <legend className="text-fg float-left w-full text-sm font-medium">Price</legend>
         {result.priceRange && (
-          <p className="text-slate clear-both pt-1 text-xs">
+          <p className="text-muted clear-both pt-1 text-xs">
             {formatNaira(result.priceRange.min)} to {formatNaira(result.priceRange.max)}
           </p>
         )}
@@ -381,7 +381,7 @@ function FilterForm({
         </div>
         <button
           type="submit"
-          className="rounded-control border-navy text-navy hover:bg-navy mt-3 h-10 w-full border text-sm font-semibold transition-colors hover:text-white"
+          className="border-hairline-strong text-fg hover:bg-subtle mt-3 h-10 w-full rounded-lg border text-sm font-medium transition-colors"
         >
           Apply
         </button>
@@ -407,13 +407,13 @@ function FacetLink({
       scroll={false}
       aria-current={active ? "true" : undefined}
       className={cn(
-        "rounded-control -mx-2 flex items-center justify-between px-2 py-1.5 text-sm",
-        active ? "bg-stage text-navy font-semibold" : "text-ink/80 hover:text-blue",
-        count === 0 && !active && "text-slate/70",
+        "-mx-2 flex items-center justify-between rounded-lg px-2 py-1.5 text-sm",
+        active ? "bg-sunken text-fg font-medium" : "text-fg/75 hover:text-fg",
+        count === 0 && !active && "text-muted/70",
       )}
     >
       {children}
-      {count !== undefined && <span className="text-slate text-xs tabular-nums">{count}</span>}
+      {count !== undefined && <span className="text-muted num text-xs">{count}</span>}
     </Link>
   );
 }
@@ -444,10 +444,10 @@ function Check({
         value={value}
         checked={checked}
         onChange={onChange}
-        className="accent-navy size-4 shrink-0"
+        className="accent-accent size-4 shrink-0"
       />
-      <span className={cn("flex-1", count === 0 && !checked ? "text-slate/70" : "text-ink/85")}>{label}</span>
-      <span className="text-slate text-xs tabular-nums">{count}</span>
+      <span className={cn("flex-1", count === 0 && !checked ? "text-muted/70" : "text-fg/80")}>{label}</span>
+      <span className="text-muted num text-xs">{count}</span>
     </label>
   );
 }
@@ -470,7 +470,7 @@ function PriceBox({
       <label htmlFor={id} className="sr-only">
         {label} price
       </label>
-      <span className="text-slate pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm">
+      <span className="text-muted pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm">
         ₦
       </span>
       <input
@@ -480,7 +480,7 @@ function PriceBox({
         placeholder={label}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-control border-line focus:border-blue h-10 w-full border bg-white pr-2 pl-7 text-sm focus:outline-none"
+        className="border-hairline focus:border-accent h-10 w-full rounded-lg border bg-white pr-2 pl-7 text-sm focus:outline-none"
       />
     </div>
   );
@@ -501,7 +501,7 @@ function Pagination({
     (p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1,
   );
   const arrow =
-    "rounded-control border-line text-ink hover:border-navy grid size-10 place-items-center border aria-disabled:pointer-events-none aria-disabled:opacity-40";
+    "rounded-lg border-hairline text-fg hover:bg-sunken grid size-10 place-items-center border aria-disabled:pointer-events-none aria-disabled:opacity-40";
 
   return (
     <nav aria-label="Pages" className="mt-12 flex items-center justify-center gap-1.5">
@@ -516,13 +516,13 @@ function Pagination({
       </Link>
       {pages.map((p, i) => (
         <span key={p} className="flex items-center gap-1.5">
-          {i > 0 && p - pages[i - 1] > 1 && <span className="text-slate px-1">…</span>}
+          {i > 0 && p - pages[i - 1] > 1 && <span className="text-muted px-1">…</span>}
           <Link
             href={href({ page: p })}
             aria-current={p === page ? "page" : undefined}
             className={cn(
-              "rounded-control grid h-10 min-w-10 place-items-center px-3 text-sm font-semibold",
-              p === page ? "bg-navy text-white" : "text-ink hover:bg-stage",
+              "num grid h-10 min-w-10 place-items-center rounded-lg px-3 text-sm",
+              p === page ? "bg-fg text-surface" : "text-fg hover:bg-sunken",
             )}
           >
             {p}

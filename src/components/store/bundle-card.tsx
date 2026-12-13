@@ -18,8 +18,8 @@ export function BundleCard({ bundle, eager = false }: { bundle: BundleSummary; e
   const unavailable = bundleUnavailable(bundle);
 
   return (
-    <article className="group border-line flex flex-col overflow-hidden rounded-[18px] border bg-white">
-      <Link href={href} className="bg-night relative block aspect-[16/9]" tabIndex={-1} aria-hidden>
+    <article className="group border-hairline flex flex-col overflow-hidden rounded-3xl border bg-white">
+      <Link href={href} className="relative block aspect-[16/9] bg-[#0b0c10]" tabIndex={-1} aria-hidden>
         {bundle.imageUrl && (
           <Image
             src={bundle.imageUrl}
@@ -31,21 +31,21 @@ export function BundleCard({ bundle, eager = false }: { bundle: BundleSummary; e
           />
         )}
         {saving > 0 && (
-          <span className="absolute top-4 left-4 rounded-full bg-blue-600 px-3 py-1 text-xs font-bold text-white">
+          <span className="num absolute top-4 left-4 rounded-full bg-white px-2.5 py-1 text-xs text-[#09090b]">
             Save {formatNaira(saving)}
           </span>
         )}
       </Link>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h2 className="text-navy text-xl font-extrabold uppercase">
-          <Link href={href} className="hover:text-blue">
+        <h2 className="text-fg text-xl font-semibold tracking-[-0.02em]">
+          <Link href={href} className="hover:underline">
             {bundle.name}
           </Link>
         </h2>
-        <p className="text-slate mt-2 text-sm leading-relaxed">{bundle.description}</p>
+        <p className="text-muted mt-2 text-sm leading-relaxed">{bundle.description}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label={`In the ${bundle.name}`}>
           {bundle.items.map((i) => (
-            <li key={i.slug} className="bg-stage relative size-14 rounded-[10px]" title={i.name}>
+            <li key={i.slug} className="bg-subtle relative size-14 rounded-lg" title={i.name}>
               {i.imageUrl && (
                 <Image
                   src={i.imageUrl}
@@ -56,7 +56,7 @@ export function BundleCard({ bundle, eager = false }: { bundle: BundleSummary; e
                 />
               )}
               {i.quantity > 1 && (
-                <span className="bg-navy absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full text-[10px] font-bold text-white">
+                <span className="bg-fg text-surface num absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full text-[10px]">
                   {i.quantity}
                 </span>
               )}
@@ -65,17 +65,17 @@ export function BundleCard({ bundle, eager = false }: { bundle: BundleSummary; e
         </ul>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-6">
           <p>
-            <span className="text-navy block text-2xl font-bold">{formatNaira(bundle.price)}</span>
+            <span className="num text-fg block text-xl">{formatNaira(bundle.price)}</span>
             {saving > 0 && (
-              <span className="text-slate text-xs">
-                <span className="line-through">{formatNaira(bundle.itemsTotal)}</span> bought separately
+              <span className="text-muted text-xs">
+                <span className="num line-through">{formatNaira(bundle.itemsTotal)}</span> bought separately
               </span>
             )}
           </p>
           <div className="flex gap-2">
             <Link
               href={href}
-              className="rounded-control border-line text-ink hover:border-navy inline-flex h-11 items-center border px-4 text-sm font-semibold"
+              className="border-hairline text-fg hover:bg-subtle inline-flex h-11 items-center rounded-lg border px-4 text-sm font-medium"
             >
               See what&apos;s inside
             </Link>

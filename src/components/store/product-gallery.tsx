@@ -11,7 +11,7 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
 
   return (
     <div>
-      <div className="bg-stage relative aspect-square overflow-hidden rounded-[22px]">
+      <div className="bg-subtle relative aspect-square overflow-hidden rounded-3xl">
         {current ? (
           <Image
             src={current.url}
@@ -20,10 +20,10 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
             preload
             fetchPriority="high"
             sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-contain p-10 mix-blend-multiply drop-shadow-[0_24px_30px_rgb(15_27_43/0.2)] sm:p-16"
+            className="object-contain p-10 mix-blend-multiply sm:p-16"
           />
         ) : (
-          <span className="text-slate grid h-full place-items-center">
+          <span className="text-muted grid h-full place-items-center">
             <ImageOff className="size-10" aria-hidden />
             <span className="sr-only">No photo yet</span>
           </span>
@@ -39,8 +39,8 @@ export function ProductGallery({ images, name }: { images: { url: string; alt: s
                 aria-label={`Show photo ${i + 1}`}
                 aria-current={i === active}
                 className={cn(
-                  "bg-stage relative block aspect-square w-full overflow-hidden rounded-[12px] ring-2 transition",
-                  i === active ? "ring-navy" : "hover:ring-line ring-transparent",
+                  "bg-subtle relative block aspect-square w-full overflow-hidden rounded-xl ring-1 transition",
+                  i === active ? "ring-fg" : "hover:ring-hairline-strong ring-transparent",
                 )}
               >
                 <Image

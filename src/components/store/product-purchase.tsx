@@ -63,7 +63,7 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
     <>
       <div ref={anchor} className="flex gap-3">
         <div
-          className="rounded-control border-line flex h-12 items-center border"
+          className="border-hairline flex h-12 items-center rounded-lg border"
           role="group"
           aria-label="Quantity"
         >
@@ -71,42 +71,41 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
             type="button"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             disabled={qty <= 1 || outOfStock}
-            className="text-ink disabled:text-line grid h-full w-11 place-items-center"
+            className="text-fg disabled:text-fg/25 grid h-full w-11 place-items-center"
             aria-label="Decrease quantity"
           >
             <Minus className="size-4" aria-hidden />
           </button>
-          <output className="w-8 text-center font-semibold" aria-live="polite">
+          <output className="num w-8 text-center" aria-live="polite">
             {qty}
           </output>
           <button
             type="button"
             onClick={() => setQty((q) => Math.min(max, q + 1))}
             disabled={qty >= max || outOfStock}
-            className="text-ink disabled:text-line grid h-full w-11 place-items-center"
+            className="text-fg disabled:text-fg/25 grid h-full w-11 place-items-center"
             aria-label="Increase quantity"
           >
             <Plus className="size-4" aria-hidden />
           </button>
         </div>
-        <AddToCartButton
-          {...cartProps}
-          quantity={qty}
-          variant="full"
-          className="bg-blue flex-1 hover:bg-blue-600"
-        />
+        <AddToCartButton {...cartProps} quantity={qty} variant="full" className="flex-1" />
       </div>
-      {tracked && !outOfStock && <p className="text-slate mt-2 text-xs">{max} available</p>}
+      {tracked && !outOfStock && (
+        <p className="text-muted mt-2 text-xs">
+          <span className="num">{max}</span> available
+        </p>
+      )}
 
       <div
-        className={`border-line fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur transition-transform duration-300 ${
+        className={`border-hairline fixed inset-x-0 bottom-0 z-30 border-t bg-white/85 backdrop-blur-xl backdrop-saturate-150 transition-transform duration-300 ${
           showBar ? "translate-y-0" : "translate-y-full"
         }`}
         aria-hidden={!showBar}
         inert={!showBar}
       >
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
-          <span className="bg-stage relative hidden size-12 shrink-0 rounded-[10px] sm:block">
+          <span className="bg-subtle relative hidden size-11 shrink-0 rounded-lg sm:block">
             {product.imageUrl && (
               <Image
                 src={product.imageUrl}
@@ -118,17 +117,17 @@ export function ProductPurchase({ product }: { product: ProductSummary }) {
             )}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-ink truncate text-sm font-semibold">{product.name}</p>
-            <p className="text-navy text-sm font-bold">
+            <p className="text-fg truncate text-sm font-medium">{product.name}</p>
+            <p className="num text-fg text-sm">
               {formatNaira(product.price * qty)}
-              {qty > 1 && <span className="text-slate ml-1 font-normal">for {qty}</span>}
+              {qty > 1 && <span className="text-muted ml-1 font-sans">for {qty}</span>}
             </p>
           </div>
           <AddToCartButton
             {...cartProps}
             quantity={qty}
             variant="full"
-            className="hover:bg-navy w-auto shrink-0 bg-blue-600 px-6 sm:px-10"
+            className="w-auto shrink-0 px-6 sm:px-10"
           />
         </div>
       </div>
