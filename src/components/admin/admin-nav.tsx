@@ -12,6 +12,7 @@ import {
   Package,
   PackageCheck,
   PanelLeft,
+  Mail,
   Settings,
   Shapes,
   ShoppingBag,
@@ -45,6 +46,7 @@ const icons: Record<AdminNavIcon, LucideIcon> = {
   suppliers: Truck,
   reports: BarChart3,
   pages: FileText,
+  newsletter: Mail,
   settings: Settings,
 };
 

@@ -26,3 +26,5 @@ Read `specs/00-overview.md` before any work, then the milestone file being built
 - Data model source of truth: `supabase/migrations/`. Add new migrations; never edit applied ones.
 - Run `npm run check`, `npm run build`, and `npm run test:db` when SQL changes.
 - Commit messages, pull request titles and descriptions: short and plain. No trailers.
+- Push branches only. Don't open pull requests, issues or comments from tools; share the branch's
+  compare link and the owner opens the pull request.
