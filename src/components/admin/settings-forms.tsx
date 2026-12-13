@@ -129,10 +129,14 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettings }) {
             />
           </Field>
           {parts.length > 0 && (
-            <div className="bg-night rounded-[8px] px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.08em] text-white/90 uppercase dark:ring-1 dark:ring-white/15">
+            <div className="border-hairline rounded-lg border bg-[#f8fafc] px-4 py-2 text-center text-xs text-[#5b6779]">
               {parts.map((p, i) => (
                 <span key={i}>
-                  {i > 0 && <span className="mx-3 text-white/30">|</span>}
+                  {i > 0 && (
+                    <span className="mx-3 text-[#09090b]/20" aria-hidden>
+                      /
+                    </span>
+                  )}
                   {p}
                 </span>
               ))}

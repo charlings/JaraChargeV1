@@ -58,7 +58,7 @@ function ProductSkeleton() {
           <div className="bg-sunken h-10 w-3/4 animate-pulse rounded" />
           <div className="bg-sunken h-5 w-1/2 animate-pulse rounded" />
           <div className="bg-sunken h-9 w-40 animate-pulse rounded" />
-          <div className="bg-stage mt-8 h-12 w-full animate-pulse rounded-[8px]" />
+          <div className="bg-sunken mt-8 h-12 w-full animate-pulse rounded-lg" />
         </div>
       </div>
     </div>

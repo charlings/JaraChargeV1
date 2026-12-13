@@ -3,7 +3,7 @@ import { Logo } from "@/components/store/logo";
 
 export default function NotFound() {
   return (
-    <main className="bg-offwhite grid flex-1 place-items-center px-4 py-24 text-center">
+    <main className="grid flex-1 place-items-center px-4 py-24 text-center">
       <div>
         <Logo className="justify-center" />
         <h1 className="text-fg mt-8 text-3xl font-semibold">This page isn&apos;t here (yet)</h1>
