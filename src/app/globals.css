@@ -288,3 +288,12 @@ dialog::backdrop {
 .prose-store td {
   @apply border-line border-b py-2 pr-4;
 }
+
+@keyframes hero-progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}

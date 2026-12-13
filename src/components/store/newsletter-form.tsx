@@ -30,7 +30,7 @@ export function NewsletterForm({
         Company
         <input type="text" name="company" tabIndex={-1} autoComplete="off" />
       </label>
-      <div className="flex flex-col gap-2.5 sm:flex-row">
+      <div className="flex gap-2">
         <label className="min-w-0 flex-1">
           <span className="sr-only">Email address</span>
           <input
@@ -41,17 +41,17 @@ export function NewsletterForm({
             placeholder="Email address"
             aria-describedby={`${source}-newsletter-msg`}
             className={cn(
-              "focus:border-blue h-12 w-full rounded-full border px-5 text-sm focus:outline-none",
+              "focus:border-accent focus:ring-accent/15 h-10 w-full rounded-lg border px-3.5 text-sm transition-[border-color,box-shadow] focus:ring-[3px] focus:outline-none",
               tone === "dark"
                 ? "border-white/20 bg-white/5 text-white placeholder:text-white/50"
-                : "border-line text-ink placeholder:text-slate bg-white",
+                : "border-hairline text-fg placeholder:text-muted/80 bg-white",
             )}
           />
         </label>
         <button
           type="submit"
           disabled={pending}
-          className="bg-night hover:bg-blue h-12 shrink-0 rounded-full px-7 text-xs font-bold tracking-[0.08em] text-white uppercase transition-colors disabled:opacity-60"
+          className="bg-fg hover:bg-fg/85 h-10 shrink-0 rounded-lg px-4 text-sm font-medium text-white transition-colors disabled:opacity-60"
         >
           {pending ? "Signing up…" : "Sign up"}
         </button>

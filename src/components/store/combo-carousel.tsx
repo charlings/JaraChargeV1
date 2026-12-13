@@ -61,7 +61,7 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
     <section
       aria-roledescription="carousel"
       aria-label="Combo deals"
-      className="bg-night relative mt-14 text-white md:mt-20"
+      className="relative mt-20 bg-[#0b0c10] text-white md:mt-28"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -81,7 +81,7 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
           <button
             type="button"
             onClick={() => goTo(active - 1)}
-            className="hover:text-navy absolute top-1/2 left-3 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur transition hover:bg-white sm:grid md:left-8"
+            className="absolute top-1/2 left-3 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md transition-colors hover:bg-white/20 sm:grid md:left-8"
             aria-label="Previous combo"
           >
             <ChevronLeft className="size-5" aria-hidden />
@@ -89,7 +89,7 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
           <button
             type="button"
             onClick={() => goTo(active + 1)}
-            className="hover:text-navy absolute top-1/2 right-3 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur transition hover:bg-white sm:grid md:right-8"
+            className="absolute top-1/2 right-3 hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-white/10 backdrop-blur-md transition-colors hover:bg-white/20 sm:grid md:right-8"
             aria-label="Next combo"
           >
             <ChevronRight className="size-5" aria-hidden />
@@ -106,8 +106,8 @@ export function ComboCarousel({ combos }: { combos: BundleSummary[] }) {
               >
                 <span
                   className={cn(
-                    "block h-1.5 rounded-full transition-all duration-300",
-                    i === active ? "w-8 bg-white" : "w-3 bg-white/40 group-hover:bg-white/70",
+                    "block h-[3px] rounded-full transition-all duration-300",
+                    i === active ? "w-10 bg-white" : "w-5 bg-white/25 group-hover:bg-white/50",
                   )}
                 />
               </button>
@@ -155,7 +155,7 @@ function ComboSlide({
           )}
         />
       )}
-      <div className="bg-night/55 absolute inset-0 -z-10" />
+      <div className="absolute inset-0 -z-10 bg-[#0b0c10]/60" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(6_8_12/0.55)_0%,rgb(6_8_12/0.15)_60%,transparent_100%)]" />
 
       <div
@@ -165,10 +165,10 @@ function ComboSlide({
         )}
         inert={!active}
       >
-        <p className="text-sm font-bold tracking-[0.08em] uppercase sm:text-base">
+        <p className="text-[15px] text-white/75 sm:text-[17px]">
           {saving > 0 ? `Get the ${combo.name} combo and save` : `The ${combo.name} combo`}
         </p>
-        <p className="text-amber mt-1 text-[3.4rem] leading-none font-extrabold tracking-[-0.02em] sm:text-[5.5rem]">
+        <p className="num mt-2 text-[3.2rem] leading-none font-medium tracking-[-0.04em] sm:text-[5rem]">
           {saving > 0 ? formatNaira(saving) : formatNaira(combo.price)}
         </p>
 
@@ -176,7 +176,7 @@ function ComboSlide({
           {tiles.map((item) => (
             <li
               key={item.name}
-              className="text-navy flex w-[86px] flex-col items-center rounded-[10px] bg-white px-2 pt-2 pb-2.5 shadow-lg sm:w-[100px]"
+              className="flex w-[86px] flex-col items-center rounded-xl bg-white px-2 pt-2 pb-2.5 text-[#09090b] sm:w-[100px]"
             >
               <span className="relative block size-14 sm:size-16">
                 {item.imageUrl && (
@@ -190,7 +190,7 @@ function ComboSlide({
                   />
                 )}
               </span>
-              <span className="mt-1.5 line-clamp-2 text-[10px] leading-tight font-semibold sm:text-[11px]">
+              <span className="mt-1.5 line-clamp-2 text-[10px] leading-tight font-medium sm:text-[11px]">
                 {item.quantity > 1 ? `${item.quantity} × ` : ""}
                 {shortName(item.name)}
               </span>
@@ -198,19 +198,24 @@ function ComboSlide({
           ))}
         </ul>
 
-        <p className="mt-6 max-w-lg text-base leading-relaxed text-white/85 sm:text-lg">
+        <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-white/75 sm:text-[17px]">
           {combo.description}
         </p>
         <p className="mt-2 text-sm text-white/70">
-          <span className="font-bold text-white">{formatNaira(combo.price)}</span> for the set
-          {saving > 0 && <> instead of {formatNaira(combo.itemsTotal)}</>}
+          <span className="num text-white">{formatNaira(combo.price)}</span> for the set
+          {saving > 0 && (
+            <>
+              {" "}
+              instead of <span className="num">{formatNaira(combo.itemsTotal)}</span>
+            </>
+          )}
         </p>
 
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <AddToCartButton
             variant="full"
             label="Add combo to cart"
-            className="text-navy hover:bg-blue w-auto bg-white px-7 hover:text-white"
+            className="w-auto bg-white px-6 text-[#09090b] hover:bg-white/90"
             type="bundle"
             id={combo.id}
             slug={combo.slug}
@@ -220,7 +225,7 @@ function ComboSlide({
           />
           <Link
             href={`/bundles/${combo.slug}`}
-            className="rounded-control inline-flex h-12 items-center border border-white/40 px-7 text-[13px] font-bold tracking-[0.06em] uppercase transition-colors hover:border-white hover:bg-white/10"
+            className="inline-flex h-12 items-center rounded-lg border border-white/25 px-6 text-sm font-medium transition-colors hover:border-white/60 hover:bg-white/5"
           >
             View details
           </Link>

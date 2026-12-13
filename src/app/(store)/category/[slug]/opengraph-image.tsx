@@ -18,11 +18,11 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div
           style={{
             display: "flex",
-            fontFamily: "Manrope",
+            fontFamily: "Display",
+            letterSpacing: "-0.03em",
             fontSize: name.length > 18 ? 64 : 80,
             lineHeight: 1.02,
             color: "white",
-            textTransform: "uppercase",
           }}
         >
           {name}

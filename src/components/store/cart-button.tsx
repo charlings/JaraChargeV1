@@ -25,13 +25,13 @@ export function CartButton() {
     <button
       type="button"
       onClick={openDrawer}
-      className="text-ink hover:bg-stage relative grid size-10 place-items-center rounded-full"
+      className="text-fg hover:bg-sunken relative grid size-10 place-items-center rounded-full"
       aria-label={shown ? `Open cart, ${shown} item${shown === 1 ? "" : "s"}` : "Open cart, empty"}
       aria-haspopup="dialog"
     >
-      <ShoppingBag className="size-5" aria-hidden />
+      <ShoppingBag className="size-[18px]" aria-hidden />
       {shown > 0 && (
-        <span className="bg-blue absolute top-0.5 right-0.5 grid min-w-[18px] place-items-center rounded-full px-1 text-[10px] leading-[18px] font-bold text-white ring-2 ring-white">
+        <span className="bg-accent text-accent-fg num absolute top-0.5 right-0.5 grid min-w-[17px] place-items-center rounded-full px-1 text-[10px] leading-[17px] font-medium ring-2 ring-white">
           {shown > 99 ? "99+" : shown}
         </span>
       )}

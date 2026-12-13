@@ -49,7 +49,8 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div
             style={{
               display: "flex",
-              fontFamily: "Manrope",
+              fontFamily: "Display",
+              letterSpacing: "-0.03em",
               fontSize: nameSize,
               lineHeight: 1.08,
               color: ogColors.navy,

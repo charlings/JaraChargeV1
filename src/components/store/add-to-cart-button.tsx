@@ -55,7 +55,7 @@ export function AddToCartButton({
         onClick={onClick}
         disabled={disabled}
         className={cn(
-          "rounded-control bg-navy hover:bg-blue disabled:bg-line disabled:text-slate inline-flex h-12 w-full items-center justify-center gap-2 px-5 text-[13px] font-bold tracking-[0.06em] text-white uppercase transition-colors",
+          "bg-accent text-accent-fg hover:bg-accent-hover disabled:bg-sunken disabled:text-muted inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg px-5 text-[15px] font-medium transition-colors",
           className,
         )}
       >
@@ -71,7 +71,7 @@ export function AddToCartButton({
       disabled={disabled}
       aria-label={disabled ? `${item.name} is out of stock` : `Add ${item.name} to cart`}
       className={cn(
-        "bg-navy hover:bg-blue disabled:bg-line disabled:text-slate grid size-10 shrink-0 place-items-center rounded-full text-white transition-colors",
+        "hover:bg-accent disabled:bg-sunken disabled:text-muted grid size-10 shrink-0 place-items-center rounded-full bg-[#09090b] text-white transition-colors",
         className,
       )}
     >

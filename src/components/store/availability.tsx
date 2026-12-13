@@ -10,10 +10,10 @@ const levels: Record<Availability, { bars: number; tone: string; label: (lead: n
   limited_stock: { bars: 2, tone: "bg-warn", label: () => "Only a few left" },
   on_order: {
     bars: 0,
-    tone: "bg-blue",
+    tone: "bg-fg",
     label: (d) => (d ? `Ships in ${d} day${d === 1 ? "" : "s"}` : "Available on order"),
   },
-  out_of_stock: { bars: 0, tone: "bg-slate", label: () => "Out of stock" },
+  out_of_stock: { bars: 0, tone: "bg-muted", label: () => "Out of stock" },
 };
 
 export function AvailabilityMeter({
@@ -27,14 +27,14 @@ export function AvailabilityMeter({
 }) {
   const level = levels[availability];
   return (
-    <span className={cn("text-slate inline-flex items-center gap-2 text-xs font-medium", className)}>
+    <span className={cn("text-muted inline-flex items-center gap-2 text-xs", className)}>
       <span className="flex h-2.5 items-end gap-[2px]" aria-hidden>
         {[0, 1, 2, 3].map((i) => (
           <span
             key={i}
             className={cn(
               "w-[3px] rounded-[1px]",
-              i < level.bars ? level.tone : "bg-line",
+              i < level.bars ? level.tone : "bg-hairline-strong",
               ["h-1", "h-1.5", "h-2", "h-2.5"][i],
             )}
           />
