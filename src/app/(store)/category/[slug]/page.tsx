@@ -41,8 +41,8 @@ async function Category({ params, searchParams }: PageProps<"/category/[slug]">)
 
   return (
     <>
-      <div className="bg-stage relative overflow-hidden rounded-[18px] px-6 py-7 sm:px-10 sm:py-9">
-        <div className="max-w-xl sm:pr-40">
+      <div className="border-hairline flex items-end justify-between gap-8 border-b pb-8 md:pb-10">
+        <div className="max-w-2xl min-w-0">
           <PageIntro
             crumbs={[
               { href: "/", label: "Home" },
@@ -54,17 +54,22 @@ async function Category({ params, searchParams }: PageProps<"/category/[slug]">)
             {category.description || category.blurb}
           </PageIntro>
         </div>
-        <div className="absolute top-1/2 right-8 hidden size-36 -translate-y-1/2 sm:block" aria-hidden>
+        <div
+          className="bg-subtle relative hidden size-36 shrink-0 overflow-hidden rounded-3xl sm:block lg:size-44"
+          aria-hidden
+        >
           {category.imageUrl ? (
             <Image
               src={category.imageUrl}
               alt=""
               fill
-              sizes="144px"
-              className="object-contain mix-blend-multiply drop-shadow-[0_14px_18px_rgb(15_27_43/0.2)]"
+              sizes="176px"
+              className="object-contain p-5 mix-blend-multiply"
             />
           ) : (
-            <CategoryIcon slug={category.slug} className="text-navy/15 size-full" strokeWidth={1.2} />
+            <span className="text-fg/30 absolute inset-0 grid place-items-center">
+              <CategoryIcon slug={category.slug} className="size-1/2" strokeWidth={1.2} />
+            </span>
           )}
         </div>
       </div>

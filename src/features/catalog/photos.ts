@@ -1,10 +1,11 @@
 /**
- * Placeholder imagery until real supplier photos are uploaded through the admin.
+ * Placeholder imagery until real supplier photos are uploaded through the admin. The home page
+ * banners are separate: art-directed images in /public/banners.
  *
  *  - `cutouts`: product photos from Unsplash (free licence) with the background removed, stored in
  *    /public/sample. Used for sample products, category tiles and the hero. They show the kind of
  *    product, not the exact item sold.
- *  - `photos`: lifestyle shots loaded from Unsplash's CDN for banners.
+ *  - `photos`: lifestyle shots loaded from Unsplash's CDN, used only for the sample combos.
  *    Find any of them at https://unsplash.com/photos/<id-after-"photo-">.
  */
 const u = (id: string) => `https://images.unsplash.com/${id}`;

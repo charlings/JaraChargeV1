@@ -15,7 +15,7 @@ import type { AdminListRow, StoreSettings } from "@/features/admin/settings";
 import { SOCIALS } from "@/features/admin/settings-schema";
 import { formatPhoneLocal } from "@/lib/phone";
 import { ConfirmButton } from "./confirm-button";
-import { Badge, Button, Card, Field, Input, Select, Textarea } from "./ui";
+import { Badge, Button, buttonClass, Card, Field, Input, Select, Textarea } from "./ui";
 
 /* ─── Store details ────────────────────────────────────────────────────────── */
 
@@ -108,7 +108,7 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettings }) {
           </Field>
         </div>
         {!(v.bank_name && v.account_name && v.account_number) && (
-          <p className="mt-5 rounded-[8px] bg-amber-50 px-4 py-3 text-sm text-amber-800">
+          <p className="mt-5 rounded-[8px] bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">
             Fill in all three bank details to send payment instructions from an order.
           </p>
         )}
@@ -129,10 +129,14 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettings }) {
             />
           </Field>
           {parts.length > 0 && (
-            <div className="bg-night rounded-[8px] px-4 py-2.5 text-center text-[11px] font-semibold tracking-[0.08em] text-white/90 uppercase">
+            <div className="border-hairline rounded-lg border bg-[#f8fafc] px-4 py-2 text-center text-xs text-[#5b6779]">
               {parts.map((p, i) => (
                 <span key={i}>
-                  {i > 0 && <span className="mx-3 text-white/30">|</span>}
+                  {i > 0 && (
+                    <span className="mx-3 text-[#09090b]/20" aria-hidden>
+                      /
+                    </span>
+                  )}
                   {p}
                 </span>
               ))}
@@ -179,7 +183,7 @@ export function StoreSettingsForm({ settings }: { settings: StoreSettings }) {
         <Button type="submit" pending={pending}>
           Save settings
         </Button>
-        {dirty && <span className="text-slate text-sm">Unsaved changes</span>}
+        {dirty && <span className="text-muted text-sm">Unsaved changes</span>}
       </div>
     </form>
   );
@@ -236,14 +240,14 @@ export function AdminUsers({ admins, me }: { admins: AdminListRow[]; me: string 
       title="Admin users"
       description="Staff can manage orders and stock. Owners also see costs, reports and settings."
     >
-      <ul className="divide-line -mt-2 divide-y">
+      <ul className="divide-hairline -mt-2 divide-y">
         {admins.map((a) => (
           <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
             <div className="min-w-0 flex-1">
-              <p className="text-ink text-sm font-semibold">
-                {a.name} {a.id === me && <span className="text-slate font-normal">(you)</span>}
+              <p className="text-fg text-sm font-semibold">
+                {a.name} {a.id === me && <span className="text-muted font-normal">(you)</span>}
               </p>
-              <p className="text-slate text-sm">
+              <p className="text-muted text-sm">
                 {a.email}
                 {" · "}
                 {a.lastSignIn
@@ -300,8 +304,8 @@ export function AdminUsers({ admins, me }: { admins: AdminListRow[]; me: string 
 
       {link && <InviteLink name={link.name} url={link.url} onDone={() => setLink(null)} />}
 
-      <form onSubmit={invite} className="border-line mt-4 border-t pt-5">
-        <h3 className="text-ink text-sm font-bold">Add someone</h3>
+      <form onSubmit={invite} className="border-hairline mt-4 border-t pt-5">
+        <h3 className="text-fg text-sm font-semibold">Add someone</h3>
         <div className="mt-3 grid gap-4 sm:grid-cols-[1fr_1fr_130px_auto] sm:items-end">
           <Field id="invite-name" label="Name" error={errors.full_name}>
             <Input
@@ -347,9 +351,9 @@ function InviteLink({ name, url, onDone }: { name: string; url: string; onDone: 
   const [copied, setCopied] = useState(false);
   const message = `Hi ${name.split(" ")[0]}, here's your link to the JaraCharge admin. Open it, then set your password: ${url}`;
   return (
-    <div className="mt-4 rounded-[10px] bg-blue-50 p-4" role="status">
-      <p className="text-ink text-sm font-semibold">Send {name} this sign-in link</p>
-      <p className="text-slate mt-0.5 text-sm">
+    <div className="bg-accent-soft mt-4 rounded-[10px] p-4" role="status">
+      <p className="text-fg text-sm font-semibold">Send {name} this sign-in link</p>
+      <p className="text-muted mt-0.5 text-sm">
         It works once and expires after about an hour. If it expires, use “Sign-in link” to make a new one.
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -375,7 +379,7 @@ function InviteLink({ name, url, onDone }: { name: string; url: string; onDone: 
           href={`https://wa.me/?text=${encodeURIComponent(message)}`}
           target="_blank"
           rel="noreferrer"
-          className="rounded-control inline-flex h-11 items-center gap-2 bg-[#25D366] px-4 text-sm font-semibold text-[#06280f]"
+          className={buttonClass("primary", "md")}
         >
           <MessageCircle className="size-4" aria-hidden /> Send on WhatsApp
         </a>

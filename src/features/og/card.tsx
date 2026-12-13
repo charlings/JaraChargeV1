@@ -8,27 +8,27 @@ import type { ReactNode } from "react";
 
 export const ogSize = { width: 1200, height: 630 };
 export const ogColors = {
-  night: "#06080c",
-  navy: "#14243a",
-  blue: "#3978f6",
-  stage: "#f1f3f6",
-  slate: "#5f6e80",
+  night: "#0b0c10",
+  navy: "#09090b",
+  blue: "#047857",
+  stage: "#f1f5f9",
+  slate: "#5b6779",
 };
 
 const fontFile = (name: string) => readFile(join(process.cwd(), "assets/fonts", name));
 
 /**
- * Manrope for headings, Inter for small text. Manrope has no ₦ sign, so prices set the sign in
- * "Naira" (Inter's latin-ext file, which has it). See OgPrice.
+ * Inter semibold ("Display") for headings, Inter medium for small text. The latin files have no ₦
+ * sign, so prices set the sign in "Naira" (Inter's latin-ext file, which has it). See OgPrice.
  */
 export async function ogFonts() {
-  const [manrope, inter, interExt] = await Promise.all([
-    fontFile("manrope-latin-800-normal.woff"),
+  const [display, inter, interExt] = await Promise.all([
+    fontFile("inter-latin-600-normal.woff"),
     fontFile("inter-latin-500-normal.woff"),
     fontFile("inter-latin-ext-500-normal.woff"),
   ]);
   return [
-    { name: "Manrope", data: manrope, weight: 800 as const, style: "normal" as const },
+    { name: "Display", data: display, weight: 600 as const, style: "normal" as const },
     { name: "Inter", data: inter, weight: 500 as const, style: "normal" as const },
     { name: "Naira", data: interExt, weight: 500 as const, style: "normal" as const },
   ];
@@ -51,7 +51,7 @@ export function OgPrice({
       style={{
         display: "flex",
         alignItems: "baseline",
-        fontFamily: strike ? "Inter" : "Manrope",
+        fontFamily: strike ? "Inter" : "Display",
         fontSize: size,
         color,
         textDecoration: strike ? "line-through" : "none",
@@ -116,8 +116,10 @@ export function Wordmark({ color, size = 30 }: { color: string; size?: number })
           <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
         </svg>
       </div>
-      <div style={{ display: "flex", fontFamily: "Manrope", fontSize: size, color }}>
-        Jara<span style={{ color: ogColors.blue }}>Charge</span>
+      <div
+        style={{ display: "flex", fontFamily: "Display", fontSize: size, color, letterSpacing: "-0.03em" }}
+      >
+        JaraCharge
       </div>
     </div>
   );

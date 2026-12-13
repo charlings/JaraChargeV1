@@ -17,7 +17,7 @@ export default function PagesPage() {
         title="Pages"
         description="Policies and other pages on the store, written in Markdown. Owner only."
       />
-      <Suspense fallback={<div className="rounded-card bg-offwhite mt-8 h-64 animate-pulse" aria-hidden />}>
+      <Suspense fallback={<div className="rounded-card bg-subtle mt-8 h-64 animate-pulse" aria-hidden />}>
         <Body />
       </Suspense>
     </>
@@ -41,12 +41,12 @@ async function Body() {
         {pages.map((p) => (
           <tr key={p.slug}>
             <td>
-              <Link href={`/admin/pages/${p.slug}`} className="hover:text-blue font-semibold">
+              <Link href={`/admin/pages/${p.slug}`} className="font-medium hover:underline">
                 {p.title}
               </Link>
             </td>
-            <td className="text-slate">{pageAddress(p.slug)}</td>
-            <td className="text-slate">{formatWhen(p.updated_at)}</td>
+            <td className="text-muted">{pageAddress(p.slug)}</td>
+            <td className="text-muted">{formatWhen(p.updated_at)}</td>
             <td className="text-right">
               {/^draft\b/i.test(p.body.trim()) && <Badge tone="amber">Still a draft</Badge>}
             </td>

@@ -48,16 +48,16 @@ export function ConfirmButton({
       <dialog
         ref={ref}
         aria-labelledby={titleId}
-        className="rounded-card m-auto w-[min(92vw,420px)] bg-white p-0 shadow-2xl"
+        className="rounded-card bg-surface m-auto w-[min(92vw,420px)] p-0 shadow-2xl"
         onClick={(e) => {
           if (e.target === e.currentTarget) ref.current?.close();
         }}
       >
         <div className="p-6">
-          <h2 id={titleId} className="text-ink text-lg font-bold">
+          <h2 id={titleId} className="text-fg text-lg font-semibold">
             {title}
           </h2>
-          <div className="text-slate mt-2 text-sm leading-relaxed">{body}</div>
+          <div className="text-muted mt-2 text-sm leading-relaxed">{body}</div>
           <div className="mt-6 flex justify-end gap-2">
             <Button variant="secondary" onClick={() => ref.current?.close()}>
               Cancel

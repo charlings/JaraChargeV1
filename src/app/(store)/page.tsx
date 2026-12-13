@@ -1,13 +1,49 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, ChevronRight, Landmark, MessageCircle, Truck } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
+import { ArrowRight, BadgeCheck, Landmark, MessageCircle, Truck } from "lucide-react";
+import { buttonClass } from "@/components/ui/button";
 import { CategoryIcon } from "@/components/store/category-icon";
 import { ComboCarousel } from "@/components/store/combo-carousel";
+import { Hero, type HeroSlide } from "@/components/store/hero";
 import { ProductCard } from "@/components/store/product-card";
-import { cutouts, photos } from "@/features/catalog/photos";
 import { getBundles, getCategories, getFeaturedProducts } from "@/features/catalog/queries";
 import type { CategorySummary } from "@/features/catalog/types";
+import { cn } from "@/lib/utils";
+
+const slides: HeroSlide[] = [
+  {
+    id: "desk",
+    title: "Two screens. One clear desk.",
+    text: "Gas-spring arms hold both monitors off the desk, at eye level, and move with one hand.",
+    cta: { label: "Shop workspace", href: "/category/workspace-essentials" },
+    tone: "light",
+    alt: "A dual monitor arm holding two screens, clamped to a desk",
+  },
+  {
+    id: "calls",
+    title: "Sound clear on every call.",
+    text: "USB headsets with proper microphones, for support shifts, interviews and long meetings.",
+    cta: { label: "Shop headsets", href: "/category/audio-video" },
+    tone: "dark",
+    alt: "A black USB headset with a boom microphone",
+  },
+  {
+    id: "stands",
+    title: "Raise your screen, not your shoulders.",
+    text: "Aluminium laptop and phone stands that fold flat and go wherever you work.",
+    cta: { label: "Shop stands", href: "/category/workspace-essentials" },
+    tone: "dark",
+    alt: "A silver laptop stand and a folding phone stand on a table",
+  },
+  {
+    id: "screens",
+    title: "More screen for the work.",
+    text: "Monitors for spreadsheets, code and everything in between, checked before they ship.",
+    cta: { label: "Shop monitors", href: "/shop?q=monitor" },
+    tone: "light",
+    alt: "A monitor with a colourful wallpaper beside another seen from the back",
+  },
+];
 
 export default async function HomePage() {
   const [categories, featured, bundles] = await Promise.all([
@@ -18,105 +54,41 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero />
-      <FeatureBar />
+      <Hero slides={slides} />
+      <Promises />
       <Categories categories={categories} />
 
-      <section
-        aria-labelledby="featured-heading"
-        className="reveal mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20"
-      >
-        <SectionHeading
-          id="featured-heading"
-          title="Picked for remote work"
-          href="/shop"
-          linkLabel="View all products"
-        />
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {featured.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
+      {featured.length > 0 && (
+        <section
+          aria-labelledby="featured-heading"
+          className="reveal mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-28"
+        >
+          <SectionHeading
+            id="featured-heading"
+            title="Picked for remote work"
+            text="The things people ask us for most."
+            href="/shop"
+            linkLabel="View all products"
+          />
+          <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+            {featured.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <ComboCarousel combos={bundles} />
       <PromoPair />
-      <HelpBand />
+      <ComboCarousel combos={bundles} />
       <HowOrderingWorks />
+      <HelpBand />
     </>
   );
 }
 
-/* ─── Hero ─────────────────────────────────────────────────────────────────── */
+/* ─── Promises ─────────────────────────────────────────────────────────────── */
 
-function Hero() {
-  return (
-    <section className="bg-night relative isolate overflow-hidden text-white">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="bg-blue/20 absolute top-1/2 right-[8%] size-[560px] -translate-y-1/2 rounded-full blur-[120px]" />
-        <div className="via-blue absolute right-[-12%] bottom-[26%] h-[2px] w-[72%] rotate-[-22deg] bg-gradient-to-l from-white to-transparent shadow-[0_0_26px_5px_rgb(57_120_246/0.55)]" />
-        <div className="from-blue absolute right-[-8%] bottom-[14%] h-px w-[58%] rotate-[-12deg] bg-gradient-to-l to-transparent shadow-[0_0_18px_3px_rgb(57_120_246/0.35)]" />
-      </div>
-
-      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-6 px-4 pt-12 sm:px-6 lg:min-h-[560px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-0">
-        <div className="max-w-xl">
-          <p className="text-blue text-[11px] font-bold tracking-[0.16em] uppercase sm:text-xs">
-            Remote work gear, checked before it ships
-          </p>
-          <h1 className="mt-5 text-[1.9rem] leading-[1.04] font-extrabold tracking-[-0.01em] uppercase min-[400px]:text-[2.1rem] sm:text-5xl lg:text-[3.5rem]">
-            <span className="block">Everything your</span>
-            <span className="block">workspace needs.</span>
-            <span className="text-blue block">Fully charged.</span>
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/70">
-            Stands, headsets, hubs and backup power for people who work from home, a hub or anywhere with
-            Wi‑Fi.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/shop"
-              className="rounded-control bg-blue inline-flex h-12 items-center gap-2 px-6 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors hover:bg-blue-600"
-            >
-              Shop now <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link
-              href="/bundles"
-              className="rounded-control inline-flex h-12 items-center border border-white/25 px-6 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors hover:border-white/60 hover:bg-white/5"
-            >
-              Explore setups
-            </Link>
-          </div>
-        </div>
-
-        <div className="relative mx-auto h-[300px] w-full max-w-[560px] sm:h-[400px] lg:h-[540px]">
-          {/* Pedestal */}
-          <div className="absolute bottom-[7%] left-1/2 h-[15%] w-[62%] -translate-x-1/2">
-            <div className="h-[20%] rounded-t-[3px] border-t border-white/15 bg-gradient-to-b from-[#2e3746] to-[#1a202b]" />
-            <div className="h-[78%] bg-gradient-to-b from-[#141922] to-[#07090d] shadow-[0_30px_60px_-10px_rgb(0_0_0/0.9)]" />
-          </div>
-          <Link
-            href="/category/audio-video"
-            aria-label="Shop audio and video"
-            className="absolute inset-x-[10%] top-[7%] bottom-[19%]"
-          >
-            <Image
-              src={cutouts.heroHeadphones}
-              alt="Black over-ear headphones"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 480px, 80vw"
-              quality={92}
-              className="object-contain drop-shadow-[0_34px_38px_rgb(0_0_0/0.75)]"
-            />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const features = [
+const promises = [
   {
     icon: Truck,
     title: "Delivery across Nigeria",
@@ -133,22 +105,31 @@ const features = [
   { icon: MessageCircle, title: "Help on WhatsApp", body: "Real people, real answers", href: "/contact" },
 ];
 
-function FeatureBar() {
+function Promises() {
   return (
-    <section
-      aria-label="Why shop with JaraCharge"
-      className="bg-night-800 border-t border-white/5 text-white"
-    >
-      <ul className="mx-auto max-w-7xl divide-y divide-white/10 px-4 sm:px-6 md:grid md:grid-cols-4 md:divide-y-0">
-        {features.map((f) => (
-          <li key={f.title}>
-            <Link href={f.href} className="flex items-center gap-3.5 py-4 md:py-6">
-              <f.icon className="size-6 shrink-0 text-white/85" strokeWidth={1.6} aria-hidden />
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-bold tracking-[0.06em] uppercase">{f.title}</span>
-                <span className="mt-0.5 block text-xs text-white/60">{f.body}</span>
+    <section aria-label="Why shop with JaraCharge" className="border-hairline border-b">
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
+        {promises.map((p, i) => (
+          <li
+            key={p.title}
+            className={cn(
+              "border-hairline",
+              i % 2 === 1 && "border-l",
+              i >= 2 && "border-t lg:border-t-0",
+              i === 2 && "lg:border-l",
+            )}
+          >
+            <Link
+              href={p.href}
+              className="group flex h-full flex-col gap-2.5 px-3 py-5 sm:flex-row sm:items-center sm:gap-3.5 sm:px-6 sm:py-6"
+            >
+              <p.icon className="text-fg/70 size-5 shrink-0" strokeWidth={1.5} aria-hidden />
+              <span className="min-w-0">
+                <span className="text-fg block text-[13px] font-medium group-hover:underline group-hover:underline-offset-4">
+                  {p.title}
+                </span>
+                <span className="text-muted mt-0.5 block text-xs">{p.body}</span>
               </span>
-              <ChevronRight className="size-4 text-white/40 md:hidden" aria-hidden />
             </Link>
           </li>
         ))}
@@ -160,46 +141,26 @@ function FeatureBar() {
 /* ─── Categories ───────────────────────────────────────────────────────────── */
 
 function Categories({ categories }: { categories: CategorySummary[] }) {
+  if (categories.length === 0) return null;
   return (
     <section
       aria-labelledby="categories-heading"
-      className="reveal mx-auto max-w-7xl px-4 pt-12 sm:px-6 md:pt-16"
+      className="reveal mx-auto max-w-7xl px-4 pt-16 sm:px-6 md:pt-24"
     >
       <SectionHeading id="categories-heading" title="Shop by category" href="/shop" linkLabel="View all" />
-
-      {/* Phones: round chips that scroll sideways */}
-      <ul className="-mx-4 mt-5 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:hidden">
+      <ul className="-mx-4 mt-8 flex snap-x scroll-px-4 [scrollbar-width:none] gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {categories.map((c) => (
-          <li key={c.slug} className="snap-start">
-            <Link
-              href={`/category/${c.slug}`}
-              className="flex w-[72px] flex-col items-center gap-2 text-center"
-            >
-              <span className="bg-stage relative grid size-[68px] place-items-center rounded-full">
-                <CategoryImage category={c} sizes="68px" className="object-contain p-3 mix-blend-multiply" />
-              </span>
-              <span className="text-ink text-[11px] leading-tight font-semibold">{c.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-
-      {/* Larger screens: tiles */}
-      <ul className="mt-6 hidden grid-cols-3 gap-4 md:grid lg:grid-cols-6">
-        {categories.map((c) => (
-          <li key={c.slug}>
-            <Link
-              href={`/category/${c.slug}`}
-              className="group bg-stage flex h-full flex-col items-center rounded-[16px] px-4 pt-5 pb-4 text-center transition-shadow hover:shadow-[0_16px_40px_-20px_rgb(15_27_43/0.35)]"
-            >
-              <span className="relative block aspect-[4/3] w-full">
+          <li key={c.slug} className="w-[38%] shrink-0 snap-start sm:w-auto">
+            <Link href={`/category/${c.slug}`} className="group block">
+              <span className="bg-subtle relative block aspect-square overflow-hidden rounded-2xl">
                 <CategoryImage
                   category={c}
-                  sizes="180px"
-                  className="object-contain mix-blend-multiply drop-shadow-[0_10px_14px_rgb(15_27_43/0.18)] transition-transform duration-500 group-hover:scale-[1.05]"
+                  sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 38vw"
+                  className="object-contain p-4 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.04] sm:p-5"
                 />
               </span>
-              <span className="text-ink mt-3 text-sm font-semibold">{c.name}</span>
+              <span className="text-fg mt-3 block text-sm font-medium">{c.name}</span>
+              <span className="text-muted line-clamp-1 block text-xs">{c.blurb}</span>
             </Link>
           </li>
         ))}
@@ -222,8 +183,8 @@ function CategoryImage({
     return <Image src={category.imageUrl} alt="" fill sizes={sizes} className={className} />;
   }
   return (
-    <span className="text-navy/70 absolute inset-0 grid place-items-center">
-      <CategoryIcon slug={category.slug} className="size-[42%]" strokeWidth={1.4} />
+    <span className="text-fg/50 absolute inset-0 grid place-items-center">
+      <CategoryIcon slug={category.slug} className="size-[36%]" strokeWidth={1.2} />
     </span>
   );
 }
@@ -231,22 +192,27 @@ function CategoryImage({
 function SectionHeading({
   id,
   title,
+  text,
   href,
   linkLabel,
 }: {
   id: string;
   title: string;
+  text?: string;
   href: string;
   linkLabel: string;
 }) {
   return (
     <div className="flex items-end justify-between gap-6">
-      <h2 id={id} className="text-navy text-lg font-extrabold tracking-[0.02em] uppercase sm:text-xl">
-        {title}
-      </h2>
+      <div>
+        <h2 id={id} className="text-fg text-2xl font-semibold tracking-[-0.03em] sm:text-[2rem]">
+          {title}
+        </h2>
+        {text && <p className="text-muted mt-1.5 text-[15px]">{text}</p>}
+      </div>
       <Link
         href={href}
-        className="text-ink/80 hover:text-blue inline-flex shrink-0 items-center gap-1.5 text-xs font-bold tracking-[0.06em] uppercase"
+        className="text-fg hidden shrink-0 items-center gap-1.5 text-sm underline-offset-4 hover:underline sm:inline-flex"
       >
         {linkLabel} <ArrowRight className="size-3.5" aria-hidden />
       </Link>
@@ -254,61 +220,82 @@ function SectionHeading({
   );
 }
 
-/* ─── Promos, bundles, help ────────────────────────────────────────────────── */
+/* ─── Promos ───────────────────────────────────────────────────────────────── */
 
 function PromoPair() {
   return (
-    <section className="reveal mx-auto grid max-w-7xl gap-4 px-4 pt-14 sm:px-6 md:grid-cols-2 md:pt-20">
-      <Link
+    <section className="reveal mx-auto grid max-w-7xl gap-4 px-4 pt-20 sm:px-6 md:grid-cols-2 md:pt-28">
+      <PromoTile
         href="/category/power-charging"
-        className="group bg-night relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px] p-7 text-white sm:p-9"
-      >
-        <Image
-          src={photos.ups}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          quality={85}
-          className="-z-20 object-cover object-top opacity-90 transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <span className="from-night via-night/60 absolute inset-0 -z-10 bg-gradient-to-t from-20% via-55% to-transparent" />
-        <h2 className="max-w-sm text-2xl font-extrabold uppercase sm:text-[1.7rem]">
-          Keep working when the light goes.
-        </h2>
-        <p className="mt-2 max-w-sm text-sm text-white/75">
-          Router UPS, laptop power banks and surge protection.
-        </p>
-        <span className="rounded-control text-navy group-hover:bg-blue mt-6 inline-flex w-fit items-center gap-2 bg-white px-5 py-3 text-xs font-bold tracking-[0.06em] uppercase transition-colors group-hover:text-white">
-          Shop power <ArrowRight className="size-3.5" aria-hidden />
-        </span>
-      </Link>
-
-      <Link
+        image="/banners/promo-power.webp"
+        title="Keep working when the light goes."
+        text="Router UPS, laptop power banks and surge protection."
+        cta="Shop power"
+        dark
+      />
+      <PromoTile
         href="/category/audio-video"
-        className="group relative isolate flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[18px] bg-blue-50 p-7 sm:p-9"
-      >
-        <Image
-          src={photos.workerVideoCall}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          quality={85}
-          className="-z-20 object-cover object-[60%_30%] transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <span className="absolute inset-0 -z-10 bg-gradient-to-t from-white from-25% via-white/70 via-55% to-transparent" />
-        <h2 className="text-navy max-w-sm text-2xl font-extrabold uppercase sm:text-[1.7rem]">
-          Sound clear on every call.
-        </h2>
-        <p className="text-ink/75 mt-2 max-w-sm text-sm">
-          Headsets with proper mics, and webcams for interviews.
-        </p>
-        <span className="rounded-control bg-navy group-hover:bg-blue mt-6 inline-flex w-fit items-center gap-2 px-5 py-3 text-xs font-bold tracking-[0.06em] text-white uppercase transition-colors">
-          Shop audio &amp; video <ArrowRight className="size-3.5" aria-hidden />
-        </span>
-      </Link>
+        image="/banners/promo-focus.webp"
+        title="Shut out the noise."
+        text="Over-ear headphones for deep work and music between meetings."
+        cta="Shop audio"
+      />
     </section>
   );
 }
+
+function PromoTile({
+  href,
+  image,
+  title,
+  text,
+  cta,
+  dark = false,
+}: {
+  href: string;
+  image: string;
+  title: string;
+  text: string;
+  cta: string;
+  dark?: boolean;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group relative isolate flex aspect-[4/5] flex-col overflow-hidden rounded-3xl p-7 sm:aspect-[7/6] sm:p-10",
+        dark ? "bg-[#0b0c10] text-white" : "bg-[#eef1f5] text-[#09090b]",
+      )}
+    >
+      <Image
+        src={image}
+        alt=""
+        fill
+        sizes="(min-width: 768px) 50vw, 100vw"
+        quality={85}
+        className="-z-10 object-cover object-bottom transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+      />
+      <h2 className="max-w-[15ch] text-[1.75rem] leading-[1.08] font-semibold tracking-[-0.03em] sm:text-[2.1rem]">
+        {title}
+      </h2>
+      <p
+        className={cn("mt-3 max-w-xs text-[15px] leading-relaxed", dark ? "text-white/65" : "text-[#3f4654]")}
+      >
+        {text}
+      </p>
+      <span
+        className={cn(
+          "mt-5 inline-flex w-fit items-center gap-1.5 text-[15px] font-medium underline-offset-4 group-hover:underline",
+          dark ? "text-white" : "text-[#09090b]",
+        )}
+      >
+        {cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+      </span>
+    </Link>
+  );
+}
+
+/* ─── How ordering works, help ─────────────────────────────────────────────── */
 
 const steps = [
   { title: "Add to cart", body: "Each item shows whether it's in stock or ships on order." },
@@ -319,60 +306,55 @@ const steps = [
 
 function HowOrderingWorks() {
   return (
-    <section aria-labelledby="how-heading" className="bg-stage mt-14 md:mt-20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
-        <h2
-          id="how-heading"
-          className="text-navy text-lg font-extrabold tracking-[0.02em] uppercase sm:text-xl"
-        >
-          How ordering works
-        </h2>
-        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {steps.map((s, i) => (
-            <li key={s.title} className="lg:pr-6">
-              <div className="flex items-center gap-3">
-                <span className="bg-navy grid size-9 place-items-center rounded-full text-sm font-bold text-white">
-                  {i + 1}
-                </span>
-                {i < steps.length - 1 && <span className="bg-line hidden h-px flex-1 lg:block" aria-hidden />}
-              </div>
-              <h3 className="text-navy mt-4 text-base font-bold">{s.title}</h3>
-              <p className="text-slate mt-1 text-sm leading-relaxed">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section aria-labelledby="how-heading" className="reveal mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-28">
+      <h2 id="how-heading" className="text-fg text-2xl font-semibold tracking-[-0.03em] sm:text-[2rem]">
+        How ordering works
+      </h2>
+      <ol className="border-hairline mt-8 grid border-t sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s, i) => (
+          <li
+            key={s.title}
+            className={cn(
+              "border-hairline border-b py-6 sm:pr-8 lg:border-b-0 lg:py-8",
+              i > 0 && "lg:border-l lg:pl-8",
+              i % 2 === 1 && "sm:border-l sm:pl-8",
+            )}
+          >
+            <span className="num text-muted text-xs">0{i + 1}</span>
+            <h3 className="text-fg mt-3 text-base font-medium">{s.title}</h3>
+            <p className="text-muted mt-1 text-sm leading-relaxed">{s.body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
 function HelpBand() {
   return (
-    <section className="reveal mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
-      <div className="bg-night grid overflow-hidden rounded-[18px] text-white md:grid-cols-2">
-        <div className="relative min-h-[240px]">
+    <section className="reveal mx-auto w-full max-w-7xl px-4 pt-20 sm:px-6 md:pt-28">
+      <div className="grid overflow-hidden rounded-3xl bg-[#eef1f5] md:grid-cols-2">
+        <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+          <h2 className="text-[1.75rem] leading-[1.1] font-semibold tracking-[-0.03em] text-[#09090b] sm:text-[2.25rem]">
+            Not sure what you need?
+          </h2>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#3f4654] sm:text-base">
+            Starting a support job, fighting neck pain, or losing Wi‑Fi every time the light goes? Tell us how
+            you work and your budget. We&apos;ll suggest a setup.
+          </p>
+          <Link href="/contact" className={buttonClass("primary", "lg", "mt-8 w-fit px-6")}>
+            <MessageCircle aria-hidden /> Ask us on WhatsApp
+          </Link>
+        </div>
+        <div className="relative min-h-[300px] md:min-h-[440px]">
           <Image
-            src={photos.workerHeadphones}
-            alt="A man with headphones working on his laptop by a window"
+            src="/banners/help.webp"
+            alt="A USB headset and a folding phone stand"
             fill
             sizes="(min-width: 768px) 50vw, 100vw"
             quality={85}
             className="object-cover"
           />
-        </div>
-        <div className="flex flex-col justify-center p-8 sm:p-12">
-          <h2 className="text-2xl font-extrabold uppercase sm:text-3xl">Not sure what you need?</h2>
-          <p className="mt-4 max-w-md text-white/70">
-            Starting a support job, fighting neck pain, or losing Wi‑Fi every time the light goes? Tell us how
-            you work and your budget. We&apos;ll suggest a setup.
-          </p>
-          <ButtonLink
-            href="/contact"
-            size="lg"
-            className="mt-8 w-fit text-[13px] tracking-[0.06em] uppercase"
-          >
-            <MessageCircle aria-hidden /> Ask us on WhatsApp
-          </ButtonLink>
         </div>
       </div>
     </section>

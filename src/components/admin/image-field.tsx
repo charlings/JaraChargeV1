@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { toWebp, uploadImage } from "@/features/admin/images";
 import { resolveImageUrl } from "@/features/catalog/types";
 import { cn } from "@/lib/utils";
+import { buttonClass } from "./ui";
 
 /**
  * One photo stored as a path (category tile, combo background). Uploads straight away and
@@ -48,7 +49,7 @@ export function ImageField({
     <div>
       <div
         className={cn(
-          "border-line bg-stage rounded-card relative overflow-hidden border",
+          "border-hairline bg-sunken rounded-card relative overflow-hidden border",
           wide ? "aspect-[16/7]" : "aspect-square max-w-56",
         )}
       >
@@ -62,19 +63,16 @@ export function ImageField({
             className="object-cover"
           />
         ) : (
-          <div className="text-slate absolute inset-0 grid place-items-center text-sm">No photo yet</div>
+          <div className="text-muted absolute inset-0 grid place-items-center text-sm">No photo yet</div>
         )}
         {busy && (
-          <div className="absolute inset-0 grid place-items-center bg-white/70">
-            <LoaderCircle className="text-navy size-6 animate-spin" aria-label="Uploading" />
+          <div className="bg-surface/70 absolute inset-0 grid place-items-center">
+            <LoaderCircle className="text-fg size-6 animate-spin" aria-label="Uploading" />
           </div>
         )}
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        <label
-          htmlFor={inputId}
-          className="border-line rounded-control hover:bg-offwhite inline-flex h-9 cursor-pointer items-center gap-2 border bg-white px-3 text-sm font-semibold"
-        >
+        <label htmlFor={inputId} className={buttonClass("secondary", "sm", "cursor-pointer")}>
           <ImagePlus className="size-4" aria-hidden />
           {url ? `Replace ${label.toLowerCase()}` : `Upload ${label.toLowerCase()}`}
         </label>
@@ -88,11 +86,7 @@ export function ImageField({
           onChange={(e) => onFile(e.target.files?.[0])}
         />
         {url && (
-          <button
-            type="button"
-            onClick={() => onChange(null)}
-            className="text-slate hover:text-ink rounded-control inline-flex h-9 items-center gap-1.5 px-3 text-sm font-semibold"
-          >
+          <button type="button" onClick={() => onChange(null)} className={buttonClass("ghost", "sm")}>
             <X className="size-4" aria-hidden /> Remove
           </button>
         )}

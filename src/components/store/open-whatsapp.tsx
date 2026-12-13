@@ -18,7 +18,7 @@ export function AutoOpenWhatsApp({ href }: { href: string }) {
   }, [href]);
 
   return (
-    <p role="status" className="text-slate text-sm">
+    <p role="status" className="text-muted text-sm">
       {state === "waiting" ? "Opening WhatsApp…" : "WhatsApp didn't open? Use the button below."}
     </p>
   );

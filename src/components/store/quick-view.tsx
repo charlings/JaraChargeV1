@@ -43,18 +43,18 @@ export function QuickView({ product, className }: { product: ProductSummary; cla
           if (e.target === e.currentTarget) close();
         }}
         aria-label={product.name}
-        className="text-ink m-auto w-[min(920px,calc(100vw-24px))] rounded-[20px] bg-white p-0 shadow-2xl open:animate-[pop-in_220ms_ease-out]"
+        className="text-fg m-auto w-[min(920px,calc(100vw-24px))] rounded-[20px] bg-white p-0 shadow-2xl open:animate-[pop-in_220ms_ease-out]"
       >
         <div className="relative grid md:grid-cols-2">
           <button
             type="button"
             onClick={close}
-            className="hover:bg-stage absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-white/80"
+            className="hover:bg-sunken absolute top-3 right-3 z-10 grid size-9 place-items-center rounded-full bg-white/80"
             aria-label="Close quick view"
           >
             <X className="size-5" aria-hidden />
           </button>
-          <div className="bg-stage relative aspect-square md:aspect-auto md:min-h-[440px]">
+          <div className="bg-subtle relative aspect-square md:aspect-auto md:min-h-[440px]">
             {product.imageUrl && (
               <Image
                 src={product.imageUrl}
@@ -67,11 +67,15 @@ export function QuickView({ product, className }: { product: ProductSummary; cla
             )}
           </div>
           <div className="flex flex-col p-6 sm:p-8">
-            <h2 className="text-navy pr-8 text-2xl leading-tight font-extrabold">{product.name}</h2>
+            <h2 className="text-fg pr-8 text-2xl leading-tight font-semibold tracking-[-0.03em]">
+              {product.name}
+            </h2>
             <p className="mt-3 flex items-baseline gap-2">
-              <span className="text-navy text-2xl font-bold">{formatNaira(product.price)}</span>
+              <span className="num text-fg text-2xl tracking-[-0.03em]">{formatNaira(product.price)}</span>
               {product.compareAtPrice && (
-                <span className="text-slate text-sm line-through">{formatNaira(product.compareAtPrice)}</span>
+                <span className="num text-muted text-sm line-through">
+                  {formatNaira(product.compareAtPrice)}
+                </span>
               )}
             </p>
             <AvailabilityMeter
@@ -80,12 +84,12 @@ export function QuickView({ product, className }: { product: ProductSummary; cla
               leadTimeDays={product.leadTimeDays}
             />
             {product.shortDescription && (
-              <p className="text-slate mt-4 text-sm leading-relaxed">{product.shortDescription}</p>
+              <p className="text-muted mt-4 text-sm leading-relaxed">{product.shortDescription}</p>
             )}
 
             <div className="mt-6 flex gap-3">
               <div
-                className="rounded-control border-line flex h-12 items-center border"
+                className="border-hairline flex h-12 items-center rounded-lg border"
                 role="group"
                 aria-label="Quantity"
               >
@@ -126,11 +130,11 @@ export function QuickView({ product, className }: { product: ProductSummary; cla
             </div>
             <Link
               href={`/product/${product.slug}`}
-              className="text-ink hover:text-blue mt-5 self-center text-xs font-bold tracking-[0.06em] uppercase underline underline-offset-4"
+              className="text-fg mt-5 self-center text-sm underline-offset-4 hover:underline"
             >
               View full details
             </Link>
-            <p className="text-slate mt-auto pt-6 text-xs">
+            <p className="text-muted mt-auto pt-6 text-xs">
               Checked before it ships. Delivery fee confirmed on WhatsApp before you pay.
             </p>
           </div>

@@ -36,8 +36,10 @@ export function PageEditor({ page }: { page: { slug: string; title: string; body
 
   const tabClass = (t: typeof tab) =>
     cn(
-      "rounded-control h-9 px-3 text-sm font-semibold lg:hidden",
-      tab === t ? "bg-navy text-white" : "text-slate hover:bg-offwhite",
+      "h-8 rounded-md px-3 text-[13px] font-medium lg:hidden",
+      tab === t
+        ? "bg-surface text-fg shadow-[0_1px_2px_rgb(0_0_0/0.08)] dark:bg-white/10"
+        : "text-muted hover:text-fg",
     );
 
   return (
@@ -85,20 +87,20 @@ export function PageEditor({ page }: { page: { slug: string; title: string; body
             rows={24}
             spellCheck
             aria-invalid={errors.body ? true : undefined}
-            className="border-line focus:border-blue w-full rounded-[8px] border bg-white p-3 font-mono text-sm leading-relaxed focus:outline-none"
+            className="border-hairline focus:border-accent bg-surface w-full rounded-[8px] border p-3 font-mono text-sm leading-relaxed focus:outline-none"
           />
-          {errors.body && <p className="mt-1.5 text-sm text-red-600">{errors.body}</p>}
+          {errors.body && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{errors.body}</p>}
         </Card>
         <Card
           title="Preview"
           description="How it looks on the store."
           className={cn(tab !== "preview" && "hidden lg:block")}
         >
-          <h2 className="text-navy text-2xl font-extrabold uppercase">{title || "Untitled"}</h2>
+          <h2 className="text-fg text-2xl font-semibold tracking-[-0.02em]">{title || "Untitled"}</h2>
           {body.trim() ? (
             <Markdown className="mt-5">{body}</Markdown>
           ) : (
-            <p className="text-slate mt-5 text-sm">Nothing written yet.</p>
+            <p className="text-muted mt-5 text-sm">Nothing written yet.</p>
           )}
         </Card>
       </div>
@@ -111,11 +113,11 @@ export function PageEditor({ page }: { page: { slug: string; title: string; body
           href={pageAddress(page.slug)}
           target="_blank"
           rel="noreferrer"
-          className="text-blue inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+          className="text-accent inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
         >
           View on store <ExternalLink className="size-3.5" aria-hidden />
         </a>
-        {dirty && <span className="text-slate text-sm">Unsaved changes</span>}
+        {dirty && <span className="text-muted text-sm">Unsaved changes</span>}
       </div>
     </form>
   );

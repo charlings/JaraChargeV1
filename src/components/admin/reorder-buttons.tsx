@@ -33,7 +33,7 @@ export function CategoryReorder({
         type="button"
         onClick={() => move("up")}
         disabled={first || pending}
-        className="hover:bg-offwhite disabled:text-line grid size-8 place-items-center rounded-md"
+        className="hover:bg-subtle disabled:text-line grid size-8 place-items-center rounded-md"
         aria-label={`Move ${name} up`}
       >
         <ArrowUp className="size-4" aria-hidden />
@@ -42,7 +42,7 @@ export function CategoryReorder({
         type="button"
         onClick={() => move("down")}
         disabled={last || pending}
-        className="hover:bg-offwhite disabled:text-line grid size-8 place-items-center rounded-md"
+        className="hover:bg-subtle disabled:text-line grid size-8 place-items-center rounded-md"
         aria-label={`Move ${name} down`}
       >
         <ArrowDown className="size-4" aria-hidden />

@@ -15,11 +15,11 @@ export default async function Image() {
         style={{
           display: "flex",
           flexDirection: "column",
-          fontFamily: "Manrope",
+          fontFamily: "Display",
+          letterSpacing: "-0.03em",
           fontSize: 60,
           lineHeight: 1.02,
           color: "white",
-          textTransform: "uppercase",
         }}
       >
         <span>Everything your</span>

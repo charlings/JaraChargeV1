@@ -121,9 +121,15 @@ export async function ordersSince(from: number) {
   const iso = new Date(from).toISOString();
   const { data, error } = await db
     .from("orders")
-    .select("status, created_at, paid_at, total_ngn")
+    .select("status, state, created_at, paid_at, total_ngn")
     .or(`created_at.gte.${iso},paid_at.gte.${iso}`)
     .limit(10000);
   if (error) throw new Error(`overview: ${error.message}`);
-  return data as { status: string; created_at: string; paid_at: string | null; total_ngn: number }[];
+  return data as {
+    status: string;
+    state: string;
+    created_at: string;
+    paid_at: string | null;
+    total_ngn: number;
+  }[];
 }

@@ -1,5 +1,6 @@
-import { Download, Plus } from "lucide-react";
+import { Download, Plus, ImageOff } from "lucide-react";
 import type { Metadata } from "next";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -111,7 +112,7 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
           />
         ) : (
           <>
-            <p className="text-slate text-sm">
+            <p className="text-muted text-sm">
               {products.length} product{products.length === 1 ? "" : "s"}
             </p>
             <Table>
@@ -135,7 +136,13 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
                     <tr key={p.id}>
                       <td>
                         <Link href={href} className="group flex items-center gap-3">
-                          <span className="bg-stage relative size-12 shrink-0 overflow-hidden rounded-lg">
+                          <span
+                            className={cn(
+                              "border-hairline relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-lg border",
+                              url ? "bg-white" : "bg-sunken text-muted",
+                            )}
+                          >
+                            {!url && <ImageOff className="size-4" aria-hidden />}
                             {url && (
                               <Image
                                 src={url}
@@ -147,24 +154,24 @@ async function Products({ searchParams }: Pick<PageProps<"/admin/products">, "se
                             )}
                           </span>
                           <span className="min-w-0">
-                            <span className="block max-w-xs truncate font-semibold group-hover:underline">
+                            <span className="block max-w-xs truncate font-medium group-hover:underline">
                               {p.name}
                             </span>
-                            <span className="text-slate text-xs">{p.sku}</span>
+                            <span className="text-muted num text-xs">{p.sku}</span>
                             {p.is_featured && (
                               <span className="ml-2">
-                                <Badge tone="blue">Featured</Badge>
+                                <Badge tone="neutral">Featured</Badge>
                               </span>
                             )}
                           </span>
                         </Link>
                       </td>
-                      <td className="text-slate">{p.category?.name ?? "—"}</td>
-                      <td className="text-right font-semibold tabular-nums">{formatNaira(p.price_ngn)}</td>
+                      <td className="text-muted">{p.category?.name ?? "—"}</td>
+                      <td className="num text-right font-medium">{formatNaira(p.price_ngn)}</td>
                       <td>
                         <AvailabilityBadge value={p.availability} />
                         {p.availability === "on_order" && p.lead_time_days !== null && (
-                          <span className="text-slate ml-1.5 text-xs">{p.lead_time_days}d</span>
+                          <span className="text-muted num ml-1.5 text-xs">{p.lead_time_days}d</span>
                         )}
                       </td>
                       <td>

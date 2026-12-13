@@ -45,51 +45,51 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
         if (e.target === e.currentTarget) close();
       }}
       aria-labelledby="cart-title"
-      className="text-ink fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[420px] bg-white p-0 open:animate-[drawer-in_280ms_ease-out]"
+      className="text-fg fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-[420px] bg-white p-0 open:animate-[drawer-in_280ms_ease-out]"
     >
       <div className="flex h-full flex-col">
-        <header className="border-line flex items-center justify-between border-b px-5 py-4">
-          <h2 id="cart-title" className="text-navy text-base font-extrabold tracking-[0.04em] uppercase">
-            Your cart {hydrated && count > 0 && <span className="text-slate">({count})</span>}
+        <header className="border-hairline flex items-center justify-between border-b px-5 py-4">
+          <h2 id="cart-title" className="text-fg text-base font-semibold tracking-[-0.01em]">
+            Your cart {hydrated && count > 0 && <span className="text-muted">({count})</span>}
           </h2>
           <button
             type="button"
             onClick={close}
-            className="hover:bg-stage grid size-9 place-items-center rounded-full"
+            className="hover:bg-sunken grid size-9 place-items-center rounded-full"
             aria-label="Close cart"
           >
             <X className="size-5" aria-hidden />
           </button>
         </header>
 
-        <div className="text-navy bg-blue-50 px-5 py-3 text-xs">
+        <div className="text-fg bg-subtle border-hairline border-b px-5 py-3 text-xs">
           Delivery fee is confirmed for your address on WhatsApp before you pay.
         </div>
 
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
             <div className="flex flex-col items-center px-8 py-16 text-center">
-              <span className="bg-stage text-slate grid size-16 place-items-center rounded-full">
+              <span className="bg-subtle text-muted grid size-16 place-items-center rounded-full">
                 <ShoppingBag className="size-7" aria-hidden />
               </span>
-              <p className="text-navy mt-5 font-semibold">Your cart is empty</p>
-              <p className="text-slate mt-1 text-sm">Start with a laptop stand, a headset or backup power.</p>
+              <p className="text-fg mt-5 font-semibold">Your cart is empty</p>
+              <p className="text-muted mt-1 text-sm">Start with a laptop stand, a headset or backup power.</p>
               <Link
                 href="/shop"
                 onClick={close}
-                className="rounded-control bg-navy hover:bg-blue mt-6 inline-flex h-11 items-center px-6 text-xs font-bold tracking-[0.06em] text-white uppercase"
+                className="bg-accent hover:bg-accent-hover text-accent-fg mt-6 inline-flex h-11 items-center rounded-lg px-6 text-[15px] font-medium"
               >
                 Browse products
               </Link>
             </div>
           ) : (
-            <ul className="divide-line divide-y px-5">
+            <ul className="divide-hairline divide-y px-5">
               {items.map((l) => (
                 <li key={l.key} className="flex gap-4 py-4">
                   <Link
                     href={l.type === "product" ? `/product/${l.slug}` : `/bundles/${l.slug}`}
                     onClick={close}
-                    className="bg-stage relative size-20 shrink-0 rounded-[12px]"
+                    className="bg-subtle relative size-20 shrink-0 rounded-xl"
                   >
                     {l.imageUrl && (
                       <Image
@@ -103,13 +103,11 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
                     )}
                   </Link>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm leading-snug font-semibold">{l.name}</p>
-                    {l.type === "bundle" && <p className="text-slate text-xs">Combo</p>}
-                    <p className="text-navy mt-1 text-sm font-bold">
-                      {formatNaira(l.unitPrice * l.quantity)}
-                    </p>
+                    <p className="text-sm leading-snug font-medium">{l.name}</p>
+                    {l.type === "bundle" && <p className="text-muted text-xs">Combo</p>}
+                    <p className="num text-fg mt-1 text-sm">{formatNaira(l.unitPrice * l.quantity)}</p>
                     <div className="mt-2 flex items-center gap-3">
-                      <div className="rounded-control border-line flex h-8 items-center border">
+                      <div className="border-hairline flex h-8 items-center rounded-lg border">
                         <button
                           type="button"
                           onClick={() => setQuantity(l.key, l.quantity - 1)}
@@ -135,7 +133,7 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
                       <button
                         type="button"
                         onClick={() => remove(l.key)}
-                        className="text-slate hover:bg-stage hover:text-ink grid size-8 place-items-center rounded-full"
+                        className="text-muted hover:bg-sunken hover:text-fg grid size-8 place-items-center rounded-full"
                         aria-label={`Remove ${l.name}`}
                       >
                         <Trash className="size-4" aria-hidden />
@@ -148,14 +146,14 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
           )}
 
           {ideas.length > 0 && (
-            <section className="border-line border-t px-5 py-5" aria-labelledby="cart-ideas">
-              <h3 id="cart-ideas" className="text-navy text-xs font-bold tracking-[0.06em] uppercase">
+            <section className="border-hairline border-t px-5 py-5" aria-labelledby="cart-ideas">
+              <h3 id="cart-ideas" className="text-fg text-sm font-medium">
                 You may also need
               </h3>
               <ul className="mt-3 space-y-3">
                 {ideas.map((p) => (
                   <li key={p.id} className="flex items-center gap-3">
-                    <span className="bg-stage relative size-14 shrink-0 rounded-[10px]">
+                    <span className="bg-subtle relative size-14 shrink-0 rounded-lg">
                       {p.imageUrl && (
                         <Image
                           src={p.imageUrl}
@@ -169,7 +167,7 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{p.name}</p>
-                      <p className="text-navy text-sm font-bold">{formatNaira(p.price)}</p>
+                      <p className="num text-fg text-sm font-medium">{formatNaira(p.price)}</p>
                     </div>
                     <button
                       type="button"
@@ -183,7 +181,7 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
                           unitPrice: p.price,
                         })
                       }
-                      className="text-blue text-xs font-bold tracking-[0.06em] uppercase underline-offset-4 hover:underline"
+                      className="text-fg/60 text-xs underline-offset-4 hover:underline"
                     >
                       Add
                     </button>
@@ -195,9 +193,9 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
         </div>
 
         {items.length > 0 && (
-          <footer className="border-line border-t px-5 pt-4 pb-5">
+          <footer className="border-hairline border-t px-5 pt-4 pb-5">
             <details className="group mb-3">
-              <summary className="text-ink/80 flex cursor-pointer list-none items-center gap-2 text-sm font-medium marker:hidden">
+              <summary className="text-fg/80 flex cursor-pointer list-none items-center gap-2 text-sm font-medium marker:hidden">
                 <StickyNote className="size-4" aria-hidden />
                 {note ? "Edit order note" : "Add a note for us"}
               </summary>
@@ -209,21 +207,21 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
                   rows={3}
                   maxLength={500}
                   placeholder="Delivery instructions, preferred colour, anything we should know"
-                  className="rounded-control border-line focus:border-blue w-full border p-3 text-sm focus:outline-none"
+                  className="border-hairline focus:border-blue w-full rounded-lg border p-3 text-sm focus:outline-none"
                 />
               </label>
             </details>
             <div className="flex items-baseline justify-between">
-              <span className="text-sm font-bold tracking-[0.04em] uppercase">Subtotal</span>
-              <span className="text-navy text-lg font-bold">{formatNaira(subtotal)}</span>
+              <span className="text-sm font-medium">Subtotal</span>
+              <span className="num text-fg text-lg font-medium">{formatNaira(subtotal)}</span>
             </div>
-            <p className="text-slate mt-1 text-xs">
+            <p className="text-muted mt-1 text-xs">
               Delivery is added after we confirm. You pay by bank transfer.
             </p>
             <Link
               href="/checkout"
               onClick={close}
-              className="rounded-control bg-navy hover:bg-blue mt-4 flex h-12 items-center justify-center text-[13px] font-bold tracking-[0.06em] text-white uppercase"
+              className="bg-accent hover:bg-accent-hover text-accent-fg mt-4 flex h-12 items-center justify-center rounded-lg text-[15px] font-medium"
             >
               Checkout
             </Link>
@@ -231,14 +229,14 @@ export function CartDrawer({ suggestions }: { suggestions: ProductSummary[] }) {
               <button
                 type="button"
                 onClick={close}
-                className="text-slate hover:text-ink py-2 text-xs font-semibold"
+                className="text-muted hover:text-fg py-2 text-xs font-semibold"
               >
                 Continue shopping
               </button>
               <Link
                 href="/cart"
                 onClick={close}
-                className="text-slate hover:text-ink py-2 text-xs font-semibold underline underline-offset-4"
+                className="text-muted hover:text-fg py-2 text-xs font-semibold underline underline-offset-4"
               >
                 View cart
               </Link>

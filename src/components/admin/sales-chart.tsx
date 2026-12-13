@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import {
   Bar,
   CartesianGrid,
+  Cell,
   ComposedChart,
   Line,
   ResponsiveContainer,
@@ -12,13 +14,11 @@ import {
 } from "recharts";
 import { formatNaira } from "@/lib/money";
 
-/* Sales (bars) and profit (line) per day, week or month. Both in naira, so one axis. */
-
-const SALES = "#3978f6";
-const PROFIT = "#f47230";
-const INK = "#0f1b2b";
-const MUTED = "#5f6e80";
-const GRID = "#e3e8ef";
+/*
+ * Sales (bars) and profit (line) per day, week or month. Both in naira, so one axis.
+ * Neutral marks; the bar under the pointer turns the accent colour. Colours come from CSS
+ * variables so the chart follows the admin's light or dark theme.
+ */
 
 export type SalesPoint = { label: string; revenue: number; profit: number; orders: number; uncosted: number };
 
@@ -30,67 +30,82 @@ function compact(n: number) {
   return `${sign}₦${abs}`;
 }
 
-export function SalesChart({ data }: { data: SalesPoint[] }) {
+export function SalesChart({
+  data,
+  showProfit = true,
+  height = 288,
+}: {
+  data: SalesPoint[];
+  showProfit?: boolean;
+  height?: number;
+}) {
+  const [hover, setHover] = useState<number | null>(null);
   return (
     <figure>
-      <ul className="text-ink/85 flex flex-wrap gap-5 text-sm" aria-label="Legend">
+      <ul className="text-muted flex flex-wrap gap-5 text-[13px]" aria-label="Legend">
         <li className="flex items-center gap-2">
-          <span className="size-3 rounded-[3px]" style={{ background: SALES }} aria-hidden />
+          <span className="size-2.5 rounded-[3px] bg-(--chart-bar)" aria-hidden />
           Sales
         </li>
-        <li className="flex items-center gap-2">
-          <span className="h-0.5 w-4 rounded-full" style={{ background: PROFIT }} aria-hidden />
-          Profit
-        </li>
+        {showProfit && (
+          <li className="flex items-center gap-2">
+            <span className="h-0.5 w-3.5 rounded-full bg-(--chart-line)" aria-hidden />
+            Profit
+          </li>
+        )}
       </ul>
       <div
-        className="mt-4 h-72"
+        className="mt-4"
+        style={{ height }}
         role="img"
-        aria-label="Sales and profit chart. The same numbers are in the table below."
+        aria-label="Sales chart. The same numbers are in the table."
       >
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barGap={2}>
-            <CartesianGrid vertical={false} stroke={GRID} />
+          <ComposedChart
+            data={data}
+            margin={{ top: 8, right: 4, bottom: 0, left: 0 }}
+            onMouseMove={(s) =>
+              setHover(typeof s?.activeTooltipIndex === "number" ? s.activeTooltipIndex : null)
+            }
+            onMouseLeave={() => setHover(null)}
+          >
+            <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
             <XAxis
               dataKey="label"
               tickLine={false}
-              axisLine={{ stroke: GRID }}
-              tick={{ fill: MUTED, fontSize: 12 }}
-              minTickGap={16}
+              axisLine={{ stroke: "var(--border)" }}
+              tick={{ fill: "var(--fg-muted)", fontSize: 11 }}
+              minTickGap={18}
             />
             <YAxis
               tickFormatter={compact}
               tickLine={false}
               axisLine={false}
-              tick={{ fill: MUTED, fontSize: 12 }}
-              width={56}
+              tick={{ fill: "var(--fg-muted)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+              width={52}
             />
             <Tooltip
-              cursor={{ fill: "rgb(15 27 43 / 0.05)" }}
+              cursor={false}
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null;
                 const p = payload[0].payload as SalesPoint;
                 return (
-                  <div className="rounded-control border-line border bg-white px-3 py-2 text-sm shadow-lg">
-                    <p className="font-semibold" style={{ color: INK }}>
-                      {label}
+                  <div className="border-hairline bg-surface text-fg rounded-lg border px-3 py-2.5 text-[13px] shadow-[0_8px_24px_-8px_rgb(9_9_11/0.25)]">
+                    <p className="font-medium">{label}</p>
+                    <p className="mt-1.5 flex items-center gap-2">
+                      <span className="size-2 rounded-[2px] bg-(--chart-bar)" aria-hidden />
+                      Sales <span className="num ml-auto pl-4">{formatNaira(p.revenue)}</span>
                     </p>
-                    <p className="mt-1 flex items-center gap-2">
-                      <span className="size-2.5 rounded-[2px]" style={{ background: SALES }} aria-hidden />
-                      Sales {formatNaira(p.revenue)}
-                      <span className="text-slate">
-                        ({p.orders} order{p.orders === 1 ? "" : "s"})
-                      </span>
-                    </p>
-                    <p className="flex items-center gap-2">
-                      <span className="h-0.5 w-2.5 rounded-full" style={{ background: PROFIT }} aria-hidden />
-                      Profit {formatNaira(p.profit)}
-                    </p>
-                    {p.uncosted > 0 && (
-                      <p className="text-slate mt-1 text-xs">
-                        {p.uncosted} order{p.uncosted === 1 ? "" : "s"} without costs left out of profit
+                    {showProfit && (
+                      <p className="mt-0.5 flex items-center gap-2">
+                        <span className="h-0.5 w-2 rounded-full bg-(--chart-line)" aria-hidden />
+                        Profit <span className="num ml-auto pl-4">{formatNaira(p.profit)}</span>
                       </p>
                     )}
+                    <p className="text-muted mt-1.5 text-xs">
+                      {p.orders} paid order{p.orders === 1 ? "" : "s"}
+                      {showProfit && p.uncosted > 0 && `, ${p.uncosted} without costs`}
+                    </p>
                   </div>
                 );
               }}
@@ -98,21 +113,26 @@ export function SalesChart({ data }: { data: SalesPoint[] }) {
             <Bar
               dataKey="revenue"
               name="Sales"
-              fill={SALES}
-              maxBarSize={24}
+              maxBarSize={22}
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
-            />
-            <Line
-              dataKey="profit"
-              name="Profit"
-              type="monotone"
-              stroke={PROFIT}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 4, stroke: "#fff", strokeWidth: 2 }}
-              isAnimationActive={false}
-            />
+            >
+              {data.map((_, i) => (
+                <Cell key={i} fill={i === hover ? "var(--accent)" : "var(--chart-bar)"} />
+              ))}
+            </Bar>
+            {showProfit && (
+              <Line
+                dataKey="profit"
+                name="Profit"
+                type="monotone"
+                stroke="var(--chart-line)"
+                strokeWidth={2}
+                dot={false}
+                activeDot={{ r: 4, stroke: "var(--bg)", strokeWidth: 2, fill: "var(--chart-line)" }}
+                isAnimationActive={false}
+              />
+            )}
           </ComposedChart>
         </ResponsiveContainer>
       </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
+import { buttonClass } from "@/components/ui/button";
 import { browse, parseShopParams } from "@/features/catalog/browse";
 import { getCatalog, getCategories } from "@/features/catalog/queries";
 import type { CategorySummary } from "@/features/catalog/types";
@@ -39,19 +40,19 @@ export async function ProductListing({
           <h2 id="results-heading" className="sr-only">
             Products
           </h2>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3">
             {items.map((p, i) => (
               <ProductCard key={p.id} product={p} eager={i < 3} />
             ))}
           </div>
         </section>
       ) : (
-        <div className="bg-stage flex flex-col items-center rounded-[16px] px-6 py-16 text-center">
-          <SearchX className="text-slate size-9" strokeWidth={1.6} aria-hidden />
-          <h2 className="text-navy mt-4 text-lg font-bold">
+        <div className="border-hairline flex flex-col items-center rounded-3xl border border-dashed px-6 py-16 text-center">
+          <SearchX className="text-fg/40 size-8" strokeWidth={1.4} aria-hidden />
+          <h2 className="text-fg mt-4 text-lg font-semibold tracking-[-0.02em]">
             {filters.q ? `Nothing found for “${filters.q}”` : "No products match these filters"}
           </h2>
-          <p className="text-slate mt-2 max-w-sm text-sm">
+          <p className="text-muted mt-2 max-w-sm text-sm leading-relaxed">
             {filtered
               ? "Try fewer filters or a shorter word. If you need something we don't list, ask us on WhatsApp and we'll check with our suppliers."
               : "Nothing here yet. New stock is on the way."}
@@ -60,15 +61,12 @@ export async function ProductListing({
             {filtered && (
               <Link
                 href={category ? `/category/${category.slug}` : "/shop"}
-                className="rounded-control bg-navy hover:bg-blue inline-flex h-11 items-center px-5 text-sm font-semibold text-white"
+                className={buttonClass("inverse", "md")}
               >
                 Clear filters
               </Link>
             )}
-            <Link
-              href="/contact"
-              className="rounded-control border-line text-ink hover:border-navy inline-flex h-11 items-center border bg-white px-5 text-sm font-semibold"
-            >
+            <Link href="/contact" className={buttonClass("secondary", "md")}>
               Ask on WhatsApp
             </Link>
           </div>
@@ -83,14 +81,14 @@ export function ListingSkeleton() {
     <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10" aria-hidden>
       <div className="hidden space-y-4 lg:block">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="bg-stage h-24 animate-pulse rounded-[12px]" />
+          <div key={i} className="bg-sunken h-24 animate-pulse rounded-xl" />
         ))}
       </div>
       <div>
-        <div className="bg-stage h-11 w-full animate-pulse rounded-[8px]" />
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+        <div className="bg-sunken h-10 w-full animate-pulse rounded-lg" />
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
-            <div key={i} className="bg-stage aspect-[4/5] animate-pulse rounded-[16px]" />
+            <div key={i} className="bg-subtle aspect-[4/5] animate-pulse rounded-2xl" />
           ))}
         </div>
       </div>

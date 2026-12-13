@@ -16,7 +16,7 @@ import {
   type RowResult,
 } from "@/features/admin/csv";
 import { cn } from "@/lib/utils";
-import { Badge, Button, ButtonLink, Card, Table } from "./ui";
+import { Badge, Button, ButtonLink, buttonClass, Card, Table } from "./ui";
 
 type Parsed = {
   fileName: string;
@@ -173,21 +173,15 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
         description="Start from the template for new products, or export your products to edit them in a spreadsheet."
       >
         <div className="flex flex-wrap gap-2">
-          <a
-            href="/admin/import/template.csv"
-            className="border-line rounded-control hover:bg-offwhite inline-flex h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold"
-          >
+          <a href="/admin/import/template.csv" className={buttonClass("secondary", "md")}>
             <Download className="size-4" aria-hidden /> Download template
           </a>
-          <a
-            href="/admin/products/export.csv"
-            className="border-line rounded-control hover:bg-offwhite inline-flex h-11 items-center gap-2 border bg-white px-4 text-sm font-semibold"
-          >
+          <a href="/admin/products/export.csv" className={buttonClass("secondary", "md")}>
             <FileSpreadsheet className="size-4" aria-hidden /> Export current products
           </a>
         </div>
         <details className="mt-5">
-          <summary className="text-blue cursor-pointer text-sm font-semibold">
+          <summary className="text-muted hover:text-fg w-fit cursor-pointer text-[13px] font-medium">
             What goes in each column
           </summary>
           <Table className="mt-3">
@@ -201,12 +195,12 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
               {CSV_COLUMNS.map((c) => (
                 <tr key={c}>
                   <td className="font-mono text-xs whitespace-nowrap">{c}</td>
-                  <td className="text-slate">{COLUMN_HELP[c]}</td>
+                  <td className="text-muted">{COLUMN_HELP[c]}</td>
                 </tr>
               ))}
             </tbody>
           </Table>
-          <p className="text-slate mt-3 text-xs leading-relaxed">
+          <p className="text-muted mt-3 text-xs leading-relaxed">
             Rows are matched by SKU. Nothing is ever deleted. For existing products, only the columns in your
             file change, so a file with just <code>sku</code> and <code>price_ngn</code> updates prices only.
           </p>
@@ -227,8 +221,8 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
             readFile(e.dataTransfer.files[0]);
           }}
           className={cn(
-            "border-line text-slate hover:border-navy hover:text-navy rounded-card flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-10 text-center text-sm transition-colors",
-            dragging && "border-blue bg-blue-50",
+            "border-hairline text-muted hover:border-fg/40 hover:text-fg rounded-card flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed px-6 py-10 text-center text-sm transition-colors",
+            dragging && "border-accent bg-accent-soft",
             busy && "pointer-events-none opacity-50",
           )}
         >
@@ -248,7 +242,10 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
           }}
         />
         {fileError && (
-          <p role="alert" className="rounded-control mt-4 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p
+            role="alert"
+            className="rounded-control mt-4 bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-300"
+          >
             {fileError}
           </p>
         )}
@@ -264,12 +261,12 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
               <Stat label="With errors" value={counts.errors} tone={counts.errors ? "red" : "neutral"} />
             </ul>
             {counts.photos > 0 && (
-              <p className="text-slate text-sm">
+              <p className="text-muted text-sm">
                 {counts.photos} new photo link{counts.photos === 1 ? "" : "s"} will be downloaded.
               </p>
             )}
             {parsed.unknown.length > 0 && (
-              <p className="rounded-control bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              <p className="rounded-control bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-400/10 dark:text-amber-200">
                 Ignoring column{parsed.unknown.length === 1 ? "" : "s"} we don&apos;t use:{" "}
                 {parsed.unknown.join(", ")}.
               </p>
@@ -285,16 +282,16 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
                     ? `Saving products… ${progress.done} of ${progress.total}`
                     : `Adding photos… ${progress.done} of ${progress.total} products`}
                 </p>
-                <div className="bg-offwhite mt-2 h-2 overflow-hidden rounded-full">
+                <div className="bg-subtle mt-2 h-2 overflow-hidden rounded-full">
                   <div
-                    className="bg-blue h-full transition-all"
+                    className="bg-accent h-full transition-all"
                     style={{ width: `${progress.total ? (progress.done / progress.total) * 100 : 100}%` }}
                   />
                 </div>
               </div>
             )}
 
-            <div className="border-line flex flex-wrap items-center justify-between gap-4 border-t pt-5">
+            <div className="border-hairline flex flex-wrap items-center justify-between gap-4 border-t pt-5">
               {counts.errors > 0 ? (
                 <label className="flex items-start gap-3 text-sm">
                   <input
@@ -308,11 +305,11 @@ export function ImportWizard({ ctx }: { ctx: ImportContext }) {
                     <span className="font-semibold">
                       Skip the {counts.errors} row{counts.errors === 1 ? "" : "s"} with errors
                     </span>
-                    <span className="text-slate block">Or fix them in the file and choose it again.</span>
+                    <span className="text-muted block">Or fix them in the file and choose it again.</span>
                   </span>
                 </label>
               ) : (
-                <span className="text-slate text-sm">
+                <span className="text-muted text-sm">
                   {nothingToDo ? "Nothing to change." : "Ready to import."}
                 </span>
               )}
@@ -338,11 +335,16 @@ function Stat({
   value: number;
   tone: "blue" | "green" | "neutral" | "red";
 }) {
-  const colors = { blue: "text-blue", green: "text-ok", neutral: "text-slate", red: "text-red-600" };
+  const colors = {
+    blue: "text-accent",
+    green: "text-ok",
+    neutral: "text-muted",
+    red: "text-red-600 dark:text-red-400",
+  };
   return (
-    <li className="border-line rounded-control border p-3">
-      <p className={cn("text-2xl font-extrabold tabular-nums", colors[tone])}>{value}</p>
-      <p className="text-slate text-xs font-semibold uppercase">{label}</p>
+    <li className="border-hairline rounded-control border p-3">
+      <p className={cn("num text-2xl font-medium", colors[tone])}>{value}</p>
+      <p className="text-muted text-xs font-medium">{label}</p>
     </li>
   );
 }
@@ -353,7 +355,7 @@ function ErrorTable({ results }: { results: RowResult[] }) {
   );
   return (
     <div>
-      <p className="flex items-center gap-2 text-sm font-semibold text-red-700">
+      <p className="flex items-center gap-2 text-sm font-semibold text-red-700 dark:text-red-300">
         <TriangleAlert className="size-4" aria-hidden /> Fix these in your file
       </p>
       <Table className="mt-2 max-h-80 overflow-y-auto">
@@ -368,7 +370,7 @@ function ErrorTable({ results }: { results: RowResult[] }) {
         <tbody>
           {errors.slice(0, 200).map((e, i) => (
             <tr key={i}>
-              <td className="tabular-nums">{e.row}</td>
+              <td className="num">{e.row}</td>
               <td className="font-mono text-xs whitespace-nowrap">{e.sku || "—"}</td>
               <td className="font-mono text-xs">{e.column}</td>
               <td>{e.message}</td>
@@ -377,7 +379,7 @@ function ErrorTable({ results }: { results: RowResult[] }) {
         </tbody>
       </Table>
       {errors.length > 200 && (
-        <p className="text-slate mt-2 text-xs">Showing the first 200 of {errors.length} problems.</p>
+        <p className="text-muted mt-2 text-xs">Showing the first 200 of {errors.length} problems.</p>
       )}
     </div>
   );
@@ -399,16 +401,16 @@ function ChangeTable({ results }: { results: RowResult[] }) {
         <tbody>
           {rows.slice(0, 300).map((r) => (
             <tr key={r.rowNumber}>
-              <td className="tabular-nums">{r.rowNumber}</td>
+              <td className="num">{r.rowNumber}</td>
               <td>
                 <span className="font-semibold">{r.name}</span>
-                <span className="text-slate block text-xs">{r.sku}</span>
+                <span className="text-muted block text-xs">{r.sku}</span>
               </td>
               <td>
                 {r.action === "create" ? (
                   <Badge tone="blue">New</Badge>
                 ) : (
-                  <span className="text-slate text-xs">
+                  <span className="text-muted text-xs">
                     {r.changes.map((c) => c.replace(/_ngn$/, "").replace(/_/g, " ")).join(", ")}
                   </span>
                 )}
@@ -434,8 +436,8 @@ function ImportSummary({ summary, onAgain }: { summary: Summary; onAgain: () => 
             <CheckCircle2 className="text-ok mt-0.5 size-6" aria-hidden />
           )}
           <div>
-            <h2 className="text-lg font-bold">Import finished</h2>
-            <p className="text-slate text-sm" role="status">
+            <h2 className="text-lg font-semibold">Import finished</h2>
+            <p className="text-muted text-sm" role="status">
               {count("created")} created · {count("updated")} updated · {summary.photosAdded} photo
               {summary.photosAdded === 1 ? "" : "s"} added
               {failed.length ? ` · ${failed.length} not imported` : ""}
@@ -454,7 +456,7 @@ function ImportSummary({ summary, onAgain }: { summary: Summary; onAgain: () => 
             <tbody>
               {failed.map((o) => (
                 <tr key={o.rowNumber}>
-                  <td className="tabular-nums">{o.rowNumber}</td>
+                  <td className="num">{o.rowNumber}</td>
                   <td className="font-mono text-xs whitespace-nowrap">{o.sku || "—"}</td>
                   <td>{o.message}</td>
                 </tr>
@@ -465,7 +467,7 @@ function ImportSummary({ summary, onAgain }: { summary: Summary; onAgain: () => 
         {summary.photoFailures.length > 0 && (
           <div>
             <p className="text-sm font-semibold">Photos that couldn&apos;t be added</p>
-            <p className="text-slate text-xs">
+            <p className="text-muted text-xs">
               The products imported; add these photos from each product&apos;s page.
             </p>
             <Table className="mt-2">
