@@ -20,7 +20,7 @@ export default function CustomersPage({ searchParams }: PageProps<"/admin/custom
         description="Everyone who has ordered, matched by phone number. Spent counts paid orders only."
       />
       <div className="mt-8">
-        <Suspense fallback={<div className="rounded-card bg-line/40 h-64 animate-pulse" />}>
+        <Suspense fallback={<div className="rounded-card bg-sunken h-64 animate-pulse" />}>
           <Customers searchParams={searchParams} />
         </Suspense>
       </div>
@@ -56,15 +56,15 @@ async function Customers({ searchParams }: Pick<PageProps<"/admin/customers">, "
             {customers.map((c) => (
               <tr key={c.id}>
                 <td>
-                  <Link href={`/admin/customers/${c.id}`} className="font-semibold hover:underline">
+                  <Link href={`/admin/customers/${c.id}`} className="font-medium hover:underline">
                     {c.name}
                   </Link>
-                  {c.email && <p className="text-slate text-xs">{c.email}</p>}
+                  {c.email && <p className="text-muted text-xs">{c.email}</p>}
                 </td>
-                <td className="whitespace-nowrap">{formatPhoneLocal(c.phone)}</td>
-                <td className="text-right tabular-nums">{c.orders}</td>
-                <td className="text-right font-semibold tabular-nums">{formatNaira(c.spent)}</td>
-                <td className="text-slate whitespace-nowrap">
+                <td className="num whitespace-nowrap">{formatPhoneLocal(c.phone)}</td>
+                <td className="num text-right">{c.orders}</td>
+                <td className="num text-right font-medium">{formatNaira(c.spent)}</td>
+                <td className="text-muted whitespace-nowrap">
                   {c.lastOrder ? formatWhen(c.lastOrder) : "—"}
                 </td>
               </tr>

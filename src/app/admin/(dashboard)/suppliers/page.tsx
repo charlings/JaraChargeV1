@@ -22,7 +22,7 @@ export default function SuppliersPage() {
         }
       />
       <div className="mt-8">
-        <Suspense fallback={<div className="rounded-card bg-line/40 h-64 animate-pulse" />}>
+        <Suspense fallback={<div className="rounded-card bg-sunken h-64 animate-pulse" />}>
           <SupplierTable />
         </Suspense>
       </div>
@@ -57,17 +57,17 @@ async function SupplierTable() {
         {suppliers.map((s) => (
           <tr key={s.id}>
             <td>
-              <Link href={`/admin/suppliers/${s.id}`} className="font-semibold hover:underline">
+              <Link href={`/admin/suppliers/${s.id}`} className="font-medium hover:underline">
                 {s.name}
               </Link>
-              {s.location && <p className="text-slate text-xs">{s.location}</p>}
+              {s.location && <p className="text-muted text-xs">{s.location}</p>}
             </td>
-            <td className="text-slate">
+            <td className="text-muted">
               {s.contact_name ?? "—"}
               {s.whatsapp && <p className="text-xs">{s.whatsapp}</p>}
             </td>
-            <td className="tabular-nums">{s.productCount}</td>
-            <td className="tabular-nums">{s.score ?? "—"}</td>
+            <td className="num">{s.productCount}</td>
+            <td className="num">{s.score ?? "—"}</td>
             <td>{s.is_active ? <Badge tone="green">Active</Badge> : <Badge>Inactive</Badge>}</td>
           </tr>
         ))}

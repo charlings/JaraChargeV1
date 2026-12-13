@@ -38,13 +38,13 @@ async function Editor({ params }: Pick<PageProps<"/admin/products/[id]">, "param
     <>
       <Link
         href="/admin/products"
-        className="text-slate hover:text-ink mb-3 inline-flex items-center gap-1 text-sm"
+        className="text-muted hover:text-fg mb-3 inline-flex items-center gap-1 text-sm"
       >
         <ChevronLeft className="size-4" aria-hidden /> Products
       </Link>
       <PageHeader
         title={product.name}
-        description={product.sku}
+        description={<span className="num">{product.sku}</span>}
         actions={<StatusBadge value={product.status} />}
       />
       <div className="mt-8">

@@ -62,13 +62,13 @@ export function ProductSuppliers({
     <Card
       title={
         <span className="inline-flex items-center gap-2">
-          Suppliers and cost <Lock className="text-slate size-3.5" aria-label="Owner only" />
+          Suppliers and cost <Lock className="text-muted size-3.5" aria-label="Owner only" />
         </span>
       }
       description="Only you can see this."
     >
       <div className="space-y-4">
-        {rows.length === 0 && <p className="text-slate text-sm">No supplier costs yet.</p>}
+        {rows.length === 0 && <p className="text-muted text-sm">No supplier costs yet.</p>}
         {rows.map((r) => (
           <SupplierRow
             key={r.supplier_id}
@@ -81,7 +81,7 @@ export function ProductSuppliers({
         ))}
 
         {available.length > 0 ? (
-          <div className="border-line space-y-2 border-t pt-4">
+          <div className="border-hairline space-y-2 border-t pt-4">
             <p className="text-sm font-semibold">Add a supplier</p>
             <Select
               aria-label="Supplier"
@@ -128,8 +128,8 @@ export function ProductSuppliers({
           </div>
         ) : (
           supplierOptions.length === 0 && (
-            <p className="text-slate text-sm">
-              <Link href="/admin/suppliers/new" className="text-blue font-semibold hover:underline">
+            <p className="text-muted text-sm">
+              <Link href="/admin/suppliers/new" className="text-accent font-semibold hover:underline">
                 Add your first supplier
               </Link>{" "}
               to track costs.
@@ -167,7 +167,7 @@ function SupplierRow({
     onSave({ supplier_id: row.supplier_id, cost_ngn: cost, is_preferred: preferred, last_quoted_at: quoted });
 
   return (
-    <div className="border-line rounded-control space-y-2.5 border p-3">
+    <div className="border-hairline rounded-control space-y-2.5 border p-3">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-sm font-semibold">{row.supplier?.name ?? "Supplier"}</p>
@@ -182,7 +182,7 @@ function SupplierRow({
           type="button"
           onClick={onRemove}
           disabled={pending}
-          className="text-slate grid size-8 place-items-center rounded-md hover:bg-red-50 hover:text-red-600"
+          className="text-muted grid size-8 place-items-center rounded-md hover:bg-red-50 hover:text-red-600"
           aria-label={`Remove ${row.supplier?.name ?? "supplier"}`}
         >
           <Trash2 className="size-4" aria-hidden />
@@ -202,7 +202,7 @@ function SupplierRow({
         />
       </div>
       {typeof costNumber === "number" && costNumber > 0 && price > 0 && (
-        <p className="text-slate text-xs">Profit per unit: {formatNaira(price - costNumber)}</p>
+        <p className="text-muted text-xs">Profit per unit: {formatNaira(price - costNumber)}</p>
       )}
       <div className="flex gap-2">
         {changed && (

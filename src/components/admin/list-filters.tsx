@@ -39,7 +39,7 @@ export function ListFilters({ placeholder, selects }: { placeholder: string; sel
     <div className={cn("flex flex-wrap items-center gap-2 transition-opacity", pending && "opacity-70")}>
       <div className="relative min-w-56 flex-1 sm:max-w-sm">
         <Search
-          className="text-slate pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+          className="text-muted pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
           aria-hidden
         />
         <Input
@@ -74,7 +74,7 @@ export function ListFilters({ placeholder, selects }: { placeholder: string; sel
             setQ("");
             start(() => router.replace(pathname, { scroll: false }));
           }}
-          className="text-slate hover:text-ink inline-flex h-11 items-center gap-1 px-2 text-sm font-semibold"
+          className="text-muted hover:text-fg inline-flex h-11 items-center gap-1 px-2 text-sm font-semibold"
         >
           <X className="size-4" aria-hidden /> Clear
         </button>

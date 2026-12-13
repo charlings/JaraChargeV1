@@ -31,5 +31,5 @@ export function Price({
 
 /** SKUs, references and other codes. */
 export function Code({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <span className={cn("num text-[0.92em]", className)}>{children}</span>;
+  return <span className={cn("num", className)}>{children}</span>;
 }

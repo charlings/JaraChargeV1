@@ -17,7 +17,7 @@ export default function InventoryPage({ searchParams }: PageProps<"/admin/invent
         description="Availability, stock and lead time for every active product. Changes show on the store within a minute."
       />
       <div className="mt-8">
-        <Suspense fallback={<div className="rounded-card bg-line/40 h-64 animate-pulse" />}>
+        <Suspense fallback={<div className="rounded-card bg-sunken h-64 animate-pulse" />}>
           <Inventory searchParams={searchParams} />
         </Suspense>
       </div>

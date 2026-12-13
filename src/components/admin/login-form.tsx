@@ -115,7 +115,7 @@ function ResetForm({
       {!connected && <NotConnected />}
       {notice && state.status === "idle" && <FormMessage status="error" message={notice} />}
       <FormMessage {...state} />
-      <p className="text-slate text-sm">
+      <p className="text-muted text-sm">
         Enter your admin email and we&apos;ll send a link to set a new password.
       </p>
       <Field id="reset-email" label="Email">

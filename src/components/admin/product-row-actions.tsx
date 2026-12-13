@@ -26,7 +26,7 @@ export function ProductRowActions({ id, name, status }: { id: string; name: stri
             if (r.data) router.push(`/admin/products/${r.data.id}`);
           })
         }
-        className="hover:bg-offwhite text-slate hover:text-ink grid size-9 place-items-center rounded-md"
+        className="hover:bg-subtle text-muted hover:text-fg grid size-9 place-items-center rounded-md"
       >
         <Copy className="size-4" aria-hidden />
       </button>
@@ -44,7 +44,7 @@ export function ProductRowActions({ id, name, status }: { id: string; name: stri
               router.refresh();
             })
           }
-          className="hover:bg-offwhite text-slate hover:text-ink grid size-9 place-items-center rounded-md"
+          className="hover:bg-subtle text-muted hover:text-fg grid size-9 place-items-center rounded-md"
         >
           <RotateCcw className="size-4" aria-hidden />
         </button>

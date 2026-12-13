@@ -25,7 +25,7 @@ export default function CategoriesPage() {
         }
       />
       <div className="mt-8">
-        <Suspense fallback={<div className="rounded-card bg-line/40 h-64 animate-pulse" />}>
+        <Suspense fallback={<div className="rounded-card bg-sunken h-64 animate-pulse" />}>
           <CategoryTable />
         </Suspense>
       </div>
@@ -59,16 +59,16 @@ async function CategoryTable() {
               </td>
               <td>
                 <Link href={`/admin/categories/${c.id}`} className="group flex items-center gap-3">
-                  <span className="bg-stage relative size-11 shrink-0 overflow-hidden rounded-lg">
+                  <span className="bg-sunken relative size-11 shrink-0 overflow-hidden rounded-lg">
                     {url && <Image src={url} alt="" fill sizes="44px" className="object-cover" />}
                   </span>
                   <span>
-                    <span className="block font-semibold group-hover:underline">{c.name}</span>
-                    <span className="text-slate text-xs">/{c.slug}</span>
+                    <span className="block font-medium group-hover:underline">{c.name}</span>
+                    <span className="text-muted text-xs">/{c.slug}</span>
                   </span>
                 </Link>
               </td>
-              <td className="tabular-nums">{c.productCount}</td>
+              <td className="num">{c.productCount}</td>
               <td>{c.is_active ? <Badge tone="green">Showing</Badge> : <Badge>Hidden</Badge>}</td>
             </tr>
           );

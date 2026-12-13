@@ -54,10 +54,10 @@ export function ConfirmButton({
         }}
       >
         <div className="p-6">
-          <h2 id={titleId} className="text-ink text-lg font-bold">
+          <h2 id={titleId} className="text-fg text-lg font-semibold">
             {title}
           </h2>
-          <div className="text-slate mt-2 text-sm leading-relaxed">{body}</div>
+          <div className="text-muted mt-2 text-sm leading-relaxed">{body}</div>
           <div className="mt-6 flex justify-end gap-2">
             <Button variant="secondary" onClick={() => ref.current?.close()}>
               Cancel

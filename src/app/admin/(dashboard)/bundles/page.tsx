@@ -68,13 +68,13 @@ async function Bundles() {
                         href={owner ? `/admin/bundles/${b.id}` : "#"}
                         className="group flex items-center gap-3"
                       >
-                        <span className="bg-stage relative h-11 w-20 shrink-0 overflow-hidden rounded-lg">
+                        <span className="bg-sunken relative h-11 w-20 shrink-0 overflow-hidden rounded-lg">
                           {url && <Image src={url} alt="" fill sizes="80px" className="object-cover" />}
                         </span>
-                        <span className="font-semibold group-hover:underline">{b.name}</span>
+                        <span className="font-medium group-hover:underline">{b.name}</span>
                       </Link>
                     </td>
-                    <td className="text-slate">
+                    <td className="text-muted">
                       {b.items.length} products
                       {blocked && (
                         <span className="ml-2">
@@ -82,12 +82,12 @@ async function Bundles() {
                         </span>
                       )}
                     </td>
-                    <td className="text-right font-semibold tabular-nums">{formatNaira(b.price_ngn)}</td>
+                    <td className="num text-right font-medium">{formatNaira(b.price_ngn)}</td>
                     <td
                       className={
                         saving > 0
-                          ? "text-ok text-right tabular-nums"
-                          : "text-right text-red-600 tabular-nums dark:text-red-400"
+                          ? "text-ok num text-right"
+                          : "num text-right text-red-600 dark:text-red-400"
                       }
                     >
                       {formatNaira(saving)}

@@ -15,7 +15,7 @@ export default function ImportPage() {
         description="Add or update many products from a spreadsheet. You'll see every change before anything is saved."
       />
       <div className="mt-8 max-w-4xl">
-        <Suspense fallback={<div className="rounded-card bg-line/40 h-64 animate-pulse" />}>
+        <Suspense fallback={<div className="rounded-card bg-sunken h-64 animate-pulse" />}>
           <Wizard />
         </Suspense>
       </div>

@@ -124,7 +124,7 @@ export function ProductForm({
 
   return (
     <form onSubmit={onSubmit} noValidate className="pb-28">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
         <div className="min-w-0 space-y-6">
           <Card title="Product">
             <div className="space-y-5">
@@ -177,7 +177,7 @@ export function ProductForm({
             <div onKeyDown={keepEnterInside}>{photos}</div>
           ) : (
             <Card title="Photos">
-              <p className="text-slate text-sm">Create the product first, then add photos here.</p>
+              <p className="text-muted text-sm">Create the product first, then add photos here.</p>
             </Card>
           )}
 
@@ -214,7 +214,7 @@ export function ProductForm({
                       type="button"
                       onClick={() => specs.move(i, i - 1)}
                       disabled={i === 0}
-                      className="hover:bg-offwhite disabled:text-line grid size-9 place-items-center rounded-md"
+                      className="hover:bg-subtle disabled:text-line grid size-9 place-items-center rounded-md"
                       aria-label={`Move spec ${i + 1} up`}
                     >
                       <ArrowUp className="size-4" aria-hidden />
@@ -223,7 +223,7 @@ export function ProductForm({
                       type="button"
                       onClick={() => specs.move(i, i + 1)}
                       disabled={i === specs.fields.length - 1}
-                      className="hover:bg-offwhite disabled:text-line grid size-9 place-items-center rounded-md"
+                      className="hover:bg-subtle disabled:text-line grid size-9 place-items-center rounded-md"
                       aria-label={`Move spec ${i + 1} down`}
                     >
                       <ArrowDown className="size-4" aria-hidden />
@@ -231,7 +231,7 @@ export function ProductForm({
                     <button
                       type="button"
                       onClick={() => specs.remove(i)}
-                      className="text-slate grid size-9 place-items-center rounded-md hover:bg-red-50 hover:text-red-600"
+                      className="text-muted grid size-9 place-items-center rounded-md hover:bg-red-50 hover:text-red-600"
                       aria-label={`Remove spec ${i + 1}`}
                     >
                       <Trash2 className="size-4" aria-hidden />
@@ -259,15 +259,13 @@ export function ProductForm({
                   {...aria("seo_description")}
                 />
               </Field>
-              <div className="rounded-control bg-offwhite p-4">
-                <p className="text-slate text-xs">Preview</p>
-                <p className="mt-1 truncate text-[17px] text-[#1a0dab]">
+              <div className="rounded-control bg-subtle p-4">
+                <p className="text-muted text-xs">Preview</p>
+                <p className="mt-1 truncate text-[17px] text-[#1a0dab] dark:text-[#99c3ff]">
                   {seoTitle || name || "Product name"} | JaraCharge
                 </p>
-                <p className="truncate text-xs text-emerald-700 dark:text-emerald-300">
-                  jaracharge.ng/product/{slug || "…"}
-                </p>
-                <p className="text-slate line-clamp-2 text-sm">
+                <p className="text-muted truncate text-xs">jaracharge.ng/product/{slug || "…"}</p>
+                <p className="text-muted line-clamp-2 text-sm">
                   {seoDescription || shortDescription || "Short description shows here."}
                 </p>
               </div>
@@ -289,14 +287,14 @@ export function ProductForm({
                 <input type="checkbox" className="accent-navy mt-0.5 size-4" {...register("is_featured")} />
                 <span>
                   <span className="font-semibold">Feature on the home page</span>
-                  <span className="text-slate block">Shows in &ldquo;Picked for remote work&rdquo;.</span>
+                  <span className="text-muted block">Shows in &ldquo;Picked for remote work&rdquo;.</span>
                 </span>
               </label>
               {product && status === "published" && (
                 <Link
                   href={`/product/${product.slug}`}
                   target="_blank"
-                  className="text-blue inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+                  className="text-accent inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
                 >
                   View on store <ExternalLink className="size-3.5" aria-hidden />
                 </Link>
@@ -328,7 +326,7 @@ export function ProductForm({
                 />
               </Field>
               {priceNumber > 0 && (
-                <p className="text-slate text-xs">Customers see {formatNaira(priceNumber)}.</p>
+                <p className="text-muted text-xs">Customers see {formatNaira(priceNumber)}.</p>
               )}
             </div>
           </Card>
@@ -373,13 +371,13 @@ export function ProductForm({
                       {...register("lead_time_days")}
                       {...aria("lead_time_days")}
                     />
-                    <span className="text-slate pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm">
+                    <span className="text-muted pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm">
                       days
                     </span>
                   </div>
                 </Field>
               </div>
-              <p className="text-slate text-xs leading-relaxed">
+              <p className="text-muted text-xs leading-relaxed">
                 Supplier-backed items are &ldquo;On order&rdquo; with a lead time. Never mark them in stock.
               </p>
             </div>
@@ -400,7 +398,7 @@ export function ProductForm({
                 </Select>
               </Field>
               <Field id="sku" label="SKU" error={err("sku")} hint="Your own code, e.g. JC-WS-STAND-01.">
-                <Input id="sku" className="uppercase" {...register("sku")} {...aria("sku")} />
+                <Input id="sku" className="num uppercase" {...register("sku")} {...aria("sku")} />
               </Field>
               <Field id="brand" label="Brand" optional error={err("brand")}>
                 <Input id="brand" {...register("brand")} {...aria("brand")} />
@@ -421,9 +419,9 @@ export function ProductForm({
         </div>
       </div>
 
-      <div className="border-line bg-surface/95 fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur lg:left-(--sidebar-width)">
+      <div className="border-hairline bg-surface/95 fixed inset-x-0 bottom-0 z-20 border-t backdrop-blur lg:left-(--sidebar-width)">
         <div className="flex items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
-          <p className="text-slate text-sm" aria-live="polite">
+          <p className="text-muted text-sm" aria-live="polite">
             {isDirty ? "Unsaved changes" : product ? "All changes saved" : "New product"}
           </p>
           <div className="flex gap-2">

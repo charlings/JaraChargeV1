@@ -12,9 +12,9 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
     error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : null;
 
   return (
-    <div className="border-line rounded-card bg-surface border px-6 py-14 text-center">
-      <h1 className="text-ink text-lg font-bold">This page couldn&apos;t load</h1>
-      <p className="text-slate mx-auto mt-1 max-w-md text-sm">
+    <div className="border-hairline rounded-card bg-surface border px-6 py-14 text-center">
+      <h1 className="text-fg text-lg font-semibold">This page couldn&apos;t load</h1>
+      <p className="text-muted mx-auto mt-1 max-w-md text-sm">
         Nothing was changed. Try again; if it keeps happening, check that Supabase is up
         (supabase.com/dashboard) and that the project isn&apos;t paused.
       </p>
@@ -25,7 +25,7 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
       >
         <RotateCw className="size-4" aria-hidden /> Try again
       </button>
-      {digest && <p className="text-slate mt-6 text-xs">Error code (for Vercel logs): {digest}</p>}
+      {digest && <p className="text-muted mt-6 text-xs">Error code (for Vercel logs): {digest}</p>}
     </div>
   );
 }

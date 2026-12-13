@@ -42,7 +42,10 @@ export function SupplierForm({ supplier }: { supplier: AdminSupplier | null }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <form
+      onSubmit={submit}
+      className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start"
+    >
       <Card title="Supplier">
         <div className="grid gap-5 sm:grid-cols-2">
           <Field id="name" label="Business name" error={errors.name} className="sm:col-span-2">
@@ -108,7 +111,7 @@ export function SupplierForm({ supplier }: { supplier: AdminSupplier | null }) {
               />
               <span>
                 <span className="font-semibold">Still buying from them</span>
-                <span className="text-slate block">Inactive suppliers can&apos;t be added to products.</span>
+                <span className="text-muted block">Inactive suppliers can&apos;t be added to products.</span>
               </span>
             </label>
           </div>

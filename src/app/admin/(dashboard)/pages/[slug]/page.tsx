@@ -13,10 +13,10 @@ export const metadata: Metadata = { title: "Edit page" };
 export default function EditPagePage(props: PageProps<"/admin/pages/[slug]">) {
   return (
     <>
-      <Link href="/admin/pages" className="text-slate hover:text-ink inline-flex items-center gap-1 text-sm">
+      <Link href="/admin/pages" className="text-muted hover:text-fg inline-flex items-center gap-1 text-sm">
         <ChevronLeft className="size-4" aria-hidden /> Pages
       </Link>
-      <Suspense fallback={<div className="rounded-card bg-offwhite mt-6 h-96 animate-pulse" aria-hidden />}>
+      <Suspense fallback={<div className="rounded-card bg-subtle mt-6 h-96 animate-pulse" aria-hidden />}>
         <Body params={props.params} />
       </Suspense>
     </>

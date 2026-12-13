@@ -59,7 +59,10 @@ export function CategoryForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <form
+      onSubmit={submit}
+      className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start"
+    >
       <Card title="Details">
         <div className="space-y-5">
           <Field id="name" label="Name" error={errors.name}>
@@ -122,7 +125,7 @@ export function CategoryForm({
             />
             <span>
               <span className="font-semibold">Show on the store</span>
-              <span className="text-slate block">
+              <span className="text-muted block">
                 When off, this category and all its products are hidden.
               </span>
             </span>

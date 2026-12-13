@@ -18,7 +18,7 @@ const naira = (n: number) => n.toLocaleString("en-NG");
 import { INSPECTION_CHECKS, type OrderStatus } from "@/features/orders/status";
 import { formatNaira } from "@/lib/money";
 import { cn } from "@/lib/utils";
-import { Badge, Button, Card, Field, Input, NairaInput, Select, Textarea } from "./ui";
+import { Badge, Button, buttonClass, Card, Field, Input, NairaInput, Select, Textarea } from "./ui";
 
 type Result = { ok: boolean; message?: string };
 
@@ -61,12 +61,7 @@ function WhatsAppLink({
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className={cn(
-        "rounded-control inline-flex h-11 items-center justify-center gap-2 px-4 text-sm font-semibold transition-colors",
-        primary
-          ? "bg-[#1fa855] text-white hover:bg-[#178a45]"
-          : "border-line text-ink hover:bg-offwhite bg-surface border",
-      )}
+      className={buttonClass(primary ? "primary" : "secondary", "md")}
     >
       <MessageCircle className="size-4" aria-hidden />
       {children}
@@ -92,7 +87,7 @@ export function NextStep(p: NextStepProps) {
   const move = (to: OrderStatus, extra?: { paymentReference?: string; note?: string }) =>
     run(() => changeOrderStatus(p.orderId, to, extra));
 
-  const reason = (text: string) => <p className="text-slate text-sm">{text}</p>;
+  const reason = (text: string) => <p className="text-muted text-sm">{text}</p>;
 
   let body: React.ReactNode;
   switch (p.status) {
@@ -113,7 +108,7 @@ export function NextStep(p: NextStepProps) {
             </>
           )}
           {p.paymentLink && (
-            <p className="text-slate text-xs">
+            <p className="text-muted text-xs">
               Opens WhatsApp with the message ready, and marks the order as awaiting payment.
             </p>
           )}
@@ -260,10 +255,10 @@ function CancelOrder({ orderId }: { orderId: string }) {
         className="rounded-card bg-surface m-auto w-[min(92vw,440px)] p-0 shadow-2xl"
       >
         <div className="space-y-4 p-6">
-          <h2 id="cancel-title" className="text-lg font-bold">
+          <h2 id="cancel-title" className="text-lg font-semibold">
             Cancel this order?
           </h2>
-          <p className="text-slate text-sm">
+          <p className="text-muted text-sm">
             The customer can still see it on Track order as cancelled. This can&apos;t be undone.
           </p>
           <Field
@@ -311,8 +306,7 @@ export function DeliveryFee({
 }) {
   const [fee, setFee] = useState(value === null ? "" : naira(value));
   const { pending, run } = useRun();
-  if (!editable)
-    return <span className="font-semibold tabular-nums">{value === null ? "—" : formatNaira(value)}</span>;
+  if (!editable) return <span className="num font-medium">{value === null ? "—" : formatNaira(value)}</span>;
   const changed = parseNaira(fee) !== value;
   return (
     <div className="flex items-center justify-end gap-2">
@@ -365,7 +359,7 @@ export function InspectionChecklist({
             <label
               className={cn(
                 "rounded-control flex items-start gap-3 p-2 text-sm",
-                editable && "hover:bg-offwhite cursor-pointer",
+                editable && "hover:bg-subtle cursor-pointer",
               )}
             >
               <input
@@ -492,7 +486,7 @@ export function OrderCosts({
     <Card
       title={
         <span className="inline-flex items-center gap-2">
-          Costs and profit <Lock className="text-slate size-3.5" aria-label="Owner only" />
+          Costs and profit <Lock className="text-muted size-3.5" aria-label="Owner only" />
         </span>
       }
       description="Only you can see this. Suggested costs come from each product's preferred supplier."
@@ -502,7 +496,7 @@ export function OrderCosts({
           {rows.map((r, i) => (
             <li key={r.order_item_id} className="space-y-1.5">
               <p className="text-sm font-semibold">
-                {r.name} <span className="text-slate font-normal">× {r.quantity}</span>
+                {r.name} <span className="text-muted font-normal">× {r.quantity}</span>
                 {r.suggested && (
                   <span className="ml-2">
                     <Badge>Suggested</Badge>
@@ -549,30 +543,25 @@ export function OrderCosts({
         <Field id="cost-notes" label="Cost notes" optional>
           <Input id="cost-notes" value={note} onChange={(e) => setNote(e.target.value)} />
         </Field>
-        <dl className="border-line space-y-1.5 border-t pt-4 text-sm">
+        <dl className="border-hairline space-y-1.5 border-t pt-4 text-sm">
           <div className="flex justify-between">
-            <dt className="text-slate">Customer pays</dt>
-            <dd className="tabular-nums">{formatNaira(revenue)}</dd>
+            <dt className="text-muted">Customer pays</dt>
+            <dd className="num">{formatNaira(revenue)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate">Items cost</dt>
-            <dd className="tabular-nums">− {formatNaira(itemsCost)}</dd>
+            <dt className="text-muted">Items cost</dt>
+            <dd className="num">− {formatNaira(itemsCost)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate">Packaging and delivery</dt>
-            <dd className="tabular-nums">− {formatNaira(num(pack) + num(ship))}</dd>
+            <dt className="text-muted">Packaging and delivery</dt>
+            <dd className="num">− {formatNaira(num(pack) + num(ship))}</dd>
           </div>
           <div className="flex justify-between pt-1 text-base">
-            <dt className="font-bold">Profit</dt>
-            <dd
-              className={cn(
-                "font-semibold tabular-nums",
-                profit < 0 ? "text-red-600 dark:text-red-400" : "text-ok",
-              )}
-            >
+            <dt className="font-semibold">Profit</dt>
+            <dd className={cn("num font-medium", profit < 0 ? "text-red-600 dark:text-red-400" : "text-ok")}>
               {formatNaira(profit)}
               {margin !== null && (
-                <span className="text-slate ml-1.5 text-xs font-semibold">({margin}% margin)</span>
+                <span className="text-muted ml-1.5 font-sans text-xs font-normal">({margin}% margin)</span>
               )}
             </dd>
           </div>

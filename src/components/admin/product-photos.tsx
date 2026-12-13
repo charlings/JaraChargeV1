@@ -90,12 +90,12 @@ export function ProductPhotos({
           setDragging(false);
           if (e.dataTransfer.files.length) void upload(e.dataTransfer.files);
         }}
-        className={cn("rounded-card transition-colors", dragging && "ring-blue bg-blue-50 ring-2")}
+        className={cn("rounded-card transition-colors", dragging && "ring-accent bg-accent-soft ring-2")}
       >
         <ul className={cn("grid grid-cols-2 gap-4 sm:grid-cols-3", pending && "opacity-70")}>
           {photos.map((photo, i) => (
-            <li key={photo.id} className="border-line rounded-card bg-surface overflow-hidden border">
-              <div className="bg-stage relative aspect-square">
+            <li key={photo.id} className="border-hairline rounded-card bg-surface overflow-hidden border">
+              <div className="relative aspect-square bg-white">
                 <Image
                   src={photo.url}
                   alt={photo.alt}
@@ -158,7 +158,7 @@ export function ProductPhotos({
           {Array.from({ length: uploading }).map((_, i) => (
             <li
               key={`up-${i}`}
-              className="border-line rounded-card bg-stage grid aspect-square place-items-center border"
+              className="border-hairline rounded-card bg-sunken grid aspect-square place-items-center border"
             >
               <LoaderCircle className="text-fg size-6 animate-spin" aria-label="Uploading" />
             </li>
@@ -168,7 +168,7 @@ export function ProductPhotos({
             <li>
               <label
                 htmlFor={inputId}
-                className="border-line text-slate hover:border-fg/40 hover:text-fg rounded-card flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed text-center text-sm font-semibold transition-colors"
+                className="border-hairline text-muted hover:border-fg/40 hover:text-fg rounded-card flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed text-center text-sm font-semibold transition-colors"
               >
                 <ImagePlus className="size-7" aria-hidden />
                 Add photos
@@ -212,7 +212,7 @@ function AltInput({
       aria-label={`Description of photo ${index + 1}`}
       placeholder="Describe the photo"
       maxLength={160}
-      className="border-line focus:border-blue h-8 w-full rounded-md border px-2 text-xs outline-none"
+      className="border-hairline focus:border-accent h-8 w-full rounded-md border px-2 text-xs outline-none"
     />
   );
 }
@@ -239,7 +239,7 @@ function IconButton({
       title={label}
       className={cn(
         "disabled:text-line grid size-8 place-items-center rounded-md",
-        danger ? "text-slate hover:bg-red-50 hover:text-red-600" : "hover:bg-offwhite",
+        danger ? "text-muted hover:bg-red-50 hover:text-red-600" : "hover:bg-subtle",
       )}
     >
       {children}

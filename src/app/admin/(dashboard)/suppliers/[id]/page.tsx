@@ -35,7 +35,7 @@ async function Supplier({ params }: Pick<PageProps<"/admin/suppliers/[id]">, "pa
         <SupplierForm supplier={details} />
         <Card title="Products from this supplier" description="Add costs from a product's page.">
           {links.length === 0 ? (
-            <p className="text-slate text-sm">None yet.</p>
+            <p className="text-muted text-sm">None yet.</p>
           ) : (
             <Table className="border-0">
               <thead>
@@ -56,7 +56,7 @@ async function Supplier({ params }: Pick<PageProps<"/admin/suppliers/[id]">, "pa
                         {l.product ? (
                           <Link
                             href={`/admin/products/${l.product.id}`}
-                            className="font-semibold hover:underline"
+                            className="font-medium hover:underline"
                           >
                             {l.product.name}
                           </Link>
@@ -69,10 +69,8 @@ async function Supplier({ params }: Pick<PageProps<"/admin/suppliers/[id]">, "pa
                           </span>
                         )}
                       </td>
-                      <td className="text-right tabular-nums">{formatNaira(l.cost_ngn)}</td>
-                      <td className="text-right tabular-nums">
-                        {l.product ? formatNaira(l.product.price_ngn) : "—"}
-                      </td>
+                      <td className="num text-right">{formatNaira(l.cost_ngn)}</td>
+                      <td className="num text-right">{l.product ? formatNaira(l.product.price_ngn) : "—"}</td>
                       <td>
                         {m === null ? (
                           "—"
@@ -80,7 +78,7 @@ async function Supplier({ params }: Pick<PageProps<"/admin/suppliers/[id]">, "pa
                           <Badge tone={m < 10 ? "red" : m < 15 ? "amber" : "green"}>{m}%</Badge>
                         )}
                       </td>
-                      <td className="text-slate">{l.last_quoted_at ?? "—"}</td>
+                      <td className="text-muted">{l.last_quoted_at ?? "—"}</td>
                     </tr>
                   );
                 })}

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { formatWhen, OrderStatusBadge } from "@/components/admin/order-badges";
 import { NotesCard } from "@/components/admin/order-panels";
 import { PageHeader } from "@/components/admin/page-header";
-import { Card, Table } from "@/components/admin/ui";
+import { buttonClass, Card, Table } from "@/components/admin/ui";
 import { getCustomer } from "@/features/admin/orders";
 import { requireAdmin } from "@/lib/auth";
 import { formatNaira } from "@/lib/money";
@@ -35,25 +35,30 @@ async function Customer({ params }: Pick<PageProps<"/admin/customers/[id]">, "pa
     <>
       <Link
         href="/admin/customers"
-        className="text-slate hover:text-ink mb-3 inline-flex items-center gap-1 text-sm"
+        className="text-muted hover:text-fg mb-3 inline-flex items-center gap-1 text-sm"
       >
         <ChevronLeft className="size-4" aria-hidden /> Customers
       </Link>
       <PageHeader
         title={c.name}
-        description={`${formatPhoneLocal(c.phone)} · ${c.orders.length} order${c.orders.length === 1 ? "" : "s"} · ${formatNaira(c.spent)} spent`}
+        description={
+          <>
+            <span className="num">{formatPhoneLocal(c.phone)}</span> · {c.orders.length} order
+            {c.orders.length === 1 ? "" : "s"} · <span className="num">{formatNaira(c.spent)}</span> spent
+          </>
+        }
         actions={
           <a
             href={waLink(c.phone, `Hi ${firstName}, it's JaraCharge.`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-control border-line hover:bg-offwhite bg-surface inline-flex h-11 items-center gap-2 border px-4 text-sm font-semibold"
+            className={buttonClass("secondary", "md")}
           >
             <MessageCircle className="size-4" aria-hidden /> Message on WhatsApp
           </a>
         }
       />
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <Card title="Orders">
           <Table className="border-0">
             <thead>
@@ -69,18 +74,18 @@ async function Customer({ params }: Pick<PageProps<"/admin/customers/[id]">, "pa
               {c.orders.map((o) => (
                 <tr key={o.id}>
                   <td>
-                    <Link href={`/admin/orders/${o.id}`} className="font-semibold hover:underline">
+                    <Link href={`/admin/orders/${o.id}`} className="num font-medium hover:underline">
                       {o.reference}
                     </Link>
                   </td>
-                  <td className="text-slate">
+                  <td className="text-muted">
                     {o.city}, {o.state}
                   </td>
-                  <td className="text-right tabular-nums">{formatNaira(o.total_ngn)}</td>
+                  <td className="num text-right">{formatNaira(o.total_ngn)}</td>
                   <td>
                     <OrderStatusBadge status={o.status} />
                   </td>
-                  <td className="text-slate whitespace-nowrap">{formatWhen(o.created_at)}</td>
+                  <td className="text-muted whitespace-nowrap">{formatWhen(o.created_at)}</td>
                 </tr>
               ))}
             </tbody>
