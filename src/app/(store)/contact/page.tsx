@@ -27,19 +27,19 @@ export default async function ContactPage() {
       </PageIntro>
 
       <div className="mt-10 grid gap-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
-        <div className="bg-night flex flex-col rounded-[18px] p-7 text-white sm:p-9">
-          <BrandIcon brand="whatsapp" className="size-9 text-[#25D366]" />
-          <h2 className="mt-5 text-2xl font-extrabold uppercase">Chat on WhatsApp</h2>
+        <div className="flex flex-col rounded-3xl bg-[#0b0c10] p-7 text-white sm:p-9">
+          <BrandIcon brand="whatsapp" className="size-8 text-white" />
+          <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">Chat on WhatsApp</h2>
           {number ? (
             <>
               <p className="mt-2 text-white/70">
-                Message us on <span className="font-semibold text-white">{formatPhoneLocal(number)}</span>.
+                Message us on <span className="num text-white">{formatPhoneLocal(number)}</span>.
               </p>
               <a
                 href={waLink(number, "Hi JaraCharge, I have a question.")}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-control mt-8 inline-flex h-12 w-fit items-center gap-2 bg-[#25D366] px-6 text-sm font-bold text-[#06280f] transition-colors hover:bg-[#3ae07a]"
+                className="bg-accent text-accent-fg hover:bg-accent-hover mt-8 inline-flex h-12 w-fit items-center gap-2 rounded-lg px-6 text-sm font-medium transition-colors"
               >
                 <MessageCircle className="size-4" aria-hidden /> Start a chat
               </a>
@@ -50,32 +50,35 @@ export default async function ContactPage() {
         </div>
 
         <ul className="grid gap-5">
-          <li className="border-line rounded-[18px] border p-6">
-            <PackageSearch className="text-blue size-6" strokeWidth={1.7} aria-hidden />
-            <h2 className="text-navy mt-3 font-bold">Already ordered?</h2>
-            <p className="text-slate mt-1 text-sm">
+          <li className="border-hairline rounded-3xl border p-6">
+            <PackageSearch className="text-fg/60 size-6" strokeWidth={1.7} aria-hidden />
+            <h2 className="text-fg mt-3 font-medium">Already ordered?</h2>
+            <p className="text-muted mt-1 text-sm">
               See where your order is with its reference and your phone number.
             </p>
-            <Link href="/track" className="text-blue mt-3 inline-block text-sm font-semibold hover:underline">
+            <Link
+              href="/track"
+              className="text-fg mt-3 inline-block text-sm font-medium underline-offset-4 hover:underline"
+            >
               Track your order
             </Link>
           </li>
           {siteConfig.contact.email && (
-            <li className="border-line rounded-[18px] border p-6">
-              <Mail className="text-blue size-6" strokeWidth={1.7} aria-hidden />
-              <h2 className="text-navy mt-3 font-bold">Email</h2>
+            <li className="border-hairline rounded-3xl border p-6">
+              <Mail className="text-fg/60 size-6" strokeWidth={1.7} aria-hidden />
+              <h2 className="text-fg mt-3 font-medium">Email</h2>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="text-blue mt-1 inline-block text-sm font-semibold hover:underline"
+                className="text-fg mt-1 inline-block text-sm font-medium underline-offset-4 hover:underline"
               >
                 {siteConfig.contact.email}
               </a>
             </li>
           )}
           {settings.deliveryNote && (
-            <li className="border-line rounded-[18px] border p-6">
-              <h2 className="text-navy font-bold">Delivery</h2>
-              <p className="text-slate mt-1 text-sm">{settings.deliveryNote}</p>
+            <li className="border-hairline rounded-3xl border p-6">
+              <h2 className="text-fg font-medium">Delivery</h2>
+              <p className="text-muted mt-1 text-sm">{settings.deliveryNote}</p>
             </li>
           )}
         </ul>

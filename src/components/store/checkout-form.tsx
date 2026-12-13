@@ -39,7 +39,7 @@ function saveDetails(values: SavedDetails) {
 }
 
 const inputClass =
-  "border-line text-ink placeholder:text-slate/70 focus:border-blue focus:ring-blue/20 rounded-control block h-12 w-full border bg-white px-4 text-[15px] outline-none transition focus:ring-4 aria-invalid:border-red-500";
+  "border-hairline text-fg placeholder:text-muted/70 focus:border-blue focus:ring-blue/20 rounded-lg block h-12 w-full border bg-white px-4 text-[15px] outline-none transition focus:ring-4 aria-invalid:border-red-500";
 
 function Field({
   id,
@@ -61,7 +61,7 @@ function Field({
   return (
     <div className={className}>
       <label htmlFor={id} className="text-sm font-semibold">
-        {label} {optional && <span className="text-slate font-normal">(optional)</span>}
+        {label} {optional && <span className="text-muted font-normal">(optional)</span>}
       </label>
       <div className="mt-2">{children}</div>
       {error?.message ? (
@@ -70,7 +70,7 @@ function Field({
         </p>
       ) : (
         hint && (
-          <p id={`${id}-hint`} className="text-slate mt-1.5 text-xs">
+          <p id={`${id}-hint`} className="text-muted mt-1.5 text-xs">
             {hint}
           </p>
         )
@@ -173,25 +173,25 @@ export function CheckoutForm() {
   });
 
   if (!hydrated) {
-    return <div className="bg-stage rounded-card h-96 animate-pulse" aria-busy="true" />;
+    return <div className="bg-subtle h-96 animate-pulse rounded-2xl" aria-busy="true" />;
   }
 
   if (lines.length === 0) {
     return (
       <div className="flex flex-col items-center py-20 text-center">
         {formError && (
-          <p role="alert" className="rounded-control mb-8 max-w-md bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="mb-8 max-w-md rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {formError}
           </p>
         )}
-        <span className="bg-stage text-slate grid size-20 place-items-center rounded-full">
+        <span className="bg-subtle text-muted grid size-20 place-items-center rounded-full">
           <ShoppingBag className="size-8" aria-hidden />
         </span>
-        <h2 className="text-navy mt-6 text-lg font-bold">Your cart is empty</h2>
-        <p className="text-slate mt-1 text-sm">Add something before you check out.</p>
+        <h2 className="text-fg mt-6 text-lg font-medium">Your cart is empty</h2>
+        <p className="text-muted mt-1 text-sm">Add something before you check out.</p>
         <Link
           href="/"
-          className="rounded-control bg-navy hover:bg-blue mt-7 inline-flex h-12 items-center px-7 text-xs font-bold tracking-[0.06em] text-white uppercase"
+          className="bg-accent hover:bg-accent-hover text-accent-fg mt-7 inline-flex h-12 items-center rounded-lg px-7 text-[15px] font-medium"
         >
           Browse products
         </Link>
@@ -208,13 +208,13 @@ export function CheckoutForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start"
+      className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start"
     >
       <div className="space-y-8">
         <CartNotices notices={notices} />
 
-        <section className="border-line rounded-card border bg-white p-5 sm:p-7">
-          <h2 className="text-navy text-sm font-extrabold tracking-[0.06em] uppercase">Your details</h2>
+        <section className="border-hairline rounded-2xl border bg-white p-5 sm:p-7">
+          <h2 className="text-fg text-[15px] font-semibold tracking-[-0.01em]">Your details</h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <Field id="name" label="Full name" error={errors.name} className="sm:col-span-2">
               <input
@@ -255,8 +255,8 @@ export function CheckoutForm() {
           </div>
         </section>
 
-        <section className="border-line rounded-card border bg-white p-5 sm:p-7">
-          <h2 className="text-navy text-sm font-extrabold tracking-[0.06em] uppercase">Delivery address</h2>
+        <section className="border-hairline rounded-2xl border bg-white p-5 sm:p-7">
+          <h2 className="text-fg text-[15px] font-semibold tracking-[-0.01em]">Delivery address</h2>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <Field id="address" label="Street address" error={errors.address} className="sm:col-span-2">
               <input
@@ -329,7 +329,7 @@ export function CheckoutForm() {
           />
         </div>
 
-        <p className="rounded-card flex gap-3 bg-amber-50 p-4 text-sm text-amber-950">
+        <p className="flex gap-3 rounded-2xl bg-amber-50 p-4 text-sm text-amber-950">
           <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-600" aria-hidden />
           <span>
             Delivery fee and the final total are confirmed on WhatsApp. Only pay to account details sent from
@@ -338,12 +338,12 @@ export function CheckoutForm() {
         </p>
       </div>
 
-      <aside className="border-line rounded-card space-y-5 border bg-white p-5 sm:p-6 lg:sticky lg:top-28">
-        <h2 className="text-navy text-sm font-extrabold tracking-[0.06em] uppercase">Your order ({count})</h2>
-        <ul className="divide-line divide-y">
+      <aside className="border-hairline space-y-5 rounded-2xl border bg-white p-5 sm:p-6 lg:sticky lg:top-28">
+        <h2 className="text-fg text-[15px] font-semibold tracking-[-0.01em]">Your order ({count})</h2>
+        <ul className="divide-hairline divide-y">
           {lines.map((l) => (
             <li key={l.key} className="flex items-center gap-3 py-3 first:pt-0">
-              <span className="bg-stage relative size-14 shrink-0 rounded-[10px]">
+              <span className="bg-subtle relative size-14 shrink-0 rounded-lg">
                 {l.imageUrl && (
                   <Image
                     src={l.imageUrl}
@@ -354,37 +354,37 @@ export function CheckoutForm() {
                     className="object-contain p-1.5 mix-blend-multiply"
                   />
                 )}
-                <span className="bg-navy absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full text-[11px] font-bold text-white">
+                <span className="bg-fg absolute -top-1.5 -right-1.5 grid size-5 place-items-center rounded-full text-[11px] font-medium text-white">
                   {l.quantity}
                 </span>
               </span>
               <span className="min-w-0 flex-1 text-sm leading-snug">
                 {l.name}
-                {l.type === "bundle" && <span className="text-slate block text-xs">Combo</span>}
+                {l.type === "bundle" && <span className="text-muted block text-xs">Combo</span>}
               </span>
-              <span className="text-sm font-semibold">{formatNaira(l.unitPrice * l.quantity)}</span>
+              <span className="num text-sm font-medium">{formatNaira(l.unitPrice * l.quantity)}</span>
             </li>
           ))}
         </ul>
-        <dl className="border-line space-y-2 border-t pt-4 text-sm">
+        <dl className="border-hairline space-y-2 border-t pt-4 text-sm">
           <div className="flex justify-between">
-            <dt className="text-slate">Items</dt>
-            <dd className="font-semibold">{formatNaira(subtotal)}</dd>
+            <dt className="text-muted">Items</dt>
+            <dd className="num font-medium">{formatNaira(subtotal)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate">Delivery</dt>
-            <dd className="text-slate">Confirmed on WhatsApp</dd>
+            <dt className="text-muted">Delivery</dt>
+            <dd className="text-muted">Confirmed on WhatsApp</dd>
           </div>
           <div className="flex justify-between pt-2 text-base">
-            <dt className="font-bold">Subtotal</dt>
-            <dd className="text-navy font-extrabold">{formatNaira(subtotal)}</dd>
+            <dt className="font-medium">Subtotal</dt>
+            <dd className="num text-fg font-medium">{formatNaira(subtotal)}</dd>
           </div>
         </dl>
 
         <label className="flex items-start gap-3 text-sm">
           <input
             type="checkbox"
-            className="accent-navy mt-0.5 size-4 shrink-0"
+            className="accent-accent mt-0.5 size-4 shrink-0"
             {...register("consent")}
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? "consent-error" : undefined}
@@ -408,7 +408,7 @@ export function CheckoutForm() {
         )}
 
         {formError && (
-          <p role="alert" className="rounded-control bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {formError}
           </p>
         )}
@@ -416,7 +416,7 @@ export function CheckoutForm() {
         <button
           type="submit"
           disabled={pending || checking}
-          className="rounded-control flex h-13 w-full items-center justify-center gap-2.5 bg-[#1fa855] text-sm font-bold tracking-[0.04em] text-white uppercase transition-colors hover:bg-[#178a45] disabled:opacity-70"
+          className="bg-accent text-accent-fg hover:bg-accent-hover flex h-12 w-full items-center justify-center gap-2.5 rounded-lg text-[15px] font-medium transition-colors disabled:opacity-70"
         >
           {pending ? (
             <LoaderCircle className="size-5 animate-spin" aria-hidden />
@@ -425,7 +425,7 @@ export function CheckoutForm() {
           )}
           {pending ? "Saving your order…" : "Place order via WhatsApp"}
         </button>
-        <p className="text-slate text-center text-xs leading-relaxed">
+        <p className="text-muted text-center text-xs leading-relaxed">
           We save your order, then open WhatsApp with it typed out. Tap Send and we&apos;ll reply with the
           total and bank details.
         </p>

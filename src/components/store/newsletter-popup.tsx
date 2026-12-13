@@ -53,11 +53,11 @@ export function NewsletterPopup() {
         if (e.target === e.currentTarget) close();
       }}
       aria-labelledby="newsletter-popup-title"
-      className="text-ink m-auto w-[min(760px,calc(100vw-24px))] overflow-hidden rounded-[20px] bg-white p-0 shadow-2xl open:animate-[pop-in_260ms_ease-out]"
+      className="text-fg m-auto w-[min(760px,calc(100vw-24px))] overflow-hidden rounded-[20px] bg-white p-0 shadow-2xl open:animate-[pop-in_260ms_ease-out]"
     >
       <div className="grid md:grid-cols-[0.9fr_1.1fr]">
-        <div className="bg-night relative hidden min-h-[360px] overflow-hidden md:block">
-          <div className="bg-blue/25 absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" />
+        <div className="relative hidden min-h-[360px] overflow-hidden bg-[#0b0c10] md:block">
+          <div className="bg-accent/20 absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" />
           <Image
             src={cutouts.heroHeadphones}
             alt=""
@@ -71,19 +71,19 @@ export function NewsletterPopup() {
           <button
             type="button"
             onClick={close}
-            className="hover:bg-stage absolute top-3 right-3 grid size-9 place-items-center rounded-full"
+            className="hover:bg-sunken absolute top-3 right-3 grid size-9 place-items-center rounded-full"
             aria-label="Close"
           >
             <X className="size-5" aria-hidden />
           </button>
-          <p className="text-blue text-xs font-bold tracking-[0.14em] uppercase">The JaraCharge list</p>
+          <p className="text-muted text-sm">The JaraCharge list</p>
           <h2
             id="newsletter-popup-title"
-            className="text-navy mt-3 text-[1.7rem] leading-tight font-extrabold uppercase"
+            className="text-fg mt-2 text-[1.7rem] leading-tight font-semibold tracking-[-0.03em]"
           >
             Be first to know when stock lands.
           </h2>
-          <p className="text-slate mt-3 text-sm leading-relaxed">
+          <p className="text-muted mt-3 text-sm leading-relaxed">
             New arrivals, restocks of popular items and practical setup tips for remote work. No spam,
             unsubscribe any time.
           </p>
@@ -98,7 +98,7 @@ export function NewsletterPopup() {
           <button
             type="button"
             onClick={close}
-            className="text-slate mt-1 text-xs underline-offset-4 hover:underline"
+            className="text-muted mt-1 text-xs underline-offset-4 hover:underline"
           >
             No thanks
           </button>

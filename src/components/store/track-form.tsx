@@ -10,7 +10,7 @@ import { formatNaira } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 const inputClass =
-  "border-line text-ink placeholder:text-slate/70 focus:border-blue focus:ring-blue/20 rounded-control block h-12 w-full border bg-white px-4 text-[15px] outline-none transition focus:ring-4";
+  "border-hairline text-fg placeholder:text-muted/70 focus:border-blue focus:ring-blue/20 rounded-lg block h-12 w-full border bg-white px-4 text-[15px] outline-none transition focus:ring-4";
 
 const dateTime = new Intl.DateTimeFormat("en-NG", {
   day: "numeric",
@@ -26,7 +26,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="rounded-control bg-navy hover:bg-blue flex h-12 items-center justify-center gap-2 px-7 text-sm font-bold tracking-[0.06em] text-white uppercase transition-colors disabled:opacity-70"
+      className="bg-accent hover:bg-accent-hover text-accent-fg flex h-12 items-center justify-center gap-2 rounded-lg px-7 text-[15px] font-medium transition-colors disabled:opacity-70"
     >
       {pending && <LoaderCircle className="size-4 animate-spin" aria-hidden />}
       {pending ? "Checking…" : "Track order"}
@@ -43,7 +43,7 @@ export function TrackForm() {
 
   return (
     <div className="space-y-8">
-      <form action={action} className="rounded-card border-line border bg-white p-5 sm:p-7">
+      <form action={action} className="border-hairline rounded-2xl border bg-white p-5 sm:p-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="reference" className="text-sm font-semibold">
@@ -57,7 +57,7 @@ export function TrackForm() {
               onChange={(e) => setReference(e.target.value)}
               placeholder="JC-2026-0012"
               autoCapitalize="characters"
-              className={cn(inputClass, "mt-2 uppercase placeholder:normal-case")}
+              className={cn(inputClass, "num mt-2 uppercase placeholder:font-sans placeholder:normal-case")}
             />
           </div>
           <div>
@@ -80,12 +80,12 @@ export function TrackForm() {
         </div>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <SubmitButton />
-          <p className="text-slate text-xs">
+          <p className="text-muted text-xs">
             Use the number you ordered with. Your order number is in WhatsApp.
           </p>
         </div>
         {state.status === "error" && (
-          <p role="alert" className="rounded-control mt-5 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p role="alert" className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
             {state.message}
           </p>
         )}
@@ -102,21 +102,21 @@ function TrackResult({ order }: { order: TrackedOrder }) {
   const currentIndex = ORDER_FLOW.indexOf(order.status as (typeof ORDER_FLOW)[number]);
 
   return (
-    <section aria-live="polite" className="rounded-card border-line border bg-white p-5 sm:p-8">
+    <section aria-live="polite" className="border-hairline rounded-2xl border bg-white p-5 sm:p-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-slate text-xs font-semibold tracking-[0.1em] uppercase">
-            Order {order.reference}
+          <p className="text-muted text-sm">
+            Order <span className="num">{order.reference}</span>
           </p>
-          <h2 className="font-display text-navy mt-1 text-2xl font-extrabold tracking-tight uppercase">
+          <h2 className="text-fg mt-1 text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">
             {customerStatus[order.status].label}
           </h2>
-          <p className="text-slate mt-1 text-sm">{customerStatus[order.status].text}</p>
+          <p className="text-muted mt-1 text-sm">{customerStatus[order.status].text}</p>
         </div>
       </div>
 
       {cancelled ? (
-        <p className="rounded-control mt-6 flex items-center gap-2 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="mt-6 flex items-center gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
           <XCircle className="size-4" aria-hidden /> Cancelled{" "}
           {reachedAt("cancelled") && dateTime.format(new Date(reachedAt("cancelled")!))}
         </p>
@@ -139,18 +139,18 @@ function TrackResult({ order }: { order: TrackedOrder }) {
                 <span
                   className={cn(
                     "relative grid size-7 shrink-0 place-items-center rounded-full border-2",
-                    done ? "border-ok bg-ok text-white" : "border-line bg-white",
+                    done ? "border-ok bg-ok text-white" : "border-hairline bg-white",
                     i === currentIndex && "ring-ok/20 ring-4",
                   )}
                 >
                   {done && <Check className="size-3.5" strokeWidth={3} aria-hidden />}
                 </span>
                 <div className="pt-0.5">
-                  <p className={cn("text-sm font-semibold", !done && "text-slate font-medium")}>
+                  <p className={cn("text-sm font-semibold", !done && "text-muted font-medium")}>
                     {customerStatus[s].label}
                     <span className="sr-only">{done ? " (done)" : " (not yet)"}</span>
                   </p>
-                  {at && <p className="text-slate text-xs">{dateTime.format(new Date(at))}</p>}
+                  {at && <p className="text-muted text-xs">{dateTime.format(new Date(at))}</p>}
                 </div>
               </li>
             );
@@ -158,30 +158,30 @@ function TrackResult({ order }: { order: TrackedOrder }) {
         </ol>
       )}
 
-      <div className="border-line mt-8 border-t pt-6">
+      <div className="border-hairline mt-8 border-t pt-6">
         <ul className="space-y-1.5 text-sm">
           {order.items.map((item) => (
             <li key={item.name} className="flex justify-between">
               <span>{item.name}</span>
-              <span className="text-slate">× {item.quantity}</span>
+              <span className="text-muted">× {item.quantity}</span>
             </li>
           ))}
         </ul>
         <dl className="mt-4 space-y-1.5 text-sm">
           <div className="flex justify-between">
-            <dt className="text-slate">Items</dt>
-            <dd className="font-semibold">{formatNaira(order.subtotal)}</dd>
+            <dt className="text-muted">Items</dt>
+            <dd className="num font-medium">{formatNaira(order.subtotal)}</dd>
           </div>
           <div className="flex justify-between">
-            <dt className="text-slate">Delivery</dt>
-            <dd className={order.deliveryFee === null ? "text-slate" : "font-semibold"}>
+            <dt className="text-muted">Delivery</dt>
+            <dd className={order.deliveryFee === null ? "text-muted" : "num font-medium"}>
               {order.deliveryFee === null ? "Not confirmed yet" : formatNaira(order.deliveryFee)}
             </dd>
           </div>
           {order.total !== null && (
             <div className="flex justify-between pt-1 text-base">
-              <dt className="font-bold">Total</dt>
-              <dd className="text-navy font-extrabold">{formatNaira(order.total)}</dd>
+              <dt className="font-medium">Total</dt>
+              <dd className="num text-fg font-medium">{formatNaira(order.total)}</dd>
             </div>
           )}
         </dl>

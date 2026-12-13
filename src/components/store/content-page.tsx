@@ -22,7 +22,7 @@ export function ContentPageView({
   return (
     <div className="mx-auto max-w-3xl px-4 pt-6 pb-20 sm:px-6 md:pt-8">
       <PageIntro crumbs={[...crumbs, { label: page.title }]} title={page.title} />
-      <p className="text-slate mt-3 text-xs">Last updated {updated.format(new Date(page.updatedAt))}</p>
+      <p className="text-muted mt-3 text-xs">Last updated {updated.format(new Date(page.updatedAt))}</p>
       <Markdown className="mt-8">{page.body}</Markdown>
       {children}
     </div>

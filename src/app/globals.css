@@ -248,16 +248,16 @@ dialog::backdrop {
 
 /* Owner-written Markdown: policies, FAQ, product descriptions. */
 .prose-store {
-  @apply text-ink/85 leading-relaxed;
+  @apply text-fg/80 text-[15px] leading-relaxed sm:text-base;
 }
 .prose-store > * + * {
   @apply mt-4;
 }
 .prose-store h2 {
-  @apply text-navy mt-10 text-xl font-extrabold;
+  @apply text-fg mt-12 text-[1.4rem] font-semibold tracking-[-0.025em];
 }
 .prose-store h3 {
-  @apply text-navy mt-8 text-base font-bold;
+  @apply text-fg mt-8 text-base font-semibold tracking-[-0.01em];
 }
 .prose-store h2 + *,
 .prose-store h3 + * {
@@ -270,23 +270,23 @@ dialog::backdrop {
   @apply list-decimal space-y-1.5 pl-5;
 }
 .prose-store a {
-  @apply text-blue underline underline-offset-2 hover:text-blue-600;
+  @apply text-fg decoration-fg/30 hover:decoration-fg underline underline-offset-4;
 }
 .prose-store strong {
-  @apply text-ink font-semibold;
+  @apply text-fg font-semibold;
 }
 .prose-store blockquote {
-  @apply border-blue rounded-r-[8px] border-l-4 bg-blue-50 px-4 py-3;
+  @apply border-hairline-strong bg-subtle rounded-r-lg border-l-2 px-4 py-3;
 }
 .prose-store hr {
-  @apply border-line my-8;
+  @apply border-hairline my-10;
 }
 .prose-store table {
   @apply w-full text-left text-sm;
 }
 .prose-store th,
 .prose-store td {
-  @apply border-line border-b py-2 pr-4;
+  @apply border-hairline border-b py-2.5 pr-4;
 }
 
 @keyframes hero-progress {
